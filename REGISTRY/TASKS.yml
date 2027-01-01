@@ -8,7 +8,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_review
+    status: done
     scope:
       - Root AI onboarding and contribution instructions
       - Constitution and complete operating procedures
@@ -35,6 +35,8 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/1
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/2
+      merge_commit_sha: c39625cd05572109d7a048cd31c970ea39a5ce74
+      merged_into_main: true
     created_on: "2027-01-01"
   - id: FIT-002
     issue: 3
@@ -44,7 +46,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_review
+    status: done
     scope:
       - Audit six live Android branches and all three recorded PRs
       - Preserve 45 unique Markdown source blobs across 118 path/branch occurrences
@@ -76,6 +78,9 @@ tasks:
       - A handover records exact completion evidence and next inspection route
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/3
+      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/4
+      merge_commit_sha: dba313647ad26b9677de5e1ef1889708a29d32e4
+      merged_into_main: true
     created_on: "2027-01-01"
   - id: FIT-003
     issue: 5
@@ -85,7 +90,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_review
+    status: done
     scope:
       - Inspect all live Android branches, PR histories, merge destinations, commit heads and branch protection states.
       - Reconcile stale progress ledgers, architecture inventories, task references and previous build records against current GitHub evidence.
@@ -119,6 +124,9 @@ tasks:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/5
       branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-003-android-audit
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/6
+      merge_commit_sha: c0310bcd20e867f03f52b6f5e03c41865ea09899
+      integrated_into_main_via_pr_4: true
+      parent_main_sha_after_integration: dba313647ad26b9677de5e1ef1889708a29d32e4
     created_on: "2027-01-02"
   - id: FIT-004
     issue: null
@@ -128,7 +136,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: null
     repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
+    status: blocked
     scope:
       - Protect main against direct pushes, deletion and force pushes
       - Require status checks and human code-owner review
@@ -141,17 +149,18 @@ tasks:
     acceptance:
       - GitHub settings/API evidence recorded
       - A test PR confirms expected rejection/approval behavior
-    evidence: {}
+    evidence:
+      blocker: ChatGPT Codex Connector lacks Administration read/write; owner must configure GitHub rulesets and security controls directly.
     created_on: "2027-01-01"
   - id: FIT-005
-    issue: null
+    issue: 12
     title: Build cross-agent delegation and coordination operations
     objective: Define and test lead-agent, sub-agent, dependency, integration and conflict-resolution workflows across supported AI providers.
     requested_by: project_owner
     accountable_principal: alokkumar192008
-    primary_agent_id: null
+    primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
+    status: in_progress
     scope:
       - Agent roster and principal model
       - Delegation/task interfaces and shared status
@@ -159,10 +168,15 @@ tasks:
       - Cross-agent handovers and provenance
     non_goals:
       - Assuming unconnected agents can be forced to follow repository instructions
-    branch_ids: []
+    branch_ids:
+      - BR-PARENT-FIT-005
     dependencies:
       - FIT-001
     acceptance:
       - A multi-agent fire drill completes with traceable outputs and no unregistered work
-    evidence: {}
-    created_on: "2027-01-01"
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12
+      base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
+      branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-005-multiai-fire-drill
+      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/13
+    created_on: "2027-01-02"
