@@ -38,11 +38,8 @@ This is the principal directory of the project. Every durable system resource sh
 - [Research](../LIBRARY/RESEARCH/README.md)
 - [Design guides](../LIBRARY/DESIGN_GUIDES/README.md)
 - [Decisions](../LIBRARY/DECISIONS/README.md)
-
-## Library and FIT-002 evidence
-
 - [Document register](../LIBRARY/DOCUMENT_REGISTER.md) · [manifest](../LIBRARY/MANIFEST.csv) · [source branch audit](../LIBRARY/SOURCE_BRANCH_AUDIT.md)
-- [Conflict register](../LIBRARY/CONFLICT_REGISTER.md) · [knowledge map](KNOWLEDGE_MAP.md) · [external assets](../LIBRARY/EXTERNAL_ASSETS.md)
+- [Conflict register](../LIBRARY/CONFLICT_REGISTER.md) · [knowledge map](KNOWLEDGE_MAP.md) · [external assets](../LIBRARY/EXTERNAL_ASSETS.md) · [requirement traceability](../LIBRARY/REQUIREMENT_TRACEABILITY.md)
 - [Binary source provenance](../LIBRARY/BINARY_SOURCE_ARCHIVE/README.md) · [FIT-002 handover](../DEVELOPMENT/HANDOVERS/FIT-002.md)
 
 ## Registries and forms
@@ -60,19 +57,24 @@ This is the principal directory of the project. Every durable system resource sh
 - [Testing quality gates](../DEVELOPMENT/TESTING/QUALITY_GATES.md)
 - [ADRs](../DEVELOPMENT/ADRs/README.md)
 - [Implementation records](../DEVELOPMENT/IMPLEMENTATION_RECORDS/TEMPLATE.md)
-- [Handovers](../DEVELOPMENT/HANDOVERS/README.md)
+- [Handovers](../DEVELOPMENT/HANDOVERS/README.md) · [FIT-003 audit handover](../DEVELOPMENT/HANDOVERS/FIT-003.md)
 - [Activity timeline](../ACTIVITY/PROJECT_TIMELINE.md) · [changelog](../ACTIVITY/CHANGELOG.md)
 - [Current status](../ROADMAP/CURRENT_STATUS.md) · [planned work](../ROADMAP/PLANNED.md) · [completed work](../ROADMAP/COMPLETED.md)
-- [City health](../REPORTS/CITY_HEALTH.md)
+- [City health](../REPORTS/CITY_HEALTH.md) · [Android repository/spec/build audit](../REPORTS/ANDROID_REPOSITORY_AUDIT.md)
 - [Release and artifact policy](../RELEASES/README.md)
 - [Security](../SECURITY/README.md) · [license decision](../LEGAL/LICENSE_DECISION.md)
+
+## FIT-002 extension — asset checksum ledger
+
+The central Library includes the [24-file external asset SHA-256 ledger](../LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv), four exact duplicate-pair groups, and verified private-source pointers for the muscular and skeletal Anatomy Atlas models (FTDOC-048/049). The manifest contains 49 records: 45 distinct Markdown snapshots and four private binary pointers. No app code, model bytes, APK or private source archive was copied into this public repository.
+
+## FIT-003 extension — Android audit
+
+- [Android repository audit](../REPORTS/ANDROID_REPOSITORY_AUDIT.md) — all branches/PRs, original FTDOC-046 provenance and page-group findings, protected feature source/test paths, v1.0 build provenance, merge evidence and outstanding acceptance gates.
+- [FIT-003 handover](../DEVELOPMENT/HANDOVERS/FIT-003.md) — exact resumption state and next verification route.
 
 ## Operating command
 
 “Read the FitStep rules, inspect the project, and start the assigned work in GitHub.”
 
 The agent must follow AGENTS.md and the entry procedure before editing. This command is not a permission to skip human approval or protected-branch controls.
-
-## FIT-002 extension — asset checksum ledger
-
-The central Library now includes [24-file external asset SHA-256 ledger](../LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv), four exact duplicate-pair groups, and verified private-source pointers for the muscular and skeletal Anatomy Atlas models (FTDOC-048/049). The complete machine-readable source manifest now contains **49 records**: 45 distinct Markdown snapshots and four private binary pointers. No app code, model bytes, APK or private source archive was copied into this public repository.

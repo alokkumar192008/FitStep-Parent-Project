@@ -13,10 +13,18 @@ features:
       - FTDOC-007
       - FTDOC-048
       - FTDOC-049
-    code_paths: []
-    test_paths: []
+    code_paths:
+      - anatomy-source/fitstep-anatomy/ATTRIBUTION.md
+      - anatomy-source/fitstep-anatomy/index.html
+      - anatomy-source/fitstep-anatomy/viewer.js
+      - anatomy-source/fitstep-anatomy/models/muscular.glb
+      - anatomy-source/fitstep-anatomy/models/skeletal.glb
+      - android/app/src/main/java/com/fitstep/app/modules/anatomy/contracts/AnatomyAtlasConfig.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/AnatomyAtlasFullscreenLayoutTest.kt
+      - android/app/src/test/java/com/fitstep/app/AnatomyAtlasOfflinePackagingTest.kt
     owner: project_owner
-    notes: Protected. Source attribution snapshots and master specification references are indexed. Detailed viewer/model/navigation/code/test linkage remains for FIT-003; no implementation changes authorized.
+    notes: Protected; all five Atlas source files and both GLB models are preserved with identical source blob IDs through the v1.0 repository move. Runtime URL is an app-intercepted offline origin. One standard adult base model is packaged; no unsupported male/female model selector is exposed. API35 emulator CI exists, but OPPO A9/Android 11 physical-device acceptance remains unperformed. No Atlas source or model content was changed in FIT-003.
   - id: FIT-FEAT-NUTRITION
     name: Nutrition
     protection: protected
@@ -27,7 +35,15 @@ features:
       - FTDOC-008
       - FTDOC-022
       - FTDOC-021
-    code_paths: []
-    test_paths: []
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/data/IndianFoodCatalogSeed.kt
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionDao.kt
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionEntities.kt
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionRepository.kt
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/NutritionEngine.kt
+      - android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/ProfileMealSuggestion.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/NutritionCatalogStructureTest.kt
+      - android/app/src/test/java/com/fitstep/app/ProfileMealSuggestionTest.kt
     owner: project_owner
-    notes: Protected. Nutrition import format and integration register snapshots are indexed. Detailed source/data/test linkage remains for FIT-003; no implementation changes authorized.
+    notes: Protected; six source files and two test suites are indexed. Catalog entries are visibly unverified estimates. Do not import or electronically reproduce IFCT 2017 into the product without written permission/licensing. No Nutrition source, data or test content was changed in FIT-003.

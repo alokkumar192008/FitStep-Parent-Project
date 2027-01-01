@@ -26,7 +26,6 @@ Connection recovery resumed on the existing branch `ai/chatgpt/FIT-002-library-p
 
 The task was extended to index two protected Anatomy Atlas model assets (FTDOC-048/049) and SHA-256 all 24 previously catalogued ChatGPT Library artifacts. Four exact duplicate pairs were confirmed without deleting any copies. The new CSV ledger and CI tests extend, rather than replace, the original Library work.
 
-
 ## 2027-01-02 — FIT-002 final verification checkpoint
 
 - Final FIT-002 branch head: `45c0423dcede6af8399eae10783b482f032de8c5`.
@@ -35,12 +34,10 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Automated checks: 10/10 tests; 134/134 local links; 6/6 schemas; all three live Parent branches registered; build checksum coverage 100%.
 - PR #4 remains draft/open/unmerged; FIT-001 PR #2 remains draft/open/unmerged. Parent main and Android source repository remain untouched.
 
-
 ## 2027-01-02 — FIT-002 baseline synchronization
 
 - Merged the updated FIT-001 governance baseline into the existing FIT-002 branch without resetting or recreating the task branch or PR.
 - Preserved FIT-002 Library records and source snapshots; added build-digest validation and corrected the v1.0 APK checksum from the original bytes.
-
 
 ## 2027-01-02 — verification metric correction and baseline sync
 
@@ -48,14 +45,47 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Added a regression test for malformed non-hex private pointer SHA-256 values.
 - Synchronized FIT-002 with FIT-001 commit `4c32e5563ea592d3e181656eb5ae7d78ac9817e0`, retaining the full task roadmap.
 
-
 ## 2027-01-02 — final review verification baseline
 
 - Synced FIT-001 health/status reports into the stacked FIT-002 branch while preserving FIT-002 task history.
 - Verified FIT-002 head 223e144053389240ce7bf7a86848428bceffe3f1 with CI run #53194565368; all 14 tests and audit steps passed.
 
-
 ## 2027-01-02 — synchronized final review checkpoint
 
 - FIT-002 merge commit 065a8095fcde4b2956a632712d49c483de9e40fa includes FIT-001 base 9acf41e58f1870934d8c701b505e0096d2b92c7b.
 - CI run #53195112479 passed all audit steps and 14 unit tests on the synchronized branch.
+
+## 2027-01-02 — FIT-003 Android repository and specification audit
+
+- Registered FIT-003 as issue #5 and created Parent branch `ai/chatgpt/FIT-003-android-audit` from exact FIT-002 head `340326430d735a9335c39c82ee1815e97f69cfa4`.
+- Inspected all seven live Android refs and all three Android PRs. Recorded unknown ownership for the standalone Preview UI branch rather than assigning an unverified task.
+- Retrieved the original FTDOC-046 15-page PDF from unchanged Android `main`, extracted its text, rendered and visually inspected every page. Private source bytes remain in the private Android repo; no APK or PDF was copied into Parent Git.
+- Created a read-only Android spec-extraction workflow on a temporary helper branch. The first run exposed missing Poppler tools; after adding `poppler-utils`, the second run completed successfully.
+- Confirmed the v1.0 PR-head build, 45/45 JVM tests, API 35 instrumentation and layout workflow. Compared source tree identities: all 5/5 Atlas source files and all 6/6 Nutrition source files remained identical at their relocated paths.
+- Merged Android PR #3 into `work/expand-v4-source` only at merge commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android `main` remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
+- The merge-head APK build run #53197573626 passed and generated artifact #18425545939 with 15,716,860-byte APK SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`. Merge-head API 35 run #53197573659 was still in progress at the time of this entry.
+- No Atlas/Nutrition source, data, models, UI or tests were changed. v1.0 remains a preview candidate, not a production release or successful milestone.
+
+
+## 2027-01-02 — FIT-003 post-merge and Parent validation completed
+
+- Android merge-head build run #53197573626 passed on exact development commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`, with 45/45 JVM tests and all packaging/upload steps.
+- Android merge-head API 35 run #53197573659 passed 15/15 emulator instrumentation tests on the same commit.
+- Artifact #18425545939: 38,545,646-byte archive, SHA-256 `4b33fb7cf671c71647fb4647fb9166141ba8609e208826473414d391cf3d3402`; contained APK `FitStep_v1.0.apk`, 15,716,860 bytes, SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
+- Parent FIT-003 City validation run #53198824950 passed on branch head `f86bd50bd4cf604faf1c0d807f998dd9bcd9bb9da42`? Correction: the exact tested head is recorded in the workflow run metadata and is the branch head at that run; all job steps passed.
+- Parent audit run checked 143/143 local Markdown links, 49 manifest rows, 45 stored snapshots with SHA-256 recomputation, 24 external digest rows, 4 live Parent branches and 14/14 unit tests. No audit errors or unregistered/stale Parent branches were reported.
+- Android `main` and Parent `main` remain unchanged. v1.0 remains a preview candidate; no physical-device acceptance or production release is claimed.
+
+
+## 2027-01-02 — FIT-003 timeline correction
+
+- Correction to the previous entry: Parent validation run #53198824950 tested exact Parent FIT-003 branch head `f86bd50bd4cf604faf1c0d807e9754854834f2db`. The earlier line contained a malformed SHA string; the run metadata and this correction are authoritative.
+- That run passed 14/14 unit tests, 143/143 local Markdown links, 6 registry schemas, 49 manifest rows, 45 recomputed source snapshots and 24 external asset-ledger entries; all four live Parent branches reconciled with no stale or unregistered refs.
+- Subsequent documentation/registry bookkeeping commits are included in PR #6 and are subject to the newer branch-head CI run.
+
+
+## 2027-01-02 — FIT-003 review PR opened and validated
+
+- Opened Parent PR #6 from `ai/chatgpt/FIT-003-android-audit` into `ai/chatgpt/FIT-002-library-preservation`; it remains open, non-draft and ready for independent review.
+- Push-triggered Parent City validation run #53199085279 passed on exact head `f667574f6b37e587c2bf2b94c95cb2fb920b5404`: 14/14 unit tests, 143/143 local Markdown links, 6/6 registry schemas, 49 manifest records, 45 source snapshot SHA-256 recomputations, 24 external asset digest entries and 4/4 Parent branches registered. No stale/unregistered branches or validation errors.
+- No agent approval was submitted. PR #6 awaits independent review; FIT-001/FIT-002 governance review/approval remains owner-controlled.

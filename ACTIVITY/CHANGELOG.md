@@ -29,7 +29,6 @@ All project-level governance, map, registry, architecture and release-record cha
 - Reconciled all six Android branch trees and confirmed the original master PDF and FitStep source ZIP are the only PDF/ZIP records at source-root; no further PDF or Office documents were discovered.
 - Added the external asset checksum ledger and automated schema/duplicate-group validation.
 
-
 ## 2027-01-02 — FIT-002 final integrity verification (proposed)
 
 - Verified 49 manifest records: 45/45 Markdown snapshots and four private binary source pointers.
@@ -38,13 +37,11 @@ All project-level governance, map, registry, architecture and release-record cha
 - Final CI run #53184545833 passed: 10/10 tests, 134/134 Markdown links, 6/6 schemas, 3/3 Parent live branches reconciled, 45 snapshots verified, 24 external assets verified and four duplicate groups validated.
 - FIT-002 remains in owner review; no PR was merged and no Android source was modified.
 
-
 ## 2027-01-02 — FIT-001 build-integrity correction (proposed)
 
 - Corrected the v1.0 candidate APK SHA-256 against the exact original Library file.
 - Added strict 40-character source commit and 64-character artifact/APK digest validation, with regression tests.
 - FIT-002 is synchronized with this updated FIT-001 governance baseline; its original Library work and records are retained.
-
 
 ## 2027-01-02 — verification semantics and registry reconciliation
 
@@ -52,14 +49,22 @@ All project-level governance, map, registry, architecture and release-record cha
 - Added strict hexadecimal validation for private pointer digests and tests for pointer digest format.
 - Synchronized the complete FIT-001 task and agent registries into FIT-002 without dropping planned FIT-003/004/005 records.
 
-
 ## 2027-01-02 — current verification baseline
 
 - Refreshed city health and current status from the latest FIT-001/FIT-002 review branches and CI evidence.
 - Current FIT-002 CI run #53194565368 passed: 45 snapshot SHA-256 values recomputed, 4 private-pointer digest formats validated, 24 external digest ledger entries validated, 134/134 Markdown links passed, six registries valid, 14 unit tests passed, and build digest format coverage 100% (format only).
 
-
 ## 2027-01-02 — synchronized final review checkpoint
 
 - Recorded the final FIT-001 base and FIT-002 merge commit; latest CI run #53195112479 passed on the current FIT-002 head.
 - Both governance PRs remain draft/open/unmerged pending owner review.
+
+## 2027-01-02 — FIT-003 Android source audit and v1.0 development-branch integration
+
+- Added the Android branch/PR, protected feature, original master PDF and build provenance report, plus a durable FIT-003 handover.
+- Updated Parent task/agent/branch/build/version/feature records, repository/feature maps, current status, health report and page-group requirement traceability.
+- Retrieved and visually reviewed all 15 pages of private FTDOC-046; no original PDF or private Android binary was added to Parent Git.
+- Verified source preservation for all 5 Anatomy Atlas and all 6 Nutrition files across the v1.0 repository move; no changes to protected source or data.
+- Merged Android PR #3 to `work/expand-v4-source` only; Android `main` remained untouched.
+- Verified merge-head APK build run #53197573626 and recorded artifact #18425545939, APK size/hash and archive hash. Merge-head API35 instrumentation run #53197573659 subsequently passed 15/15 emulator tests; build run #53197573626 passed 45/45 JVM tests and produced artifact #18425545939 with verified APK/archive checksums.
+- v1.0 remains a preview candidate and not a successful milestone; physical-device acceptance, licensing, accessibility and release security are not complete.
