@@ -152,7 +152,7 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Exact PR-head validation [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed on `7c6331df9333cdcdde122053e34272f9fba90e5c`.
 - CI: 28/28 unit tests; six registry schemas; 150/150 local links; 9/9 accountable live branches registered; five automation refs; zero stale and zero unregistered refs.
 - Copilot PR #17 branch remains abandoned/non-compliant; issue #12 is open with Copilot removed from active assignees. No exception granted.
-- PR #18 modifies governance and CI enforcement and requires an independent human review before merge.
+- PR #18 modifies governance and CI enforcement and requires the accountable project owner's review before merge. The owner is the trusted human reviewer; AI-assisted technical review is supporting evidence.
 
 
 ## 2027-01-02 — FIT-005 owner review and sign-off clarification
