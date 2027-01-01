@@ -25,6 +25,8 @@ SCHEMA_MAP = {
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+TASK_ID_RE = re.compile(r"^FIT-[0-9]{3,}$")
 # Dependabot owns short-lived automation branches; they are not human/agent task branches.
 AUTOMATED_BRANCH_PREFIXES = ("dependabot/",)
 
@@ -119,6 +121,57 @@ def validate_cross_references(loaded):
     return errors
 
 
+
+def validate_branch_names(loaded):
+    """Enforce the mandatory contributor/task branch format for every branch record."""
+    errors = []
+    agents = {row.get("id"): row for row in loaded.get("AGENTS.yml", {}).get("agents", [])}
+    for branch in loaded.get("BRANCHES.yml", {}).get("branches", []):
+        if branch.get("branch_type") == "integration":
+            continue
+        status = branch.get("status")
+        if branch.get("compliance_status") == "non_compliant":
+            if status != "abandoned" or not branch.get("notes"):
+                errors.append(f"Branch {branch.get('id')}: non-compliant history must be abandoned and explained")
+            continue
+        task_id = branch.get("task_id")
+        if not isinstance(task_id, str) or not TASK_ID_RE.fullmatch(task_id):
+            errors.append(f"Branch {branch.get('id')}: task_id must use FIT-### format")
+            continue
+        agent = agents.get(branch.get("agent_id")) if branch.get("agent_id") else None
+        if agent and agent.get("agent_type") == "AI":
+            short_name = agent.get("branch_short_name")
+            prefix = f"ai/{short_name}/" if isinstance(short_name, str) and SLUG_RE.fullmatch(short_name) else None
+            kind = "AI"
+        elif agent and agent.get("agent_type") == "human":
+            short_name = branch.get("contributor_short_name")
+            prefix = f"human/{short_name}/" if isinstance(short_name, str) and SLUG_RE.fullmatch(short_name) else None
+            kind = "human"
+        elif agent and agent.get("agent_type") in {"automation", "service"}:
+            short_name = branch.get("automation_system")
+            prefix = f"automation/{short_name}/" if isinstance(short_name, str) and SLUG_RE.fullmatch(short_name) else None
+            kind = "automation"
+        elif not agent and branch.get("contributor_short_name"):
+            short_name = branch.get("contributor_short_name")
+            prefix = f"human/{short_name}/" if SLUG_RE.fullmatch(short_name) else None
+            kind = "human"
+        elif not agent and branch.get("automation_system"):
+            short_name = branch.get("automation_system")
+            prefix = f"automation/{short_name}/" if SLUG_RE.fullmatch(short_name) else None
+            kind = "automation"
+        else:
+            errors.append(f"Branch {branch.get('id')}: contributor identity/short name is required for branch naming")
+            continue
+        expected_prefix = prefix or f"{kind}/<registered-short-name>/"
+        pattern = re.escape(prefix) + re.escape(task_id) + r"-[a-z0-9]+(?:-[a-z0-9]+)*$" if prefix else None
+        if not pattern or not re.fullmatch(pattern, branch.get("name", "")):
+            errors.append(
+                f"Branch {branch.get('id')}: {branch.get('name')!r} violates required format "
+                f"{expected_prefix}{task_id}-<short-purpose>"
+            )
+    return errors
+
+
 def check_markdown_links(root: Path):
     errors = []
     checked = 0
@@ -153,9 +206,12 @@ def validate_pull_request_branch(loaded, head_ref, head_actor=None):
     # manual human/AI branch registry, matching validate_live_branches().
     if head_ref.startswith(AUTOMATED_BRANCH_PREFIXES) and head_actor == "dependabot[bot]":
         return []
-    names = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
-    if head_ref not in names:
+    by_name = {row.get("name"): row for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
+    branch = by_name.get(head_ref)
+    if branch is None:
         return [f"PR head branch {head_ref!r} is not registered in REGISTRY/BRANCHES.yml"]
+    if branch.get("status") in {"abandoned", "closed"} or branch.get("compliance_status") == "non_compliant":
+        return [f"PR head branch {head_ref!r} is abandoned/non-compliant and cannot be accepted"]
     return []
 
 
@@ -208,6 +264,7 @@ def run_audit(root: Path, github=False):
     errors.extend(validate_unique_ids(loaded))
     errors.extend(validate_build_integrity(loaded))
     errors.extend(validate_cross_references(loaded))
+    errors.extend(validate_branch_names(loaded))
     errors.extend(validate_pull_request_branch(loaded, os.environ.get("GITHUB_HEAD_REF"), os.environ.get("GITHUB_PR_AUTHOR")))
     link_errors, link_count, link_passed = check_markdown_links(root)
     errors.extend(link_errors)
