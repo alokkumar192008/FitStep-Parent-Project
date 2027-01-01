@@ -12,7 +12,7 @@
 **Branch ID:** `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`  
 **Base:** `main` at `746343fa5a9575ed194e2c59589f39ddda9df530`  
 **Target:** `main`  
-**Status:** PR #19 open for owner review; both exact-head PR and push City validation runs passed on `37d489825bdd45637ac4b417c2416cd0946d24a8`. The wording below records the original checkpoint and its subsequent correction.
+**Status:** PR #19 remains open for owner review. The previous verified checkpoint `1b4be115b939f291ad94854b417deb8c6c87edff` passed both PR and push City validation (runs #53213688575 and #53213686344). This handover correction creates a newer branch head; the current exact-head SHA and its CI runs are recorded in the PR #19 description. The checkpoint SHA is historical, not the final branch head.
 
 ## Assignment and authority
 
@@ -104,12 +104,14 @@ PR #19 is open: [FIT-005 governance reconciliation](https://github.com/alokkumar
 
 ## Final exact-head verification — 2027-01-02
 
-The earlier handover checkpoint at `961ec31ed3b64fd306cbcce4845a38886177bd74` is superseded for current CI status by the following exact-head checks. GitHub's workflow-run lookup for the exact commit `37d489825bdd45637ac4b417c2416cd0946d24a8` returned:
+The earlier handover checkpoint at `961ec31ed3b64fd306cbcce4845a38886177bd74` is superseded by the successive exact-head checks below. The run pair for `37d489825bdd45637ac4b417c2416cd0946d24a8` is retained as historical CI evidence, not as the final PR head. A later exact-head checkpoint, `1b4be115b939f291ad94854b417deb8c6c87edff`, was independently verified by GitHub and returned:
 
-- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed successfully. Validation job `164787356574` completed with conclusion `success`.
-- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed successfully. Validation job `164787345849` completed with conclusion `success`.
+- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed successfully on the historical `37d4898...` checkpoint. Validation job `164787356574` completed with conclusion `success`.
+- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed successfully on the same historical checkpoint. Validation job `164787345849` completed with conclusion `success`.
+- Pull-request City validation [run #53213688575](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213688575): completed successfully on checkpoint `1b4be115b939f291ad94854b417deb8c6c87edff` (`event: pull_request`).
+- Push-triggered City validation [run #53213686344](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213686344): completed successfully on checkpoint `1b4be115b939f291ad94854b417deb8c6c87edff` (`event: push`).
 
-Both run lookups were made against the exact final head SHA stated above. The earlier pending/rerun wording is superseded; no historical activity entry is rewritten.
+These four records are preserved as historical CI evidence for their respective SHAs. The checkpoint `1b4be115...` is not the final branch head after this handover correction commit. The latest branch head and its own exact-head CI run IDs are recorded in the PR #19 description.
 
 ## Final state and next action
 
