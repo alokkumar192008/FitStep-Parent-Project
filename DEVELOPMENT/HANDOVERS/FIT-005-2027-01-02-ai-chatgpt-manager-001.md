@@ -117,7 +117,7 @@ The following successful CI records are preserved as **historical checkpoints**,
 - Historical checkpoint `37d489825bdd45637ac4b417c2416cd0946d24a8`: PR run [#53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004) and push run [#53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509), both successful.
 - Historical checkpoint `961ec31ed3b64fd306cbcce4845a38886177bd74`: PR run [#53213364947](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213364947) and push run [#53213360781](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213360781), both successful.
 
-Earlier activity entries that described CI as pending or in progress are preserved as append-only historical snapshots. Later dated correction entries supersede them for current status. No historical CI record is rewritten or reassigned to a different commit. The current final branch head and its exact-head CI evidence are recorded in the PR #19 description after the final documentation commit completes validation.
+Earlier activity entries that described CI as pending or in progress are preserved as append-only historical snapshots. Later dated correction entries supersede them for current status. No historical CI record is rewritten or reassigned to a different commit. The final PR #19 head is `8d7346123792a55af6144db91f14160b59f7148c`; its exact-head PR and push CI runs #53214212949 and #53214209162 both passed.
 
 ## Final state and next action
 
