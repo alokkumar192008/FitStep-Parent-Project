@@ -1,7 +1,7 @@
 # Current project status
 
 **Snapshot:** 2027-01-02  
-**Parent main:** `d5400597c1b6fd0b5dc996c04952d105e75b8a71` — FIT-001, FIT-002, FIT-003, FIT-005 lead setup and FIT-007 are integrated.  
+**Parent main:** `8bdbe6ef85de74daf22743ace9b63154114706ba` — FIT-001, FIT-002, FIT-003, FIT-005 lead setup and FIT-007 closeout are integrated.
 **Android main:** `9544e555544b7562b557a9b0a875df9bf01b1e6d` — unchanged.  
 **Android development:** `work/expand-v4-source` at `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
 
@@ -16,7 +16,7 @@
 
 ## Active work
 
-- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup is merged; worker assignment is pending. The intended worker is GitHub Copilot cloud agent. No multi-agent success is claimed until a separately declared worker branch and PR exist.
+- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup is merged, and Copilot is assigned as the worker. Its separately registered branch and draft PR #17 exist; local tests and audits pass. City validation run #53205266507 on the exact worker source head is `action_required` with zero jobs. The platform-generated branch name does not follow the `ai/<agent>/...` convention and requires lead disposition. Executable CI, independent review and integration remain pending; no fire-drill completion is claimed.
 - FIT-004 is blocked on owner-only GitHub Administration settings.
 - Five Dependabot PRs (#7–#11) remain open. Their old failing runs predate the author-verified bot exemption. They should be revalidated before considering merges.
 
@@ -41,5 +41,5 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 ## Next actions
 
 1. FIT-004: owner applies and verifies repository security settings.
-2. FIT-005: assign a distinct worker to issue #12, then inspect, test and integrate its separate PR.
+2. FIT-005: resolve the worker branch naming/base deviation; complete exact-head CI, independent review and integration for PR #17 before closing issue #12.
 3. FIT-006: run the first complete governed development workflow after FIT-005.

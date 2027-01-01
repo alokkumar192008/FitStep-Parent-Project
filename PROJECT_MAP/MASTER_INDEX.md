@@ -57,7 +57,7 @@ This is the principal directory of the project. Every durable system resource sh
 - [Testing quality gates](../DEVELOPMENT/TESTING/QUALITY_GATES.md)
 - [ADRs](../DEVELOPMENT/ADRs/README.md)
 - [Implementation records](../DEVELOPMENT/IMPLEMENTATION_RECORDS/TEMPLATE.md)
-- [Handovers](../DEVELOPMENT/HANDOVERS/README.md) · [FIT-003 audit handover](../DEVELOPMENT/HANDOVERS/FIT-003.md) · [FIT-005 coordination handover](../DEVELOPMENT/HANDOVERS/FIT-005.md) · [FIT-007 CI closeout](../DEVELOPMENT/HANDOVERS/FIT-007.md) · [FIT-007 CI handover](../DEVELOPMENT/HANDOVERS/FIT-007.md)
+- [Handovers](../DEVELOPMENT/HANDOVERS/README.md) · [FIT-003 audit handover](../DEVELOPMENT/HANDOVERS/FIT-003.md) · [FIT-005 coordination handover](../DEVELOPMENT/HANDOVERS/FIT-005.md) · [FIT-005 Copilot worker handover](../DEVELOPMENT/HANDOVERS/FIT-005-2027-01-01-ai-copilot-001.md) · [FIT-007 CI closeout](../DEVELOPMENT/HANDOVERS/FIT-007.md) · [FIT-007 CI handover](../DEVELOPMENT/HANDOVERS/FIT-007.md)
 - [Activity timeline](../ACTIVITY/PROJECT_TIMELINE.md) · [changelog](../ACTIVITY/CHANGELOG.md)
 - [Current status](../ROADMAP/CURRENT_STATUS.md) · [planned work](../ROADMAP/PLANNED.md) · [completed work](../ROADMAP/COMPLETED.md)
 - [City health](../REPORTS/CITY_HEALTH.md) · [Android repository/spec/build audit](../REPORTS/ANDROID_REPOSITORY_AUDIT.md)

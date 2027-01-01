@@ -91,7 +91,26 @@ branches:
     pull_request: 13
     status: merged
     protection_status: unprotected_verified_2027-01-02
-    notes: Lead branch created from exact main SHA dba313647ad26b9677de5e1ef1889708a29d32e4; lead setup PR #13 merged into main at df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; the separate worker branch remains pending.
+    notes: Lead branch created from exact main SHA dba313647ad26b9677de5e1ef1889708a29d32e4; lead setup PR #13 merged into main at df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; worker branch BR-WORKER-FIT-005-COPILOT is registered separately.
+
+  - id: BR-WORKER-FIT-005-COPILOT
+    name: copilot/fit-005-multi-agent-coordination-fire-drill
+    branch_type: task
+    purpose: Deliver the isolated FIT-005 worker inspection and verification handover
+    created_on: "2027-01-01"
+    parent_task_id: null
+    task_id: FIT-005
+    agent_id: AI-COPILOT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: 8bdbe6ef85de74daf22743ace9b63154114706ba
+    parent_branch_id: BR-PARENT-FIT-005
+    target_ref: main
+    target_version: null
+    pull_request: 17
+    status: active
+    protection_status: unprotected_verified_2027-01-01
+    notes: GitHub issue assignment generated the copilot/ branch name and PR #17 targeting main; the required ai/<agent>/<task>-<purpose> name and lead-branch PR base were not exposed as editable options. The FIT-005 lead setup is already integrated into main. Draft PR is not yet ready for independent review; lead must disposition the naming deviation.
 
   - id: BR-PARENT-FIT-007
     name: ai/chatgpt/FIT-007-dependabot-pr-audit
