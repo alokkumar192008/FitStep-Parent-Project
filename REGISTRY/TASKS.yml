@@ -179,4 +179,40 @@ tasks:
       base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
       branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-005-multiai-fire-drill
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/13
+      merge_commit_sha: 4d14425cddc1ab9f7e1ff4056ff8912731dcd12c
+      merged_into_main: true
+      parent_main_sha_after_integration: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
+    created_on: "2027-01-02"
+
+  - id: FIT-007
+    issue: 14
+    title: Fix Dependabot PR branch-accountability validation
+    objective: Exempt genuine Dependabot PR heads from the manual branch registry while preserving strict registration for all human and AI PR branches.
+    requested_by: project_owner
+    accountable_principal: alokkumar192008
+    primary_agent_id: AI-CHATGPT-001
+    repository: alokkumar192008/FitStep-Parent-Project
+    status: in_progress
+    scope:
+      - Reproduce failures on Dependabot PR heads #10 and #11.
+      - Add an automation-specific exemption to PR-head registry validation.
+      - Add regression tests proving Dependabot passes and unregistered human/AI branches still fail.
+      - Run local tests and GitHub Actions validation.
+    non_goals:
+      - Changing dependency versions or merging Dependabot PRs.
+      - Modifying Android application source.
+      - Modifying Anatomy Atlas or Nutrition implementation, data, models, UI or tests.
+      - Weakening registration for human or AI task branches.
+    branch_ids:
+      - BR-PARENT-FIT-007
+    dependencies:
+      - FIT-001
+    acceptance:
+      - Dependabot PR-head exemption is covered by a regression test.
+      - Unregistered human/AI PR heads still fail validation.
+      - All existing city audit tests, schema checks, link checks and Library integrity checks pass.
+      - Final PR and handover record exact evidence and merge SHA.
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/14
+      base_commit: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
     created_on: "2027-01-02"

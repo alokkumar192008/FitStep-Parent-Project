@@ -89,6 +89,25 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 13
+    status: merged
+    protection_status: unprotected_verified_2027-01-02
+    notes: Lead branch created from exact main SHA dba313647ad26b9677de5e1ef1889708a29d32e4; lead setup PR #13 merged into main at df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; the separate worker branch remains pending.
+
+  - id: BR-PARENT-FIT-007
+    name: ai/chatgpt/FIT-007-dependabot-pr-audit
+    branch_type: task
+    purpose: Fix Dependabot pull-request branch registration without weakening human/AI accountability
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-007
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
     status: active
     protection_status: unprotected_verified_2027-01-02
-    notes: Lead branch created from exact main SHA dba313647ad26b9677de5e1ef1889708a29d32e4; worker identity and branch must be separately declared and registered.
+    notes: Separate CI audit bug fix branch created from exact main SHA df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; no application code is in scope.
