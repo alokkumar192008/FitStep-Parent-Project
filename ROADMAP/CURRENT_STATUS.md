@@ -8,9 +8,9 @@
 
 - Parent main: e70c5023f8c1171fa00225345dfdcc994db0c28b (unchanged).
 - FIT-001 branch: ai/chatgpt/FIT-001-city-foundation at 4c32e5563ea592d3e181656eb5ae7d78ac9817e0; PR #2 is draft/open/unmerged.
-- FIT-002 branch: ai/chatgpt/FIT-002-library-preservation is stacked on FIT-001; its latest reviewed changes are on PR #4, draft/open/unmerged.
+- FIT-002 branch: ai/chatgpt/FIT-002-library-preservation at 065a8095fcde4b2956a632712d49c483de9e40fa, stacked on FIT-001; PR #4 is draft/open/unmerged.
 - Latest FIT-001 CI run: #53194101134 — passed.
-- Latest FIT-002 CI run at this status snapshot: #53194565368 — passed.
+- Latest FIT-002 CI run: #53195112479 — passed.
 - Both PRs have no human review approval yet. Do not merge governance proposals automatically.
 - Parent rulesets list is empty and all three Parent branches report protected=false; FIT-004 remains owner-controlled.
 

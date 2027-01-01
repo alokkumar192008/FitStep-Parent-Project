@@ -57,3 +57,9 @@ All project-level governance, map, registry, architecture and release-record cha
 
 - Refreshed city health and current status from the latest FIT-001/FIT-002 review branches and CI evidence.
 - Current FIT-002 CI run #53194565368 passed: 45 snapshot SHA-256 values recomputed, 4 private-pointer digest formats validated, 24 external digest ledger entries validated, 134/134 Markdown links passed, six registries valid, 14 unit tests passed, and build digest format coverage 100% (format only).
+
+
+## 2027-01-02 — synchronized final review checkpoint
+
+- Recorded the final FIT-001 base and FIT-002 merge commit; latest CI run #53195112479 passed on the current FIT-002 head.
+- Both governance PRs remain draft/open/unmerged pending owner review.
