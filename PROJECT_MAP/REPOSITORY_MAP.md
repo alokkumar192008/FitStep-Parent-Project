@@ -15,9 +15,9 @@ Cross-repository tasks must state which repository owns each file and which comm
 
 ## Current refs — observed 2027-01-02
 
-- Parent Project default branch: `main` at `8bdbe6ef85de74daf22743ace9b63154114706ba`; PRs #2, #4, #6, #13 and #16 are merged.
+- Parent Project default branch: `main` at `6234baa56c3c4178bcceb57882aa458d475dd1f4`; PRs #2, #4, #6, #13, #16 and #17 are merged.
 - Historical Parent task refs: FIT-001 `ai/chatgpt/FIT-001-city-foundation` at `82ef0f0a51b09c18d97e4f43b69113c6b59097e6`; FIT-002 `ai/chatgpt/FIT-002-library-preservation` at `079475819050ba98494793abec95ba541763d179`; FIT-003 `ai/chatgpt/FIT-003-android-audit` at `8c58b0e8e7caa6d3fc541f1180d0a826422c5d44`.
-- FIT-005 lead branch `ai/chatgpt/FIT-005-multiai-fire-drill` was integrated through PR #13. Copilot PR #17 merged at `6234baa56c3c4178bcceb57882aa458d475dd1f4`, but branch `copilot/fit-005-multi-agent-coordination-fire-drill` is marked abandoned/non-compliant and does not satisfy FIT-005. Corrective PR #18 on `ai/chatgpt/FIT-005-branch-compliance` enforces naming and rejects non-compliant PR heads; it awaits human review.
+- FIT-005 lead branch `ai/chatgpt/FIT-005-multiai-fire-drill` was integrated through PR #13. Copilot PR #17 merged at `6234baa56c3c4178bcceb57882aa458d475dd1f4`, but branch `copilot/fit-005-multi-agent-coordination-fire-drill` is marked abandoned/non-compliant and does not satisfy FIT-005. Corrective PR #18 on `ai/chatgpt/FIT-005-branch-compliance` enforces naming and rejects non-compliant PR heads. Review found and corrected an integration-branch exemption bypass; fresh exact-head CI and owner review remain pending.
 - FIT-007 implementation branch `ai/chatgpt/FIT-007-dependabot-pr-audit` and closeout branch are merged; PR #15 is integrated into main at `d5400597c1b6fd0b5dc996c04952d105e75b8a71`.
 - Five short-lived Dependabot refs and five Dependabot PRs (#7–#11) remain open for separate revalidation/review.
 - GitHub reports Parent branches unprotected and repository rulesets collection empty. FIT-004 owner activation remains pending.
