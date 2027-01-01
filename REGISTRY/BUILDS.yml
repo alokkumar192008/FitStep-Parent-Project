@@ -82,3 +82,46 @@ builds:
     release_approval: not_recorded
     successful_milestone: false
     notes: Latest artifact directly inspected from CI. The source commit was the exact PR #3 head; artifact is a preview/debug-compatible build, not production-signed. PR #3 was subsequently merged into development branch at 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; merge-head build and API35 workflows are pending at the time this record was drafted.
+  - id: BUILD-ANDROID-V1-0-PREVIEW-20270102-03
+    product: FitStep Android
+    product_version: v1.0
+    disposition: candidate_preview
+    repository: alokkumar192008/FitStep-Android-v4
+    source_ref: work/expand-v4-source
+    source_commit: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+    source_commit_is_current_branch_head: true
+    latest_branch_head_at_audit: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+    commits_after_build: 0
+    post_build_diff: none; artifact built from exact merge commit
+    task_id: FIT-003
+    produced_by: GitHub Actions Build FitStep preview APK; integration-mediated actor, not a cryptographic agent identity
+    workflow:
+      id: 53197573626
+      name: Build FitStep preview APK
+      conclusion: success
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573626
+      created_at: "2027-01-01T20:48:44Z"
+      updated_at: "2027-01-01T20:52:55Z"
+    artifact:
+      name: FitStep_v1.0_Preview
+      id: 18425545939
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573626/artifacts/18425545939
+      archive_sha256: 4b33fb7cf671c71647fb4647fb9166141ba8609e208826473414d391cf3d3402
+      size_bytes: 38545646
+      expires_at: "2027-01-31T20:52:49Z"
+    apk:
+      filename: FitStep_v1.0.apk
+      size_bytes: 15716860
+      sha256: 512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76
+    tests:
+      apk_jvm_workflow: success
+      apk_jvm_test_count: 45
+      apk_jvm_failures: 0
+      repository_layout_workflow: success
+      api35_instrumentation_workflow: success
+      api35_instrumentation_run: 53197573659
+      api35_instrumentation_test_count: 15
+      physical_device_acceptance: not_performed
+    release_approval: not_recorded
+    successful_milestone: false
+    notes: Exact merge-head build from work/expand-v4-source after Android PR #3 merge. APK and source archive downloaded and inspected; this is a preview/debug-compatible build, not production-signed. Emulator CI is successful, but physical-device and owner acceptance remain open.
