@@ -67,9 +67,18 @@ class CityAuditTests(unittest.TestCase):
     def test_dependabot_pull_request_head_is_exempt_from_manual_registry(self):
         loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
         self.assertEqual(
-            validate_pull_request_branch(loaded, "dependabot/pip/example-1.2.3"),
+            validate_pull_request_branch(loaded, "dependabot/pip/example-1.2.3", "dependabot[bot]"),
             [],
         )
+
+
+    def test_dependabot_prefix_from_human_actor_does_not_bypass_registry(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
+        errors = validate_pull_request_branch(
+            loaded, "dependabot/pip/example-1.2.3", "human-user"
+        )
+        self.assertEqual(len(errors), 1)
+        self.assertIn("not registered", errors[0])
 
     def test_unregistered_human_pull_request_head_still_fails(self):
         loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
