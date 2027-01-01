@@ -75,3 +75,12 @@ All project-level governance, map, registry, architecture and release-record cha
 - Registered the platform-generated worker branch with its exact `main` base and FIT-005 lead-branch linkage; recorded the branch naming deviation for lead disposition.
 - Added the worker inspection handover and updated FIT-005 navigation, repository refs, current status and timeline. No app or protected feature files changed.
 - Local audits and all 20 unit tests pass. City validation on source head `b12224b94ffd87d0e31c772835e0b3304ad41eef` is `action_required` with zero jobs; PR #17 remains draft with executable CI, independent review and integration pending.
+
+
+## 2027-01-02 — FIT-005 strict branch compliance enforcement
+
+- Marked Copilot branch `copilot/fit-005-multi-agent-coordination-fire-drill` as `abandoned/non_compliant`. PR #17's owner merge into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` is preserved as history but is not counted as a compliant worker contribution.
+- Added the ChatGPT correction branch `ai/chatgpt/FIT-005-branch-compliance`, registered before implementation from exact main SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- Added schema fields for agent branch short names and branch compliance disposition; added CI checks for AI, human and automation branch naming.
+- Added regression tests for compliant AI/human/automation names, malformed agent prefixes, abandoned non-compliant history and PR rejection of abandoned branches.
+- No Android source, Anatomy Atlas or Nutrition files changed.
