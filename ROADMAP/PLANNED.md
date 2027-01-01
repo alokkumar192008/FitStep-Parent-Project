@@ -6,7 +6,7 @@ Configure repository rulesets/branch protection, required status checks, code-ow
 
 ## FIT-005 — Multi-agent coordination fire drill — in progress
 
-Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker (GitHub Copilot cloud agent is intended). The lead setup has merged in PR #13; the distinct worker still needs to be assigned to issue #12 and must self-declare its actual identity and registered branch. The fire drill is not complete.
+Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker. The lead setup merged in PR #13. Copilot PR #17 is preserved as historical evidence but rejected for task acceptance because its platform-generated `copilot/` branch violates the mandatory `ai/<agent-short-name>/FIT-005-<purpose>` convention. A different execution path/provider must create and register a compliant branch before implementation. No exception is permitted. Branch-name enforcement is in PR #18. Review found and corrected an integration-branch exemption bypass. Exact-head CI [run #53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 unit tests, six schemas, 150/150 links and 100% accountable branch coverage. The following documentation reconciliation requires a new green exact-head check before merge. The owner reviews the governance/CI diff and retains final merge authority; no outside reviewer is required.
 
 ## FIT-006 — First governed development workflow — planned
 

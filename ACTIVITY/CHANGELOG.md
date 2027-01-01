@@ -75,3 +75,33 @@ All project-level governance, map, registry, architecture and release-record cha
 - Registered the platform-generated worker branch with its exact `main` base and FIT-005 lead-branch linkage; recorded the branch naming deviation for lead disposition.
 - Added the worker inspection handover and updated FIT-005 navigation, repository refs, current status and timeline. No app or protected feature files changed.
 - Local audits and all 20 unit tests pass. City validation on source head `b12224b94ffd87d0e31c772835e0b3304ad41eef` is `action_required` with zero jobs; PR #17 remains draft with executable CI, independent review and integration pending.
+
+
+## 2027-01-02 — FIT-005 strict branch compliance enforcement
+
+- Marked Copilot branch `copilot/fit-005-multi-agent-coordination-fire-drill` as `abandoned/non_compliant`. PR #17's owner merge into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` is preserved as history but is not counted as a compliant worker contribution.
+- Added the ChatGPT correction branch `ai/chatgpt/FIT-005-branch-compliance`, registered before implementation from exact main SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- Added schema fields for agent branch short names and branch compliance disposition; added CI checks for AI, human and automation branch naming.
+- Added regression tests for compliant AI/human/automation names, malformed agent prefixes, abandoned non-compliant history and PR rejection of abandoned branches.
+- No Android source, Anatomy Atlas or Nutrition files changed.
+
+
+## 2027-01-02 — FIT-005 branch-name enforcement validated
+
+- Exact PR-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed on `7c6331df9333cdcdde122053e34272f9fba90e5c`.
+- Verified 28/28 unit tests, six registry schemas, 150/150 Markdown links, 9/9 accountable live branches registered (100%), five automation refs, zero stale refs and zero unregistered refs.
+- PR #18 is open for project-owner review because it changes governance and CI enforcement. The AI contributor does not approve or decide its merge.
+
+
+## 2027-01-02 — FIT-005 owner-review authority clarified
+
+- Clarified that the accountable project owner is the trusted human reviewer and retains final review/merge authority, including governance and CI changes.
+- AI-assisted technical review is supporting evidence; no outside reviewer is required unless the owner requests one. AI agents cannot approve their own work or make the owner's decision.
+- Documented the GitHub identity edge case: when integration-mediated work is attributed to the owner account and GitHub blocks self-approval, the owner's personally reviewed merge records the sign-off.
+
+
+## 2027-01-02 — FIT-005 integration-branch bypass corrected and validated
+
+- Corrected the branch-name validator so only canonical `main` is exempt from contributor naming checks, and integration branches cannot be PR heads.
+- Exact pre-documentation-sync PR-head CI run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed 30/30 unit tests, six registry schemas, 150/150 local Markdown links and 9/9 accountable live branch registrations, with zero stale or unregistered refs.
+- Reconciled the current FIT-005 handover, task evidence, roadmap and repository map. The resulting documentation commit still requires its own exact-head CI check before PR #18 can be merged.

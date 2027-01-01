@@ -125,3 +125,46 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - PR #17 is open in draft, targets `main`, and is distinct from merged lead PR #13. Assignment flow generated the `copilot/` branch name; the required `ai/<agent>/...` naming and lead-branch base were not exposed as editable options. This deviation is escalated to the lead; no exception is claimed.
 - Added the independently authored worker handover and updated task navigation/current status. Android and protected Anatomy Atlas/Nutrition paths were not changed.
 - Local validation passed: 20/20 unit tests; six registry files; 150/150 local Markdown links; 45/45 source snapshots; 24/24 external asset digest entries; no whitespace errors or detected secrets. City validation run #53205266507 on exact source head `b12224b94ffd87d0e31c772835e0b3304ad41eef` completed with `action_required` and zero jobs. The reason is not exposed. Executable CI, independent review and integration remain pending.
+
+
+## 2027-01-02 — FIT-005 branch policy enforcement started
+
+- Inspected the merged Copilot PR #17 and its exact head `f4ce7f2c0c898f1371659647b97a344967319efd`; PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- Determined that `copilot/fit-005-multi-agent-coordination-fire-drill` violates `GOVERNANCE/BRANCH_CREATION_RULES.md`, which requires `ai/<agent-short-name>/<TASK-ID>-<short-purpose>` for AI contributors.
+- No exception is granted. The worker branch is marked abandoned/non-compliant for FIT-005 acceptance. Its PR merge is preserved as GitHub history and is not represented as a successful worker completion.
+- Created lead correction branch `ai/chatgpt/FIT-005-branch-compliance` from exact main SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`. Its initial change registers the branch and records the rejection before implementation.
+- Next: add CI enforcement for branch naming, close the stale worker handover as rejected, and obtain a fresh worker contribution from an agent that can use a compliant branch name.
+
+
+## 2027-01-02 — FIT-005 Copilot branch rejected; strict CI enforcement added
+
+- PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` by the repository owner. The branch name `copilot/fit-005-multi-agent-coordination-fire-drill` violates the mandatory AI branch format in `GOVERNANCE/BRANCH_CREATION_RULES.md`.
+- No exception is granted. The worker branch is retained with `status: abandoned` and `compliance_status: non_compliant`; it cannot be used by a PR and does not satisfy FIT-005 acceptance.
+- The GitHub issue-assignment flow uses the `copilot/` prefix; this run is not treated as a successful worker handover.
+- Added CI branch-name validation and regression tests so malformed active task branches and PR heads are rejected.
+- Opened lead correction work on `ai/chatgpt/FIT-005-branch-compliance`, exact base `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- FIT-005 remains in progress until a compliant worker branch, independent review, executable CI and integration are evidenced.
+
+
+## 2027-01-02 — FIT-005 strict branch CI validated; human review required
+
+- Correction branch `ai/chatgpt/FIT-005-branch-compliance` and PR #18 are correctly named and registered.
+- Exact PR-head validation [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed on `7c6331df9333cdcdde122053e34272f9fba90e5c`.
+- CI: 28/28 unit tests; six registry schemas; 150/150 local links; 9/9 accountable live branches registered; five automation refs; zero stale and zero unregistered refs.
+- Copilot PR #17 branch remains abandoned/non-compliant; issue #12 is open with Copilot removed from active assignees. No exception granted.
+- PR #18 modifies governance and CI enforcement and requires the accountable project owner's review before merge. The owner is the trusted human reviewer; AI-assisted technical review is supporting evidence.
+
+
+## 2027-01-02 — FIT-005 owner review and sign-off clarification
+
+- Updated the review policy to recognize the accountable project owner as the trusted human reviewer and final merge authority.
+- Defined owner sign-off for integration-mediated PRs attributed to the owner's GitHub account: if GitHub prevents a formal self-approval, the owner personally reviews and merges; AI agents cannot approve or decide on the owner's behalf.
+- No outside reviewer requirement was added. Existing AI self-approval prohibition remains in force.
+
+
+## 2027-01-02 — FIT-005 integration-branch exemption bypass corrected
+
+- Independent review identified that any `branch_type: integration` record could bypass naming validation and that integration refs were not rejected as PR heads.
+- Restricted the exemption to canonical `main` and rejected integration branches as contributor PR heads; added regression tests for both conditions.
+- Exact PR-head run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 tests, six schemas, 150/150 links, 100% accountable branch registration, no stale or unregistered refs.
+- Follow-on handover/status/registry reconciliation is documentation-only; its resulting PR head still requires a green exact-head CI run before merge.

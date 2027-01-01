@@ -171,11 +171,17 @@ tasks:
     branch_ids:
       - BR-PARENT-FIT-005
       - BR-WORKER-FIT-005-COPILOT
+      - BR-PARENT-FIT-005-COMPLIANCE
     worker_agent_ids:
+      - AI-COPILOT-001
+    accepted_worker_agent_ids: []
+    rejected_worker_agent_ids:
       - AI-COPILOT-001
     dependencies:
       - FIT-001
     acceptance:
+      - Every worker branch follows the mandatory ai/<agent-short-name>/<TASK-ID>-<purpose> convention before implementation.
+      - All task, agent, branch and PR records are registered and traceable.
       - A multi-agent fire drill completes with traceable outputs and no unregistered work
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12
@@ -195,7 +201,28 @@ tasks:
       worker_verified_source_sha: b12224b94ffd87d0e31c772835e0b3304ad41eef
       worker_city_validation_run: 53205266507
       worker_city_validation_result: action_required
-      worker_branch_naming_deviation: GitHub assignment generated copilot/fit-005-multi-agent-coordination-fire-drill; lead disposition required.
+      worker_branch_naming_deviation: GitHub generated copilot/fit-005-multi-agent-coordination-fire-drill; this violates mandatory branch creation rules and is not accepted.
+      worker_policy_disposition: non_compliant_abandoned
+      worker_accepted_for_fit005: false
+      worker_pr17_merge_sha: 6234baa56c3c4178bcceb57882aa458d475dd1f4
+      worker_reexecution_required: true
+      compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
+      compliance_enforcement_ci_run: 53210392531
+      compliance_enforcement_ci_result: success_after_integration_bypass_correction
+      compliance_enforcement_ci_tested_head: dc902e606428212840c41e142670af2b4778d603
+      compliance_enforcement_followup_validator_fix_commits:
+        - a2ac772d96ef5248a3c78c7922f8ce9864d78183
+        - 6e0c45ef3ed4089d6313bb483bd59efd1c27b627
+      compliance_enforcement_followup_ci_required: false
+      compliance_enforcement_integration_branch_bypass_found: true
+      compliance_enforcement_integration_branch_bypass_fixed: true
+      compliance_enforcement_previous_successful_ci_run: 53207501114
+      compliance_enforcement_unit_tests: 30
+      compliance_enforcement_markdown_links: 150
+      compliance_enforcement_registered_branches_percent: 100
+      compliance_enforcement_requires_owner_review: true
+      compliance_enforcement_owner_is_final_reviewer: true
+      compliance_enforcement_ai_self_approval_allowed: false
     created_on: "2027-01-02"
 
   - id: FIT-007

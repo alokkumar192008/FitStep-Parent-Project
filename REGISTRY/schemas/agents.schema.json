@@ -93,6 +93,10 @@
           },
           "notes": {
             "type": "string"
+          },
+          "branch_short_name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
         },
         "additionalProperties": true
