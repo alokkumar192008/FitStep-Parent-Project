@@ -158,7 +158,13 @@ The merge to `work/expand-v4-source` triggered new workflows on merge commit `48
 - Build: run [53197573626](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573626)
 - API 35 instrumentation: run [53197573659](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573659)
 
-At the time this report was first drafted, both were in progress. The PR-head success above must not be substituted for these merge-head results; this report and handover should be updated after the run conclusions/artifact are confirmed.
+Both merge-head workflows completed successfully on the exact commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`:
+- Build run #53197573626 — passed; all build/test/package/upload steps passed, including the 45-test JVM suite (45 passed, 0 failed, 0 ignored).
+- API 35 emulator run #53197573659 — passed; the `connectedDebugAndroidTest` job ran and passed **15/15 instrumentation tests**.
+- Artifact: `FitStep_v1.0_Preview`, ID `18425545939`, 38,545,646-byte archive, expires 2027-01-31 20:52:49Z.
+- Downloaded archive SHA-256: `4b33fb7cf671c71647fb4647fb9166141ba8609e208826473414d391cf3d3402`.
+- APK `FitStep_v1.0.apk`: 15,716,860 bytes; SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
+- This is still a preview/debug-compatible artifact, not a production-signed release. Emulator passes do not imply physical-device acceptance.
 
 ## 6. Current project gaps — do not mark release-ready
 
