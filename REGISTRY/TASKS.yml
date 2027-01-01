@@ -203,6 +203,8 @@ tasks:
       worker_accepted_for_fit005: false
       worker_pr17_merge_sha: 6234baa56c3c4178bcceb57882aa458d475dd1f4
       worker_reexecution_required: true
+      compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
+      compliance_enforcement_pr_head: 6e1ead2ac603e40326d1d298111b0f722c1cefc0
     created_on: "2027-01-02"
 
   - id: FIT-007
