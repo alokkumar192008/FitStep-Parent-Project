@@ -63,5 +63,12 @@ class CityAuditTests(unittest.TestCase):
         self.assertEqual(metrics["automated_branch_count"], 1)
         self.assertEqual(metrics["automated_live_branches"], ["dependabot/pip/example-1.2.3"])
 
+    def test_unregistered_non_automation_branch_still_fails(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
+        with patch("scripts.city_audit.fetch_live_branches", return_value=["main", "human/unregistered"]):
+            errors, metrics = validate_live_branches(loaded)
+        self.assertEqual(metrics["unregistered_live_branches"], ["human/unregistered"])
+        self.assertEqual(len(errors), 1)
+
 if __name__ == "__main__":
     unittest.main()
