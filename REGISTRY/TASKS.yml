@@ -179,7 +179,7 @@ tasks:
       base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
       branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-005-multiai-fire-drill
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/13
-      merge_commit_sha: 4d14425cddc1ab9f7e1ff4056ff8912731dcd12c
+      merge_commit_sha: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
       merged_into_main: true
       parent_main_sha_after_integration: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
     created_on: "2027-01-02"
