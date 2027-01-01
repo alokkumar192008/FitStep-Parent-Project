@@ -207,10 +207,15 @@ tasks:
       worker_pr17_merge_sha: 6234baa56c3c4178bcceb57882aa458d475dd1f4
       worker_reexecution_required: true
       compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
-      compliance_enforcement_ci_run: 53209684073
-      compliance_enforcement_ci_result: success
-      compliance_enforcement_ci_tested_head: 62836d761dc73e0d2758ef4498ca5c61a2cd7421
-      compliance_enforcement_latest_head_has_documentation_only_commits: true
+      compliance_enforcement_ci_run: 53209892700
+      compliance_enforcement_ci_result: success_before_integration_bypass_correction
+      compliance_enforcement_ci_tested_head: 80e6d1a2f4cdea78e1c0bd9c759509ab0c7d2020
+      compliance_enforcement_followup_validator_fix_commits:
+        - a2ac772d96ef5248a3c78c7922f8ce9864d78183
+        - 6e0c45ef3ed4089d6313bb483bd59efd1c27b627
+      compliance_enforcement_followup_ci_required: true
+      compliance_enforcement_integration_branch_bypass_found: true
+      compliance_enforcement_integration_branch_bypass_fixed: true
       compliance_enforcement_previous_successful_ci_run: 53207501114
       compliance_enforcement_unit_tests: 28
       compliance_enforcement_markdown_links: 150
