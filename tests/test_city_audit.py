@@ -136,6 +136,21 @@ class CityAuditTests(unittest.TestCase):
             "branch_type": "task", "task_id": "FIT-005", "automation_system": "ci", "status": "active"}]}}
         self.assertEqual(validate_branch_names(loaded), [])
 
+
+    def test_human_branch_rejects_ai_namespace(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"id": "BR-HUMAN", "name": "ai/alok/FIT-005-review",
+            "branch_type": "task", "task_id": "FIT-005", "contributor_short_name": "alok", "status": "active"}]}}
+        errors = validate_branch_names(loaded)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("human/alok/FIT-005-", errors[0])
+
+    def test_automation_branch_rejects_human_namespace(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"id": "BR-AUTO", "name": "human/ci/FIT-005-audit",
+            "branch_type": "task", "task_id": "FIT-005", "automation_system": "ci", "status": "active"}]}}
+        errors = validate_branch_names(loaded)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("automation/ci/FIT-005-", errors[0])
+
     def test_unregistered_non_automation_branch_still_fails(self):
         loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
         with patch("scripts.city_audit.fetch_live_branches", return_value=["main", "human/unregistered"]):
