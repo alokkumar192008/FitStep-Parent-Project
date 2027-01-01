@@ -51,3 +51,9 @@ All project-level governance, map, registry, architecture and release-record cha
 - Clarified which Library digests are recomputed by CI versus recorded from original private/external bytes during FIT-002; renamed audit metrics to avoid implying CI can access files it cannot see.
 - Added strict hexadecimal validation for private pointer digests and tests for pointer digest format.
 - Synchronized the complete FIT-001 task and agent registries into FIT-002 without dropping planned FIT-003/004/005 records.
+
+
+## 2027-01-02 — current verification baseline
+
+- Refreshed city health and current status from the latest FIT-001/FIT-002 review branches and CI evidence.
+- Current FIT-002 CI run #53194565368 passed: 45 snapshot SHA-256 values recomputed, 4 private-pointer digest formats validated, 24 external digest ledger entries validated, 134/134 Markdown links passed, six registries valid, 14 unit tests passed, and build digest format coverage 100% (format only).
