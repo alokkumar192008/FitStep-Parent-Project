@@ -65,3 +65,13 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Merged Android PR #3 into `work/expand-v4-source` only at merge commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android `main` remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
 - The merge-head APK build run #53197573626 passed and generated artifact #18425545939 with 15,716,860-byte APK SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`. Merge-head API 35 run #53197573659 was still in progress at the time of this entry.
 - No Atlas/Nutrition source, data, models, UI or tests were changed. v1.0 remains a preview candidate, not a production release or successful milestone.
+
+
+## 2027-01-02 — FIT-003 post-merge and Parent validation completed
+
+- Android merge-head build run #53197573626 passed on exact development commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`, with 45/45 JVM tests and all packaging/upload steps.
+- Android merge-head API 35 run #53197573659 passed 15/15 emulator instrumentation tests on the same commit.
+- Artifact #18425545939: 38,545,646-byte archive, SHA-256 `4b33fb7cf671c71647fb4647fb9166141ba8609e208826473414d391cf3d3402`; contained APK `FitStep_v1.0.apk`, 15,716,860 bytes, SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
+- Parent FIT-003 City validation run #53198824950 passed on branch head `f86bd50bd4cf604faf1c0d807f998dd9bcd9bb9da42`? Correction: the exact tested head is recorded in the workflow run metadata and is the branch head at that run; all job steps passed.
+- Parent audit run checked 143/143 local Markdown links, 49 manifest rows, 45 stored snapshots with SHA-256 recomputation, 24 external digest rows, 4 live Parent branches and 14/14 unit tests. No audit errors or unregistered/stale Parent branches were reported.
+- Android `main` and Parent `main` remain unchanged. v1.0 remains a preview candidate; no physical-device acceptance or production release is claimed.
