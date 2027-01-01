@@ -68,3 +68,10 @@ All project-level governance, map, registry, architecture and release-record cha
 - Merged Android PR #3 to `work/expand-v4-source` only; Android `main` remained untouched.
 - Verified merge-head APK build run #53197573626 and recorded artifact #18425545939, APK size/hash and archive hash. Merge-head API35 instrumentation run #53197573659 subsequently passed 15/15 emulator tests; build run #53197573626 passed 45/45 JVM tests and produced artifact #18425545939 with verified APK/archive checksums.
 - v1.0 remains a preview candidate and not a successful milestone; physical-device acceptance, licensing, accessibility and release security are not complete.
+
+## 2027-01-01 — FIT-005 worker inspection handover (in progress)
+
+- Recorded the assigned Copilot worker with self-declared identity status, unknown model/version, accountable principal and execution channel.
+- Registered the platform-generated worker branch with its exact `main` base and FIT-005 lead-branch linkage; recorded the branch naming deviation for lead disposition.
+- Added the worker inspection handover and updated FIT-005 navigation, repository refs, current status and timeline. No app or protected feature files changed.
+- Local audits and all 20 unit tests pass; PR #17 remains draft with final-head CI, independent review and integration pending.
