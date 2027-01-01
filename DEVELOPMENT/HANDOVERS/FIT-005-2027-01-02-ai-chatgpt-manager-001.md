@@ -12,7 +12,7 @@
 **Branch ID:** `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`  
 **Base:** `main` at `746343fa5a9575ed194e2c59589f39ddda9df530`  
 **Target:** `main`  
-**Status:** PR #19 open for owner review; exact-head CI passed on the recorded validation checkpoint. A final handover-only update follows that checkpoint and triggers the final CI rerun.
+**Status:** PR #19 open for owner review; both exact-head PR and push City validation runs passed on `37d489825bdd45637ac4b417c2416cd0946d24a8`. The wording below records the original checkpoint and its subsequent correction.
 
 ## Assignment and authority
 
@@ -97,13 +97,22 @@ PR #19 is open: [FIT-005 governance reconciliation](https://github.com/alokkumar
 - On branch head `961ec31ed3b64fd306cbcce4845a38886177bd74`, PR City validation [run #53213364947](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213364947) completed successfully. The corresponding push validation [run #53213360781](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213360781) also completed successfully.
 - Verified CI metrics: 30/30 unit tests; six registry files validated; 152/152 Markdown links; 10/10 accountable live branches registered (100%); five automated Dependabot refs; zero stale registry branches; zero unregistered live branches; 49 Library manifest rows; 45/45 source snapshot SHA-256 recomputations; 24/24 external asset digest entries. Both audits reported no errors.
 - Local tests have not been run in a separate local checkout; no local checkout or local uncommitted state was available through this session. CI is the observed executable validation.
-- This handover-only update follows the recorded checkpoint and triggers another exact-head CI run; its final result is available from PR #19 checks.
+- The earlier checkpoint wording above is superseded by the exact-head verification recorded below; it is retained to explain the sequence of validation.
 - FIT-005 remains in progress. A compliant independent worker contribution is still required.
 - `REPORTS/CITY_HEALTH.md` was deliberately not changed, as explicitly excluded by the owner.
 - No changes to Android application source, Anatomy Atlas, Nutrition implementation/data/assets/tests, repository visibility, licensing or GitHub security settings.
 
-## Next actions
+## Final exact-head verification — 2027-01-02
 
-1. Run and inspect the exact-head City validation workflow for this branch/PR.
-2. Update this handover with the final branch HEAD, PR URL, workflow URL/result and final changed-path summary.
-3. Leave the PR open for owner review; do not merge it.
+The earlier handover checkpoint at `961ec31ed3b64fd306cbcce4845a38886177bd74` is superseded for current CI status by the following exact-head checks. GitHub's workflow-run lookup for the exact commit `37d489825bdd45637ac4b417c2416cd0946d24a8` returned:
+
+- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed successfully. Validation job `164787356574` completed with conclusion `success`.
+- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed successfully. Validation job `164787345849` completed with conclusion `success`.
+
+Both run lookups were made against the exact final head SHA stated above. The earlier pending/rerun wording is superseded; no historical activity entry is rewritten.
+
+## Final state and next action
+
+- PR #19 remains open against `main`.
+- The project owner retains final review and merge authority.
+- The contributing agent must not merge this PR.
