@@ -75,3 +75,10 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Parent FIT-003 City validation run #53198824950 passed on branch head `f86bd50bd4cf604faf1c0d807f998dd9bcd9bb9da42`? Correction: the exact tested head is recorded in the workflow run metadata and is the branch head at that run; all job steps passed.
 - Parent audit run checked 143/143 local Markdown links, 49 manifest rows, 45 stored snapshots with SHA-256 recomputation, 24 external digest rows, 4 live Parent branches and 14/14 unit tests. No audit errors or unregistered/stale Parent branches were reported.
 - Android `main` and Parent `main` remain unchanged. v1.0 remains a preview candidate; no physical-device acceptance or production release is claimed.
+
+
+## 2027-01-02 — FIT-003 timeline correction
+
+- Correction to the previous entry: Parent validation run #53198824950 tested exact Parent FIT-003 branch head `f86bd50bd4cf604faf1c0d807e9754854834f2db`. The earlier line contained a malformed SHA string; the run metadata and this correction are authoritative.
+- That run passed 14/14 unit tests, 143/143 local Markdown links, 6 registry schemas, 49 manifest rows, 45 recomputed source snapshots and 24 external asset-ledger entries; all four live Parent branches reconciled with no stale or unregistered refs.
+- Subsequent documentation/registry bookkeeping commits are included in PR #6 and are subject to the newer branch-head CI run.
