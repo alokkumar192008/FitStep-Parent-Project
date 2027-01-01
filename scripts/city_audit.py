@@ -25,6 +25,8 @@ SCHEMA_MAP = {
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# Dependabot owns short-lived automation branches; they are not human/agent task branches.
+AUTOMATED_BRANCH_PREFIXES = ("dependabot/",)
 
 
 def load_yaml(path: Path):
@@ -179,13 +181,18 @@ def fetch_live_branches():
 def validate_live_branches(loaded):
     actual = set(fetch_live_branches())
     registered = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
-    missing = sorted(actual - registered)
+    automated = {name for name in actual if name.startswith(AUTOMATED_BRANCH_PREFIXES)}
+    accountable = actual - automated
+    missing = sorted(accountable - registered)
     stale = sorted(registered - actual)
     errors = [f"Live GitHub branch is not registered: {name}" for name in missing]
     metrics = {
         "live_branch_count": len(actual),
-        "registered_live_branch_count": len(actual & registered),
-        "registered_branch_coverage_percent": round(100 * len(actual & registered) / len(actual), 2) if actual else None,
+        "accountable_live_branch_count": len(accountable),
+        "registered_live_branch_count": len(accountable & registered),
+        "registered_branch_coverage_percent": round(100 * len(accountable & registered) / len(accountable), 2) if accountable else None,
+        "automated_branch_count": len(automated),
+        "automated_live_branches": sorted(automated),
         "unregistered_live_branches": missing,
         "stale_registry_branches": stale,
     }
