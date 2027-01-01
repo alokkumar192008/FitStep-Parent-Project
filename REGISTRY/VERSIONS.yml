@@ -12,9 +12,9 @@ records:
     pull_request: 3
     pull_request_url: https://github.com/alokkumar192008/FitStep-Android-v4/pull/3
     target_branch: work/expand-v4-source
-    build_id: BUILD-ANDROID-V1-0-PREVIEW-20270102-02
-    built_source_commit: aa8c210a90d8ebfaf5b83f32f5772951807a15de
+    build_id: BUILD-ANDROID-V1-0-PREVIEW-20270102-03
+    built_source_commit: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
     next_major_trigger: v2.0
     successful_milestone: false
     user_facing_release: not_verified
-    notes: PR #3 is merged into the Android development branch (merge commit 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42) but not into main. The successful v1.0 preview artifact was built on the exact PR head aa8c210a90d8ebfaf5b83f32f5772951807a15de; merge-head rebuild and instrumentation are being checked separately. Candidate remains not a successful milestone until v2.0 exists and is accepted under the custom owner-defined X.Y rule.
+    notes: PR #3 is merged into the Android development branch (merge commit 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42) but not into main. The successful v1.0 preview artifact was rebuilt on exact merge head 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; build run #53197573626 and API35 instrumentation #53197573659 both passed. Candidate remains not a successful milestone until v2.0 exists and is accepted under the custom owner-defined X.Y rule.
