@@ -24,7 +24,7 @@ def audit_external_assets(root: Path):
     if not path.is_file():
         return [f"Missing external asset checksum ledger: {EXTERNAL_ASSETS}"], {
             "external_asset_rows": 0,
-            "external_asset_sha256_verified": 0,
+            "external_asset_digest_entries_validated": 0,
             "external_exact_duplicate_groups": 0,
         }
     with path.open("r", encoding="utf-8", newline="") as handle:
@@ -37,7 +37,7 @@ def audit_external_assets(root: Path):
     if missing:
         return [f"External asset ledger missing columns: {missing}"], {
             "external_asset_rows": len(rows),
-            "external_asset_sha256_verified": 0,
+            "external_asset_digest_entries_validated": 0,
             "external_exact_duplicate_groups": 0,
         }
     ids = [row.get("asset_id", "").strip() for row in rows]
@@ -45,7 +45,7 @@ def audit_external_assets(root: Path):
         errors.append("External asset ledger contains duplicate asset_id values")
     by_hash = {}
     by_group = {}
-    sha_verified = 0
+    digest_entries_validated = 0
     for row in rows:
         asset_id = row.get("asset_id", "<unknown>")
         filename = row.get("original_filename", "").strip()
@@ -64,7 +64,7 @@ def audit_external_assets(root: Path):
         if len(digest) != SHA256_LEN or any(c not in "0123456789abcdef" for c in digest):
             errors.append(f"{asset_id}: invalid/missing SHA-256")
         else:
-            sha_verified += 1
+            digest_entries_validated += 1
             by_hash.setdefault(digest, []).append(row)
         if status != "materialized_and_sha256_verified":
             errors.append(f"{asset_id}: asset bytes are not marked materialized_and_sha256_verified")
@@ -84,7 +84,7 @@ def audit_external_assets(root: Path):
             errors.append(f"Duplicate group {group} contains different or missing SHA-256 values")
     report = {
         "external_asset_rows": len(rows),
-        "external_asset_sha256_verified": sha_verified,
+        "external_asset_digest_entries_validated": digest_entries_validated,
         "external_exact_duplicate_groups": len(by_group),
     }
     return errors, report
@@ -98,7 +98,8 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
     errors = []
     snapshot_count = 0
     sha1_verified = 0
-    sha256_verified = 0
+    snapshot_sha256_recomputed = 0
+    pointer_sha256_format_validated = 0
     pointer_count = 0
 
     for row in rows:
@@ -108,7 +109,7 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
         expected_sha256 = (row.get("sha256") or "").strip().lower()
         snapshot = (row.get("snapshot_path") or "").strip()
 
-        if len(source_sha) != SHA1_LEN:
+        if len(source_sha) != SHA1_LEN or any(c not in "0123456789abcdef" for c in source_sha):
             errors.append(f"{doc_id}: invalid/missing source Git blob SHA-1")
             continue
         try:
@@ -121,10 +122,10 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
 
         if not snapshot:
             pointer_count += 1
-            if len(expected_sha256) != SHA256_LEN:
-                errors.append(f"{doc_id}: pointer record lacks verified SHA-256")
-            elif require_sha256:
-                sha256_verified += 1
+            if len(expected_sha256) != SHA256_LEN or any(c not in "0123456789abcdef" for c in expected_sha256):
+                errors.append(f"{doc_id}: pointer record lacks a valid 64-character SHA-256 digest")
+            else:
+                pointer_sha256_format_validated += 1
             continue
 
         snapshot_count += 1
@@ -149,7 +150,7 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
             if actual_sha256 != expected_sha256:
                 errors.append(f"{doc_id}: SHA-256 mismatch expected={expected_sha256} actual={actual_sha256}")
             else:
-                sha256_verified += 1
+                snapshot_sha256_recomputed += 1
         elif require_sha256:
             errors.append(f"{doc_id}: SHA-256 is not populated in manifest")
 
@@ -167,7 +168,8 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
         "snapshot_files": snapshot_count,
         "private_pointer_records": pointer_count,
         "source_git_blob_sha1_verified": sha1_verified,
-        "sha256_verified_or_pointer_verified": sha256_verified,
+        "snapshot_sha256_recomputed": snapshot_sha256_recomputed,
+        "private_pointer_sha256_format_validated": pointer_sha256_format_validated,
         "errors": errors,
         "status": "failed" if errors else "passed",
     }

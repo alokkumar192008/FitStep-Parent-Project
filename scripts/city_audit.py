@@ -206,7 +206,7 @@ def run_audit(root: Path, github=False):
         "markdown_local_links_passed": link_passed,
         "markdown_link_pass_rate_percent": round(100 * link_passed / link_count, 2) if link_count else None,
         "build_records": len(loaded.get("BUILDS.yml", {}).get("builds", [])),
-        "build_checksum_coverage_percent": None,
+        "build_digest_format_coverage_percent": None,
     }
     builds = loaded.get("BUILDS.yml", {}).get("builds", [])
     if builds:
@@ -219,7 +219,7 @@ def run_audit(root: Path, github=False):
             apk_valid = not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"]))
             if source_valid and archive_valid and apk_valid:
                 complete += 1
-        report["build_checksum_coverage_percent"] = round(100 * complete / len(builds), 2)
+        report["build_digest_format_coverage_percent"] = round(100 * complete / len(builds), 2)
     if github:
         branch_errors, branch_metrics = validate_live_branches(loaded)
         errors.extend(branch_errors)

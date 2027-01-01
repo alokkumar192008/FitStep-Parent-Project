@@ -51,6 +51,7 @@ class LibraryAuditTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["source_git_blob_sha1_verified"], 1)
+        self.assertEqual(report["snapshot_sha256_recomputed"], 1)
 
     def test_modified_snapshot_fails_git_blob_check(self):
         content = b"# FitStep\nOriginal text\n"
@@ -74,6 +75,8 @@ class LibraryAuditTests(unittest.TestCase):
         errors, report=audit_manifest(root,require_sha256=True)
         self.assertEqual(errors,[])
         self.assertEqual(report["private_pointer_records"],1)
+        self.assertEqual(report["private_pointer_sha256_format_validated"],1)
+        self.assertEqual(report["snapshot_sha256_recomputed"],0)
 
 
     def write_external_assets(self, root: Path, rows):
@@ -104,6 +107,7 @@ class LibraryAuditTests(unittest.TestCase):
         errors, report = audit_external_assets(root)
         self.assertEqual(errors, [])
         self.assertEqual(report["external_asset_rows"], 2)
+        self.assertEqual(report["external_asset_digest_entries_validated"], 2)
         self.assertEqual(report["external_exact_duplicate_groups"], 1)
 
     def test_external_asset_ledger_rejects_ungrouped_exact_duplicates(self):
@@ -157,6 +161,20 @@ class LibraryAuditTests(unittest.TestCase):
             writer.writerow(values)
         errors, _ = audit_external_assets(root)
         self.assertTrue(any("invalid external asset byte size" in error for error in errors))
+
+    def test_pointer_record_rejects_non_hex_sha256(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "LIBRARY").mkdir()
+        self.write_empty_external_assets(root)
+        fields = ["document_id", "source_git_blob_sha1", "source_size_bytes", "sha256", "snapshot_path"]
+        row = {"document_id":"FTDOC-PRIVATE","source_git_blob_sha1":"1"*40,
+               "source_size_bytes":"100","sha256":"g"*64,"snapshot_path":""}
+        with (root / "LIBRARY" / "MANIFEST.csv").open("w",encoding="utf-8",newline="") as h:
+            w=csv.DictWriter(h,fieldnames=fields); w.writeheader(); w.writerow(row)
+        errors, _ = audit_manifest(root,require_sha256=True)
+        self.assertTrue(any("valid 64-character SHA-256" in error for error in errors))
 
 if __name__ == "__main__":
     unittest.main()
