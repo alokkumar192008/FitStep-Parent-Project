@@ -91,6 +91,23 @@ class CityAuditTests(unittest.TestCase):
         self.assertEqual(validate_pull_request_branch(loaded, "ai/worker/FIT-007"), [])
 
 
+    def test_only_canonical_main_integration_branch_is_exempt(self):
+        loaded = {"BRANCHES.yml": {"branches": [
+            {"id": "BR-MAIN", "name": "main", "branch_type": "integration", "status": "active"},
+            {"id": "BR-OTHER", "name": "release/anything", "branch_type": "integration", "status": "active"},
+        ]}}
+        errors = validate_branch_names(loaded)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("task_id must use FIT-### format", errors[0])
+
+    def test_integration_branch_cannot_be_used_as_pr_head(self):
+        loaded = {"BRANCHES.yml": {"branches": [
+            {"id": "BR-MAIN", "name": "main", "branch_type": "integration", "status": "active"}
+        ]}}
+        errors = validate_pull_request_branch(loaded, "main")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("integration branch", errors[0])
+
     def test_registered_ai_branch_name_must_match_agent_and_task(self):
         loaded = {
             "AGENTS.yml": {"agents": [{"id": "AI-CHATGPT-001", "agent_type": "AI", "branch_short_name": "chatgpt"}]},
