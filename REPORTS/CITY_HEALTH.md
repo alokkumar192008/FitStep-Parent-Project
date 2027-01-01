@@ -1,46 +1,47 @@
 # City health report
 
 **Snapshot date:** 2027-01-02  
-**Status:** FIT-003 report/registry changes are on the review branch; final Parent CI must confirm the post-audit metrics.
+**Status:** FIT-003 review PR #6 is open/non-draft/mergeable. Current reviewed head passed Parent City validation run #53199085279.
 
 ## Current live branch inventory
 
 | Metric | Current result | What it proves |
 |---|---:|---|
 | Registered Parent branches | 4/4 | Live Parent refs observed: main, FIT-001, FIT-002 and FIT-003; all are present in REGISTRY/BRANCHES.yml |
-| Android branches | 7 | Live GitHub refs are inventoried in REPORTS/ANDROID_REPOSITORY_AUDIT.md; one is an isolated spec-extraction helper |
+| Android branches | 7 | All live Android refs are inventoried in REPORTS/ANDROID_REPOSITORY_AUDIT.md; includes one isolated spec-extraction helper |
 | Android protected branches | 0/7 | GitHub reports protected=false for each observed Android branch |
 | Parent protected branches | 0/4 | GitHub reports protected=false for each observed Parent branch |
 
-## Latest verified Parent CI baseline before FIT-003 additions
+## FIT-003 current-head validation
 
-| Metric | Previous baseline | Interpretation |
+[Parent City validation run #53199085279](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53199085279) passed on PR #6 head `f667574f6b37e587c2bf2b94c95cb2fb920b5404`.
+
+| Metric | Result | Interpretation |
 |---|---:|---|
-| Registry/schema integrity | 6/6 | The six structured registry files validated against their schemas |
-| Markdown local links | 134/134 | All links in the then-current Parent docs resolved; new FIT-003 documents require a fresh scan |
-| City audit unit tests | 14/14 | All governance/Library audit tests passed; a fresh run is required for current head |
-| Library source snapshots | 45/45 | CI recomputed source Git blob SHA-1 and SHA-256 from stored snapshot bytes |
-| Private binary pointers | 4/4 | CI validated digest format/presence; raw private bytes are not in the public repository |
-| External Library digest records | 24/24 | CI validated digest format, status claims and duplicate groups; original external bytes are not available to CI |
-| External exact duplicate groups | 4 | Recorded exact duplicate groups remain retained; no copy was deleted |
-| Build digest format coverage | 1/1 | The prior baseline validated the then-current build source/artifact digest formats |
+| Registry/schema integrity | 6/6 | All six structured registry files validated against schemas |
+| Markdown local links | 143/143 | All local Markdown links in the checked branch resolved |
+| City audit unit tests | 14/14 | All governance/Library audit tests passed |
+| Library manifest records | 49 | 45 exact Markdown snapshots + four private binary source pointers |
+| Source snapshots | 45/45 | CI recomputed SHA-256 from stored snapshot bytes (and checked source Git blob identity) |
+| Private binary pointers | 4 | Pointer digests/format are validated; private raw bytes are not in public Git |
+| External Library asset digest records | 24/24 | CI validates ledger entries and duplicate grouping; original external bytes are not in public Git |
+| Live Parent branch reconciliation | 4/4 | All live refs registered; no stale or unregistered branches |
+| External exact duplicate groups | 4 | Exact duplicates remain retained; no copies deleted |
 
-The report and handover added for FIT-003 are now part of the review branch. Do not reuse the pre-FIT-003 link/test denominators as if they were measured on this current head; refresh from the new FIT-003 CI run before merging.
+## Android v1.0 build integrity
 
-## Current Android build integrity
-
-- Candidate v1.0 source commit: `aa8c210a90d8ebfaf5b83f32f5772951807a15de`.
-- Candidate merged to development: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android main unchanged.
+- Candidate source commit: `aa8c210a90d8ebfaf5b83f32f5772951807a15de`.
+- Merged development head: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android main remains unchanged.
 - Merge-head Build run #53197573626 passed and generated artifact #18425545939.
 - APK: 15,716,860 bytes; SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
-- Merge-head API35 run #53197573659 passed 15/15 emulator instrumentation tests on exact commit 48c6661. This evidence is separate from PR-head CI.
-- v1.0 is a preview candidate, not a production-signed release or successful feature milestone.
+- Merge-head API35 run #53197573659 passed 15/15 emulator instrumentation tests.
+- v1.0 remains a preview candidate, not a production-signed release or successful feature milestone.
 
 ## Interpretation rules
 
 - Report numerator and denominator. Do not display 100% when the denominator is zero; use N/A.
 - A successful CI check does not mean the human governance review or GitHub branch protection is active.
-- Snapshot hashes are recomputed from bytes stored in Parent. Private-pointer and external Library hashes were calculated from original bytes during FIT-002; Parent CI only validates ledger fields because it cannot access those bytes.
+- Snapshot hashes are recomputed from bytes stored in Parent. Private-pointer and external Library hashes were calculated from original bytes during FIT-002; Parent CI validates ledger fields because it cannot access those private/external bytes.
 - A branch with unknown owner/task remains unclassified, not implicitly registered because its name exists.
 - Reviews and stale counts use UTC timestamps from GitHub where available.
 
