@@ -85,7 +85,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_progress
+    status: in_review
     scope:
       - Inspect all live Android branches, PR histories, merge destinations, commit heads and branch protection states.
       - Reconcile stale progress ledgers, architecture inventories, task references and previous build records against current GitHub evidence.
@@ -118,6 +118,7 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/5
       branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-003-android-audit
+      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/6
     created_on: "2027-01-02"
   - id: FIT-004
     issue: null
