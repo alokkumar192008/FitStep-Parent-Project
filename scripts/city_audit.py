@@ -127,7 +127,9 @@ def validate_branch_names(loaded):
     errors = []
     agents = {row.get("id"): row for row in loaded.get("AGENTS.yml", {}).get("agents", [])}
     for branch in loaded.get("BRANCHES.yml", {}).get("branches", []):
-        if branch.get("branch_type") == "integration":
+        # The sole integration-branch exemption is the canonical main ref.
+        # Any other integration record must not bypass contributor naming rules.
+        if branch.get("branch_type") == "integration" and branch.get("name") == "main":
             continue
         status = branch.get("status")
         if branch.get("compliance_status") == "non_compliant":
@@ -210,6 +212,8 @@ def validate_pull_request_branch(loaded, head_ref, head_actor=None):
     branch = by_name.get(head_ref)
     if branch is None:
         return [f"PR head branch {head_ref!r} is not registered in REGISTRY/BRANCHES.yml"]
+    if branch.get("branch_type") == "integration":
+        return [f"PR head branch {head_ref!r} is an integration branch and cannot be used as a contributor PR head"]
     if branch.get("status") in {"abandoned", "closed"} or branch.get("compliance_status") == "non_compliant":
         return [f"PR head branch {head_ref!r} is abandoned/non-compliant and cannot be accepted"]
     return []
