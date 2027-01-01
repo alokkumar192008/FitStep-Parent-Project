@@ -32,7 +32,7 @@ PR-head `aa8c210a90d8ebfaf5b83f32f5772951807a15de`:
 
 Merged development head `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`:
 - Build run #53197573626 passed. New artifact ID 18425545939; APK SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`; 15,716,860 bytes.
-- API 35 instrumentation run #53197573659 was still in progress at this snapshot. Do not mark the merge verification fully green until it completes successfully.
+- API 35 instrumentation run #53197573659 passed on the exact merge head: 15/15 emulator instrumentation tests. Both merge-head workflows are green.
 
 ## FIT-002 — Central Library
 
