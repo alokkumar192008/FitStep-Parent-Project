@@ -6,7 +6,7 @@ Configure repository rulesets/branch protection, required status checks, code-ow
 
 ## FIT-005 — Multi-agent coordination fire drill — in progress
 
-Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker (GitHub Copilot cloud agent is intended). The lead setup has merged in PR #13; the distinct worker still needs to be assigned to issue #12 and must self-declare its actual identity and registered branch. The fire drill is not complete.
+Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker. The lead setup merged in PR #13. Copilot PR #17 is preserved as historical evidence but rejected for task acceptance because its platform-generated `copilot/` branch violates the mandatory `ai/<agent-short-name>/FIT-005-<purpose>` convention. A different execution path/provider must create and register a compliant branch before implementation. No exception is permitted.
 
 ## FIT-006 — First governed development workflow — planned
 
