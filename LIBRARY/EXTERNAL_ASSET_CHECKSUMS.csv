@@ -1,4 +1,4 @@
-asset_id,original_filename,store,added_at,mime_type,size_bytes,sha256,asset_class,duplicate_group,verification_status,notes
+asset_id,original_filename,added_at,mime_type,size_bytes,sha256,asset_class,duplicate_group,verification_status,notes
 "FSASSET-001","1000126904.webp","2026-12-27T18:25:55+00:00","image/webp","34710","c5075d50898d50c4cc3d39a0a62afd82fa61565b54661bf9fc2472fad2121b83","ui_screenshot","","materialized_and_sha256_verified",""
 "FSASSET-002","1000126940.webp","2026-12-27T18:25:51+00:00","image/webp","30896","31e8c35b9700af61ffa50aded68120d83192dd6ffe83ed150c6601eae62113c0","ui_screenshot","IMG-001","materialized_and_sha256_verified","Exact duplicate bytes with Screenshot_2026-12-27-23-38-09-24_1b6211f71329986ee9d64d9ab487cb90.webp"
 "FSASSET-003","1000126946.webp","2026-12-27T20:35:36+00:00","image/webp","64682","c4f62145bae57fa43ee4342426fd2751183ae0c1bbbd323db0394ce4527fb002","ui_screenshot","","materialized_and_sha256_verified",""

@@ -126,5 +126,25 @@ class LibraryAuditTests(unittest.TestCase):
         errors, _ = audit_external_assets(root)
         self.assertTrue(any("invalid/missing SHA-256" in error for error in errors))
 
+    def test_external_asset_ledger_rejects_shifted_extra_column_header(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "LIBRARY").mkdir()
+        fields = ["asset_id", "original_filename", "store", "added_at", "mime_type",
+                  "size_bytes", "sha256", "asset_class", "duplicate_group",
+                  "verification_status", "notes"]
+        values = ["A1", "copy.zip", "2027-01-01T00:00:00Z", "application/zip",
+                  "123", "a" * 64, "source_archive", "",
+                  "materialized_and_sha256_verified", ""]
+        with (root / "LIBRARY" / "EXTERNAL_ASSET_CHECKSUMS.csv").open(
+            "w", encoding="utf-8", newline=""
+        ) as handle:
+            writer = csv.writer(handle)
+            writer.writerow(fields)
+            writer.writerow(values)
+        errors, _ = audit_external_assets(root)
+        self.assertTrue(any("invalid external asset byte size" in error for error in errors))
+
 if __name__ == "__main__":
     unittest.main()
