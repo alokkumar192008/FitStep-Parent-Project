@@ -32,3 +32,20 @@ agents:
     status: inactive
     first_registered: "2027-01-01"
     notes: Self-declared Copilot worker; model/version is not exposed. The FIT-005 attempt used a platform-generated copilot/ branch that violates the mandatory project naming convention. PR #17 was merged but its branch is marked abandoned/non-compliant and the work is not accepted as the FIT-005 worker. No exception is granted.
+  - id: AI-CHATGPT-MANAGER-001
+    declared_name: ChatGPT Manager
+    provider: OpenAI
+    agent_type: AI
+    declared_model: GPT-6
+    branch_short_name: chatgpt-manager
+    identity_status: self_declared
+    accountability_principal: alokkumar192008
+    principal_basis: Explicit project-owner approval for supporting FIT-005 governance reconciliation on 2027-01-02.
+    github_actor: integration_mediated
+    github_actor_verification: GitHub operations are performed through an integration; inspect commit author/committer and audit events separately. The declared AI session identity is not cryptographically verified.
+    execution_channel: ChatGPT session with GitHub connector-mediated repository operations
+    current_task_ids:
+      - FIT-005
+    status: active
+    first_registered: "2027-01-02"
+    notes: Supporting governance coordinator and verifier. Separate declared session of OpenAI GPT-6, not a different provider and not an accepted independent FIT-005 worker.

@@ -105,3 +105,31 @@ All project-level governance, map, registry, architecture and release-record cha
 - Corrected the branch-name validator so only canonical `main` is exempt from contributor naming checks, and integration branches cannot be PR heads.
 - Exact pre-documentation-sync PR-head CI run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed 30/30 unit tests, six registry schemas, 150/150 local Markdown links and 9/9 accountable live branch registrations, with zero stale or unregistered refs.
 - Reconciled the current FIT-005 handover, task evidence, roadmap and repository map. The resulting documentation commit still requires its own exact-head CI check before PR #18 can be merged.
+
+## 2027-01-02 — FIT-005 PR #18 merge and governance reconciliation
+
+- Reconciled the Parent main SHA in the current-status roadmap and repository map to PR #18 merge commit `746343fa5a9575ed194e2c59589f39ddda9df530`; retained PR #18's historical base SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- Updated FIT-005 handover and branch registry to record PR #18 as merged, with exact PR-head and merge-commit CI evidence.
+- Registered supporting session `AI-CHATGPT-MANAGER-001` and branch `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`; kept FIT-005 accepted independent worker list unchanged.
+- Added a dedicated evidence-based handover and navigation links. No Android, Anatomy Atlas or Nutrition files were changed.
+
+- Opened [PR #19](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19) for owner review; final exact-head City validation is pending.
+
+
+## 2027-01-02 — FIT-005 PR #19 exact-head CI wording correction
+
+Correction to the preceding PR #19 opening entry: the final exact-head CI was not pending. GitHub confirms both workflows completed successfully on exact branch/PR head `37d489825bdd45637ac4b417c2416cd0946d24a8`:
+
+- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed, conclusion `success`.
+- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed, conclusion `success`.
+
+The original pending wording above is retained as a historical snapshot of the PR-opening state. This correction supersedes it for current status.
+
+## 2027-01-02 — FIT-005 PR #19 final exact-head CI verification
+
+Correction to the earlier PR #19 entries that described final exact-head validation as pending: those statements are preserved as historical snapshots of their respective points in time. At this historical verification checkpoint, PR #19 head was `6c4d8525e5f81138d80afc9ef68c78947a1990af`; both exact-head City validation runs completed successfully on that SHA. Later documentation-only commits advanced the branch. This checkpoint and its runs are historical, not current-head evidence; the current head and its exact-head checks are recorded in the live PR #19 description:
+
+- PR-triggered run [#53213902434](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213902434): success.
+- Push-triggered run [#53213897349](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213897349): success.
+
+Previously successful checkpoints #53213688575/#53213686344, #53213441004/#53213437509 and #53213364947/#53213360781 remain historical records for their own SHAs. This entry superseded the older pending/in-progress wording at that checkpoint. Later commits advanced the branch; no historical record is rewritten. PR #19 remains open and unmerged for owner review.

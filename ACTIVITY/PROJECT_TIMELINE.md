@@ -168,3 +168,36 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Restricted the exemption to canonical `main` and rejected integration branches as contributor PR heads; added regression tests for both conditions.
 - Exact PR-head run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 tests, six schemas, 150/150 links, 100% accountable branch registration, no stale or unregistered refs.
 - Follow-on handover/status/registry reconciliation is documentation-only; its resulting PR head still requires a green exact-head CI run before merge.
+
+## 2027-01-02 — ChatGPT Manager FIT-005 supporting branch registered
+
+- Project owner approved the bounded governance reconciliation assignment.
+- Declared supporting agent `AI-CHATGPT-MANAGER-001` (ChatGPT Manager, OpenAI, GPT-6; self-declared identity; integration-mediated GitHub actor) under accountable principal `alokkumar192008`.
+- Re-verified Parent `main` at `746343fa5a9575ed194e2c59589f39ddda9df530` immediately before branch creation.
+- Created `ai/chatgpt-manager/FIT-005-governance-reconciliation` from that exact SHA and registered branch `BR-SUPPORT-FIT-005-CHATGPT-MANAGER` with FIT-005.
+- This is a supporting governance contribution; `accepted_worker_agent_ids` remains unchanged and no independent-worker acceptance is claimed.
+
+## 2027-01-02 — ChatGPT Manager governance reconciliation PR opened
+
+- Opened [Parent PR #19](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19) from `ai/chatgpt-manager/FIT-005-governance-reconciliation` into `main`.
+- Registered PR #19 against `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`; task remains in progress and the accepted independent-worker list remains empty.
+- Final exact-head City validation is pending; owner review and merge decision remain outstanding.
+
+
+## 2027-01-02 — FIT-005 PR #19 exact-head CI wording correction
+
+Correction to the preceding PR #19 opening entry: the final exact-head CI was not pending. GitHub confirms both workflows completed successfully on exact branch/PR head `37d489825bdd45637ac4b417c2416cd0946d24a8`:
+
+- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed, conclusion `success`.
+- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed, conclusion `success`.
+
+The original pending wording above is retained as a historical snapshot of the PR-opening state. This correction supersedes it for current status.
+
+## 2027-01-02 — FIT-005 PR #19 final exact-head CI verification
+
+Correction to the preceding PR #19 CI wording entries: those entries are retained as historical checkpoints. At this historical verification checkpoint, PR #19 branch head was `6c4d8525e5f81138d80afc9ef68c78947a1990af`. Both City validation workflows completed successfully on that SHA. Later documentation-only commits advanced the branch; this checkpoint and its runs are historical, not current-head evidence. The current head and exact-head checks are recorded in the live PR #19 description:
+
+- Pull-request validation [run #53213902434](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213902434): success.
+- Push-triggered validation [run #53213897349](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213897349): success.
+
+Earlier successful runs #53213688575/#53213686344 (checkpoint `1b4be115...`), #53213441004/#53213437509 (checkpoint `37d4898...`) and #53213364947/#53213360781 (checkpoint `961ec31...`) remain historical and are not represented as checks on the final head. This entry superseded the older pending/in-progress wording at that checkpoint. Later commits advanced the branch, so this is retained as historical evidence. PR #19 remains open and unmerged pending owner review.
