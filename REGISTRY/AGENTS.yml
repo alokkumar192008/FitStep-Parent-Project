@@ -5,6 +5,7 @@ agents:
     provider: OpenAI
     agent_type: AI
     declared_model: GPT-6
+    branch_short_name: chatgpt
     identity_status: self_declared
     accountability_principal: alokkumar192008
     principal_basis: Repository owner and explicit requester for FIT-001 in this conversation
@@ -20,6 +21,7 @@ agents:
     provider: GitHub
     agent_type: AI
     declared_model: null
+    branch_short_name: copilot
     identity_status: self_declared
     accountability_principal: alokkumar192008
     principal_basis: Assigned to issue #12 by the repository owner as the FIT-005 worker.
