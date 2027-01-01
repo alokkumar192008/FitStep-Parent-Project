@@ -1,8 +1,8 @@
 # Completed work
 
-## FIT-001 work performed on review branch
+## FIT-001 governance foundation merged through PR #2
 
-The following bootstrap files and source-repository observations have been created. This is not yet an approved/merged governance release.
+The governance foundation, maps, registries, schemas, audit tooling and source-repository baseline were merged into Parent `main` on 2027-01-02. FIT-002 and FIT-003 were completed and integrated afterward, as recorded below.
 
 - Initial constitution, policy precedence and detailed AI/human operating procedures.
 - Separate rules for entry/history, repository inspection, branch creation, joining an existing branch, sub-branches, documentation maintenance, versioning, builds/releases, review and handover.
@@ -10,7 +10,7 @@ The following bootstrap files and source-repository observations have been creat
 - Agent, task, branch, build, version and feature registries plus JSON schemas.
 - Android source discovery and v1.0 candidate build provenance.
 - City audit tooling, tests, CI workflow, CODEOWNERS, Dependabot and PR/issue templates.
-- Original source documents not copied or modified; intake task FIT-002 remains planned.
+- Original private source binaries were not copied into the public Parent repository. FIT-002 Library intake and FIT-003 Android audit are completed and merged.
 
 
 ## 2027-01-02 — FIT-001, FIT-002 and FIT-003 integration confirmed
