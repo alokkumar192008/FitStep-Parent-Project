@@ -160,3 +160,11 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Updated the review policy to recognize the accountable project owner as the trusted human reviewer and final merge authority.
 - Defined owner sign-off for integration-mediated PRs attributed to the owner's GitHub account: if GitHub prevents a formal self-approval, the owner personally reviews and merges; AI agents cannot approve or decide on the owner's behalf.
 - No outside reviewer requirement was added. Existing AI self-approval prohibition remains in force.
+
+
+## 2027-01-02 — FIT-005 integration-branch exemption bypass corrected
+
+- Independent review identified that any `branch_type: integration` record could bypass naming validation and that integration refs were not rejected as PR heads.
+- Restricted the exemption to canonical `main` and rejected integration branches as contributor PR heads; added regression tests for both conditions.
+- Exact PR-head run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 tests, six schemas, 150/150 links, 100% accountable branch registration, no stale or unregistered refs.
+- Follow-on handover/status/registry reconciliation is documentation-only; its resulting PR head still requires a green exact-head CI run before merge.

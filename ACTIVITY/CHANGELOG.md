@@ -98,3 +98,10 @@ All project-level governance, map, registry, architecture and release-record cha
 - Clarified that the accountable project owner is the trusted human reviewer and retains final review/merge authority, including governance and CI changes.
 - AI-assisted technical review is supporting evidence; no outside reviewer is required unless the owner requests one. AI agents cannot approve their own work or make the owner's decision.
 - Documented the GitHub identity edge case: when integration-mediated work is attributed to the owner account and GitHub blocks self-approval, the owner's personally reviewed merge records the sign-off.
+
+
+## 2027-01-02 — FIT-005 integration-branch bypass corrected and validated
+
+- Corrected the branch-name validator so only canonical `main` is exempt from contributor naming checks, and integration branches cannot be PR heads.
+- Exact pre-documentation-sync PR-head CI run [#53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed 30/30 unit tests, six registry schemas, 150/150 local Markdown links and 9/9 accountable live branch registrations, with zero stale or unregistered refs.
+- Reconciled the current FIT-005 handover, task evidence, roadmap and repository map. The resulting documentation commit still requires its own exact-head CI check before PR #18 can be merged.
