@@ -1,0 +1,42 @@
+schema_version: 1
+builds:
+  - id: BUILD-ANDROID-V1-0-PREVIEW-20270101-01
+    product: FitStep Android
+    product_version: v1.0
+    disposition: candidate_preview
+    repository: alokkumar192008/FitStep-Android-v4
+    source_ref: chore/clean-repository-versioning
+    source_commit: b27d290454b34adf6b5ee144be3c4b805626603c
+    source_commit_is_current_branch_head: false
+    latest_branch_head_at_audit: aa8c210a90d8ebfaf5b83f32f5772951807a15de
+    commits_after_build: 2
+    post_build_diff: docs/PROJECT_PROGRESS.md; docs/agent-team/ACTIVE.md
+    task_id: null
+    produced_by: previously recorded app-repository workflow; agent attribution requires separate investigation
+    workflow:
+      id: 53109789976
+      name: Build FitStep preview APK
+      conclusion: success
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53109789976
+      created_at: "2027-01-01T07:56:10Z"
+      updated_at: "2027-01-01T08:00:32Z"
+    artifact:
+      name: FitStep_v1.0_Preview
+      id: 18390230361
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53109789976/artifacts/18390230361
+      archive_sha256: d3c9ca5b70b459e4d9b2674f2410fa732e73342aeabbfaf95c745ef1114c25fc
+      size_bytes: 38545026
+      expires_at: "2027-01-31T08:00:26Z"
+    apk:
+      filename: FitStep_v1.0.apk
+      size_bytes: 15716858
+      sha256: 747649243bd32f69ecbb4de5a34fef14df86c09385267121c555ff267db28d76
+    tests:
+      apk_jvm_workflow: success
+      repository_layout_workflow: success
+      api35_instrumentation_workflow: success
+      api35_instrumentation_run: 53109789882
+      physical_device_acceptance: not_performed
+    release_approval: not_recorded
+    successful_milestone: false
+    notes: Build is from b27d; current candidate branch head is aa8c, two docs-only commits ahead. The build does not include those documentation commits, and the parent app PR remains open against work/expand-v4-source.

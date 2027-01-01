@@ -1,0 +1,32 @@
+name: Project task
+description: Register a traceable FitStep task
+title: "FIT-### — "
+labels: ["task"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Obtain the next ID from REGISTRY/TASKS.yml.
+      placeholder: FIT-###
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and acceptance criteria
+      description: State the outcome and verifiable completion evidence.
+    validations:
+      required: true
+  - type: input
+    id: principal
+    attributes:
+      label: Accountable human principal
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, non-goals and protected areas
+    validations:
+      required: true

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FitStep agent registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "agents"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "declared_name",
+          "provider",
+          "agent_type",
+          "identity_status",
+          "accountability_principal",
+          "github_actor",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AI-[A-Z0-9-]+$"
+          },
+          "declared_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent_type": {
+            "enum": [
+              "AI",
+              "human",
+              "automation",
+              "service"
+            ]
+          },
+          "declared_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "identity_status": {
+            "enum": [
+              "self_declared",
+              "verified_by_provider",
+              "human_verified",
+              "service_identity",
+              "unknown"
+            ]
+          },
+          "accountability_principal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principal_basis": {
+            "type": "string"
+          },
+          "github_actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "github_actor_verification": {
+            "type": "string"
+          },
+          "current_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "suspended",
+              "retired"
+            ]
+          },
+          "first_registered": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

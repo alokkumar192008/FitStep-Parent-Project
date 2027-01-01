@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FitStep build registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "builds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "product",
+          "product_version",
+          "disposition",
+          "repository",
+          "source_ref",
+          "source_commit",
+          "workflow",
+          "tests"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^BUILD-[A-Z0-9-]+$"
+          },
+          "product": {
+            "type": "string"
+          },
+          "product_version": {
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "experiment",
+              "candidate_preview",
+              "candidate_release",
+              "accepted_release",
+              "failed",
+              "superseded"
+            ]
+          },
+          "repository": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "source_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "task_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "produced_by": {
+            "type": "string"
+          },
+          "workflow": {
+            "type": "object"
+          },
+          "artifact": {
+            "type": "object",
+            "required": [
+              "archive_sha256"
+            ],
+            "properties": {
+              "archive_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          },
+          "apk": {
+            "type": "object",
+            "required": [
+              "sha256"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
+          },
+          "tests": {
+            "type": "object"
+          },
+          "release_approval": {
+            "type": "string"
+          },
+          "successful_milestone": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

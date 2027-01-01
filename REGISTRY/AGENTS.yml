@@ -1,0 +1,18 @@
+schema_version: 1
+agents:
+  - id: AI-CHATGPT-001
+    declared_name: ChatGPT
+    provider: OpenAI
+    agent_type: AI
+    declared_model: GPT-6
+    identity_status: self_declared
+    accountability_principal: alokkumar192008
+    principal_basis: Repository owner and explicit requester for FIT-001 in this conversation
+    github_actor: integration_mediated
+    github_actor_verification: Inspect actual commit author/committer and audit events; do not infer from the agent name
+    current_task_ids:
+      - FIT-001
+      - FIT-002
+    status: active
+    first_registered: "2027-01-01"
+    notes: This entry identifies the declared assistant and accountable repository owner; it is not cryptographic model identity.

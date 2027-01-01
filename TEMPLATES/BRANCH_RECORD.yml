@@ -1,0 +1,16 @@
+id: BR-REPO-TASK
+name: ai/agent/FIT-###-purpose
+branch_type: task
+purpose: Why this branch exists
+task_id: FIT-###
+agent_id: AI-ID
+accountable_principal: human-principal
+base_ref: main
+base_commit: 0000000000000000000000000000000000000000
+parent_branch_id: null
+target_ref: main
+target_version: null
+pull_request: null
+status: planned
+protection_status: pending_verification
+notes: GitHub refs are reconciled by CI.

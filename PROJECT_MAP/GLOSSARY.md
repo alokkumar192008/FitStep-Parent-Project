@@ -1,0 +1,21 @@
+# FitStep City glossary
+
+- **City:** The complete FitStep project operating system, not just a GitHub folder layout.
+- **District:** A directory/domain with one canonical responsibility.
+- **Address:** The canonical path of a resource.
+- **Road:** A navigational link from one map/index to another.
+- **City Hall:** Governance and approval authority.
+- **Library:** Preserved originals plus indexed derivative knowledge.
+- **Registry:** Structured records for entities GitHub alone cannot explain.
+- **Principal:** Human or organizational authority accountable for an agent's work.
+- **Declared agent name:** The agent/model label it reports; not proof of identity.
+- **GitHub actor:** Account/integration that performed a GitHub operation.
+- **Task:** A registered unit of work with objective, scope, owner, evidence and status.
+- **Branch:** A Git ref with registered purpose, task, owner, base and destination.
+- **Sub-branch:** A child task/branch with explicit parent and dependency relationship.
+- **Candidate:** A build/version not yet formally recognized as a successful milestone.
+- **Successful milestone:** A frozen version event meeting FitStep's custom X.Y rule and evidence/approval requirements.
+- **Build provenance:** Exact source commit, workflow/toolchain, artifact and checksums.
+- **ADR:** Architecture Decision Record documenting context, decision and consequences.
+- **Handover:** Durable state transfer for completed, paused, blocked or interrupted work.
+- **City health:** Measurable coverage and drift indicators for the project system.

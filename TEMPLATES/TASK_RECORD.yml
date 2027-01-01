@@ -1,0 +1,16 @@
+id: FIT-###
+issue: null
+title: Task title
+objective: One-sentence outcome
+requested_by: human-principal
+accountable_principal: human-principal
+primary_agent_id: null
+repository: owner/repo
+status: proposed
+scope: []
+non_goals: []
+branch_ids: []
+dependencies: []
+acceptance: []
+evidence: {}
+created_on: YYYY-MM-DD
