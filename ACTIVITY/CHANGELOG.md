@@ -90,7 +90,7 @@ All project-level governance, map, registry, architecture and release-record cha
 
 - Exact PR-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed on `7c6331df9333cdcdde122053e34272f9fba90e5c`.
 - Verified 28/28 unit tests, six registry schemas, 150/150 Markdown links, 9/9 accountable live branches registered (100%), five automation refs, zero stale refs and zero unregistered refs.
-- PR #18 remains draft pending human review because it changes governance and CI enforcement. No self-approval or self-merge is recorded.
+- PR #18 is open for project-owner review because it changes governance and CI enforcement. The AI contributor does not approve or decide its merge.
 
 
 ## 2027-01-02 — FIT-005 owner-review authority clarified
