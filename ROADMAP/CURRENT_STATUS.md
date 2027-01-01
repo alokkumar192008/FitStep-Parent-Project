@@ -16,7 +16,7 @@
 
 ## Active work
 
-- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup is merged, and Copilot is assigned as the worker. Its separately registered branch and draft PR #17 exist; local tests and audits pass. The platform-generated branch name does not follow the `ai/<agent>/...` convention and requires lead disposition. Updated PR-head CI, independent review and integration remain pending; no fire-drill completion is claimed.
+- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup is merged, and Copilot is assigned as the worker. Its separately registered branch and draft PR #17 exist; local tests and audits pass. City validation run #53205266507 on the exact worker source head is `action_required` with zero jobs. The platform-generated branch name does not follow the `ai/<agent>/...` convention and requires lead disposition. Executable CI, independent review and integration remain pending; no fire-drill completion is claimed.
 - FIT-004 is blocked on owner-only GitHub Administration settings.
 - Five Dependabot PRs (#7–#11) remain open. Their old failing runs predate the author-verified bot exemption. They should be revalidated before considering merges.
 
