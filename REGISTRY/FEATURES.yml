@@ -3,7 +3,7 @@ features:
   - id: FIT-FEAT-ATLAS
     name: Anatomy Atlas
     protection: protected
-    inventory_status: source_documents_indexed_code_mapping_pending
+    inventory_status: in_progress
     source_repository: alokkumar192008/FitStep-Android-v4
     requirement_sources:
       - FTDOC-046
@@ -18,7 +18,7 @@ features:
   - id: FIT-FEAT-NUTRITION
     name: Nutrition
     protection: protected
-    inventory_status: source_documents_indexed_code_mapping_pending
+    inventory_status: in_progress
     source_repository: alokkumar192008/FitStep-Android-v4
     requirement_sources:
       - FTDOC-046

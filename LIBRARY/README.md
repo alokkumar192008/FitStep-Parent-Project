@@ -20,7 +20,7 @@ The Library is the durable knowledge district for FitStep City. It preserves pro
 - Each imported Markdown blob SHA-1 matches its source blob SHA-1 exactly.
 - Two private binary source records (the original master specification PDF and application source ZIP) are indexed with exact source path, commit, source Git blob SHA-1, byte size and SHA-256.
 - The private PDF and application ZIP are **not copied into this public repository**. They remain intact in the private Android repository. This prevents the control-plane repository from accidentally making private application/source assets public.
-- APKs, previews, diagnostics, screenshots, source ZIPs and the research report from the user's ChatGPT Library are catalogued in `EXTERNAL_ASSETS.md`, not duplicated into Git.
+- The 24 pre-existing ChatGPT Library objects (APKs, source ZIPs, reports, research and screenshots) are catalogued in `EXTERNAL_ASSETS.md`, not duplicated into Git. Their hashes and exact build/commit provenance remain to be reconciled in FIT-003.
 
 ## Visibility warning
 
