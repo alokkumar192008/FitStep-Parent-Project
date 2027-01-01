@@ -1,7 +1,7 @@
 # Current project status
 
 **Snapshot:** 2027-01-02  
-**Parent main:** `6234baa56c3c4178bcceb57882aa458d475dd1f4` — FIT-001, FIT-002, FIT-003, FIT-005 lead setup/owner-merged non-compliant attempt and FIT-007 closeout are integrated.
+**Parent main:** `746343fa5a9575ed194e2c59589f39ddda9df530` — includes merged PR #18 branch-compliance enforcement; Copilot PR #17 remains a historical non-compliant worker attempt.
 **Android main:** `9544e555544b7562b557a9b0a875df9bf01b1e6d` — unchanged.  
 **Android development:** `work/expand-v4-source` at `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
 
@@ -13,6 +13,7 @@
 - FIT-005 lead setup / PR #13 merged at `df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8`.
 - Copilot PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` by the owner; its generated `copilot/...` branch violates the mandatory naming law and is not accepted as a worker contribution.
 - FIT-007 / PR #15 merged at `d5400597c1b6fd0b5dc996c04952d105e75b8a71`; issue #14 closed.
+- FIT-005 branch-compliance PR #18 merged at `746343fa5a9575ed194e2c59589f39ddda9df530`. Exact PR-head CI [run #53210981658](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210981658) and merge-commit push CI [run #53211208320](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53211208320) both passed.
 - FIT-007 exact PR-head CI [run #53203650055](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53203650055) passed. It verified 20/20 unit tests, 145/145 Markdown links, all six registry schemas, 100% accountable branch coverage and five automated Dependabot branches.
 
 ## Active work
@@ -42,5 +43,5 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 ## Next actions
 
 1. FIT-004: owner applies and verifies repository security settings.
-2. FIT-005: strict branch-name enforcement is in [PR #18](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18). The integration-branch exemption bypass was corrected; exact-head CI [run #53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 unit tests, six schemas, 150/150 Markdown links, and 9/9 accountable live branches registered (100%), with zero stale/unregistered refs. The follow-on documentation reconciliation requires the live PR head's CI to be rechecked before merge. The PR was mergeable with no submitted reviews or inline review threads at the last check. The accountable project owner is the trusted human reviewer and final merge authority; no outside reviewer is required. FIT-005 still needs a compliant independent worker; PR #17 is rejected for acceptance.
+2. FIT-005: strict branch-name enforcement PR [#18](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18) is merged at `746343fa5a9575ed194e2c59589f39ddda9df530`. Exact PR-head CI [run #53210981658](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210981658) and merge-commit push CI [run #53211208320](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53211208320) passed. The historical base SHA for PR #18 remains `6234baa56c3c4178bcceb57882aa458d475dd1f4`; the merge SHA is the current Parent main snapshot. FIT-005 still needs a compliant independent worker; PR #17 remains rejected for acceptance.
 3. FIT-006: run the first complete governed development workflow after FIT-005.
