@@ -215,4 +215,6 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/14
       base_commit: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
+      branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-007-dependabot-pr-audit
+      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/15
     created_on: "2027-01-02"
