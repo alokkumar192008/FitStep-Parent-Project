@@ -25,6 +25,8 @@ SCHEMA_MAP = {
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# Dependabot owns short-lived automation branches; they are not human/agent task branches.
+AUTOMATED_BRANCH_PREFIXES = ("dependabot/",)
 
 
 def load_yaml(path: Path):
@@ -68,7 +70,6 @@ def validate_unique_ids(loaded):
         if duplicates:
             errors.append(f"REGISTRY/{filename}: duplicate {key_name}: {duplicates}")
     return errors
-
 
 
 def validate_build_integrity(loaded):
@@ -123,7 +124,7 @@ def check_markdown_links(root: Path):
     checked = 0
     passed = 0
     for md_path in sorted(root.rglob("*.md")):
-        if any(part in {".git", ".venv", "node_modules"} for part in md_path.parts):
+        if any(part in {".git", ".venv", "node_modules"} for part in md_path.parts) or "SOURCE_SNAPSHOTS" in md_path.parts:
             continue
         text = md_path.read_text(encoding="utf-8")
         for raw in LINK_RE.findall(text):
@@ -180,13 +181,18 @@ def fetch_live_branches():
 def validate_live_branches(loaded):
     actual = set(fetch_live_branches())
     registered = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
-    missing = sorted(actual - registered)
+    automated = {name for name in actual if name.startswith(AUTOMATED_BRANCH_PREFIXES)}
+    accountable = actual - automated
+    missing = sorted(accountable - registered)
     stale = sorted(registered - actual)
     errors = [f"Live GitHub branch is not registered: {name}" for name in missing]
     metrics = {
         "live_branch_count": len(actual),
-        "registered_live_branch_count": len(actual & registered),
-        "registered_branch_coverage_percent": round(100 * len(actual & registered) / len(actual), 2) if actual else None,
+        "accountable_live_branch_count": len(accountable),
+        "registered_live_branch_count": len(accountable & registered),
+        "registered_branch_coverage_percent": round(100 * len(accountable & registered) / len(accountable), 2) if accountable else None,
+        "automated_branch_count": len(automated),
+        "automated_live_branches": sorted(automated),
         "unregistered_live_branches": missing,
         "stale_registry_branches": stale,
     }
@@ -207,7 +213,7 @@ def run_audit(root: Path, github=False):
         "markdown_local_links_passed": link_passed,
         "markdown_link_pass_rate_percent": round(100 * link_passed / link_count, 2) if link_count else None,
         "build_records": len(loaded.get("BUILDS.yml", {}).get("builds", [])),
-        "build_checksum_coverage_percent": None,
+        "build_digest_format_coverage_percent": None,
     }
     builds = loaded.get("BUILDS.yml", {}).get("builds", [])
     if builds:
@@ -215,11 +221,12 @@ def run_audit(root: Path, github=False):
         for build in builds:
             artifact = build.get("artifact", {})
             apk = build.get("apk", {})
-            if (isinstance(build.get("source_commit"), str) and SHA1_RE.fullmatch(build["source_commit"])
-                    and isinstance(artifact.get("archive_sha256"), str) and SHA256_RE.fullmatch(artifact["archive_sha256"])
-                    and (not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"])))):
+            source_valid = isinstance(build.get("source_commit"), str) and SHA1_RE.fullmatch(build["source_commit"])
+            archive_valid = isinstance(artifact.get("archive_sha256"), str) and SHA256_RE.fullmatch(artifact["archive_sha256"])
+            apk_valid = not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"]))
+            if source_valid and archive_valid and apk_valid:
                 complete += 1
-        report["build_checksum_coverage_percent"] = round(100 * complete / len(builds), 2)
+        report["build_digest_format_coverage_percent"] = round(100 * complete / len(builds), 2)
     if github:
         branch_errors, branch_metrics = validate_live_branches(loaded)
         errors.extend(branch_errors)

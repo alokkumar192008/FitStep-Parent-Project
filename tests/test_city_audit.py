@@ -1,8 +1,9 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references
+from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references, validate_live_branches
 
 
 class CityAuditTests(unittest.TestCase):
@@ -38,41 +39,36 @@ class CityAuditTests(unittest.TestCase):
 
 
     def test_build_hashes_accept_valid_sha256_and_source_commit(self):
-        loaded = {
-            "BUILDS.yml": {"builds": [{
-                "id": "BUILD-TEST",
-                "source_commit": "a" * 40,
-                "artifact": {"archive_sha256": "b" * 64},
-                "apk": {"sha256": "c" * 64},
-            }]}
-        }
+        loaded = {"BUILDS.yml": {"builds": [{"id": "BUILD-TEST", "source_commit": "a" * 40, "artifact": {"archive_sha256": "b" * 64}, "apk": {"sha256": "c" * 64}}]}}
         self.assertEqual(validate_build_integrity(loaded), [])
 
     def test_build_hashes_reject_truncated_apk_sha256(self):
-        loaded = {
-            "BUILDS.yml": {"builds": [{
-                "id": "BUILD-TEST",
-                "source_commit": "a" * 40,
-                "artifact": {"archive_sha256": "b" * 64},
-                "apk": {"sha256": "c" * 62},
-            }]}
-        }
-        errors = validate_build_integrity(loaded)
-        self.assertTrue(any("apk.sha256" in error for error in errors))
+        loaded = {"BUILDS.yml": {"builds": [{"id": "BUILD-TEST", "source_commit": "a" * 40, "artifact": {"archive_sha256": "b" * 64}, "apk": {"sha256": "c" * 62}}]}}
+        self.assertTrue(any("apk.sha256" in error for error in validate_build_integrity(loaded)))
 
     def test_build_hashes_reject_malformed_archive_digest_and_commit(self):
-        loaded = {
-            "BUILDS.yml": {"builds": [{
-                "id": "BUILD-TEST",
-                "source_commit": "z" * 40,
-                "artifact": {"archive_sha256": "not-a-digest"},
-                "apk": {"sha256": "c" * 64},
-            }]}
-        }
+        loaded = {"BUILDS.yml": {"builds": [{"id": "BUILD-TEST", "source_commit": "z" * 40, "artifact": {"archive_sha256": "not-a-digest"}, "apk": {"sha256": "c" * 64}}]}}
         errors = validate_build_integrity(loaded)
         self.assertTrue(any("source_commit" in error for error in errors))
         self.assertTrue(any("artifact.archive_sha256" in error for error in errors))
 
+    def test_dependabot_branches_are_reported_but_not_required_in_manual_registry(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}, {"name": "ai/task"}]}}
+        with patch("scripts.city_audit.fetch_live_branches", return_value=[
+            "main", "ai/task", "dependabot/pip/example-1.2.3"
+        ]):
+            errors, metrics = validate_live_branches(loaded)
+        self.assertEqual(errors, [])
+        self.assertEqual(metrics["registered_branch_coverage_percent"], 100.0)
+        self.assertEqual(metrics["automated_branch_count"], 1)
+        self.assertEqual(metrics["automated_live_branches"], ["dependabot/pip/example-1.2.3"])
+
+    def test_unregistered_non_automation_branch_still_fails(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
+        with patch("scripts.city_audit.fetch_live_branches", return_value=["main", "human/unregistered"]):
+            errors, metrics = validate_live_branches(loaded)
+        self.assertEqual(metrics["unregistered_live_branches"], ["human/unregistered"])
+        self.assertEqual(len(errors), 1)
 
 if __name__ == "__main__":
     unittest.main()
