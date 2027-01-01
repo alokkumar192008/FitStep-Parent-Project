@@ -6,15 +6,18 @@ Configure repository rulesets/branch protection, required status checks, code-ow
 
 ## FIT-005 — Multi-agent coordination fire drill — in progress
 
-Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker (GitHub Copilot cloud agent is intended). Trace identity declaration, task and branch registration, scope isolation, PR, CI, independent review, handover and integration. Never claim an unconnected agent was controlled or simulate a second identity.
+Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker (GitHub Copilot cloud agent is intended). The lead setup has merged in PR #13; the distinct worker still needs to be assigned to issue #12 and must self-declare its actual identity and registered branch. The fire drill is not complete.
 
 ## FIT-006 — First governed development workflow — planned
 
 After FIT-005, execute a real FitStep Android task through intake, requirement mapping, branch registration, isolated implementation, tests/build, independent review, integration, version/build records and handover. Preserve Anatomy Atlas and Nutrition unless explicitly authorized.
 
+## FIT-007 — Dependabot PR validation fix — in progress
+
+Fix PR-head validation for genuine Dependabot automation by verifying both the configured `dependabot/` head prefix and PR author `dependabot[bot]`. Preserve strict registration for all human/AI branches; do not merge dependency updates as part of this fix.
+
 ## Quality and maintenance backlog
 
-- Repair Dependabot PR-head validation: automated `dependabot/` PR heads should bypass manual branch registry validation; human/AI task branches remain registered.
 - Complete app architecture, dependency and data-flow maps.
 - Complete feature catalogue and feature-to-code/test traceability.
 - Generate a CycloneDX SBOM from the Android Gradle build and release artifact.

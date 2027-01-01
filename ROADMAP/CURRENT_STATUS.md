@@ -1,31 +1,29 @@
 # Current project status
 
 **Snapshot:** 2027-01-02  
-**Parent main:** `dba313647ad26b9677de5e1ef1889708a29d32e4` — FIT-001, FIT-002 and FIT-003 integrated.  
+**Parent main:** `df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8` — FIT-001/002/003 and FIT-005 lead setup integrated.  
 **Android main:** `9544e555544b7562b557a9b0a875df9bf01b1e6d` — unchanged.  
 **Android development:** `work/expand-v4-source` at `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
 
-## Parent Project — merged work
+## Completed and integrated
 
 - FIT-001 / PR #2 merged at `c39625cd05572109d7a048cd31c970ea39a5ce74`.
 - FIT-002 / PR #4 merged at `dba313647ad26b9677de5e1ef1889708a29d32e4`.
-- FIT-003 / PR #6 merged into FIT-002 at `c0310bcd20e867f03f52b6f5e03c41865ea09899`, then integrated through PR #4.
-- Issues #1 and #3 are closed. FIT-003 issue #5 remains open for close-out.
-- Main validation [run #53200521234](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53200521234) passed all steps and 16/16 unit tests.
-- Open PRs #7–#11 are Dependabot dependency updates.
+- FIT-003 / PR #6 merged into FIT-002 at `c0310bcd20e867f03f52b6f5e03c41865ea09899`, then included in PR #4.
+- FIT-005 lead setup / PR #13 merged into main at `df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8`. FIT-005 itself remains in progress until a separate worker completes the fire drill.
+- FIT-003 issue #5 is closed as completed.
+- Main validation [run #53203231748](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53203231748) passed on the latest main head after PR #13, including 16/16 tests.
+
+## Active work
+
+- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup merged; worker assignment is still pending. Intended worker is GitHub Copilot cloud agent. No multi-agent success is claimed before a distinct agent identity and PR are visible.
+- FIT-007 issue [#14](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/14), PR [#15](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/15): fixes Dependabot PR-head validation. It exempts a configured Dependabot branch prefix only when PR author is `dependabot[bot]`; human/AI branches still require registry entries. Latest exact-head CI is running on `479b0228ebb4dd6bb7a7862120fb7970854b34c5`.
 
 ## Security state
 
-- GitHub reports branches unprotected; repository rulesets collection is empty.
-- The ChatGPT Codex Connector lacks Administration read/write. FIT-004 is blocked until the owner applies and verifies GitHub security settings.
-- Live-branch reconciliation now excludes short-lived Dependabot refs, but PR-head validation still rejects Dependabot PR heads. Runs [#53200012622](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53200012622) and [#53200005875](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53200005875) show the exact failure. Keep manual human/AI branch registration strict.
-
-## Active coordination work
-
-- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12) is in progress on `ai/chatgpt/FIT-005-multiai-fire-drill`, based on `dba313647ad26b9677de5e1ef1889708a29d32e4`.
-- ChatGPT is the declared lead. A distinct worker has not yet been assigned or verified; no fire-drill success is claimed.
-- Worker scope is limited to an isolated handover report and independent identity/branch bookkeeping.
-- Android source and protected Anatomy Atlas/Nutrition areas remain unchanged.
+- GitHub reports Parent branches unprotected; repository rulesets collection is empty.
+- The ChatGPT Codex Connector lacks Administration read/write. FIT-004 is blocked until the owner configures rulesets, required checks/review and secret-scanning controls in GitHub.
+- Five Dependabot PRs (#7–#11) remain open. Their earlier PR-head checks failed at the validator defect tracked by FIT-007.
 
 ## Android audit and v1.0 candidate
 
@@ -41,7 +39,7 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 
 ## Next actions
 
-1. FIT-004: owner applies rulesets, required checks/review and secret-scanning controls; verify with a test PR.
-2. FIT-005: assign a distinct worker, complete the fire drill, review its PR and record handover.
-3. Repair Dependabot PR-head validation without weakening human/AI registration.
-4. FIT-006: run the first complete governed development workflow.
+1. FIT-004: owner applies and verifies repository security settings.
+2. FIT-005: assign a distinct worker to issue #12, then inspect, test and integrate its separate PR.
+3. FIT-007: merge the bot-identity-aware validation fix once the latest PR CI passes.
+4. FIT-006: run the first complete governed development workflow after FIT-005.

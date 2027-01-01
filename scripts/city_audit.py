@@ -146,8 +146,12 @@ def check_markdown_links(root: Path):
     return errors, checked, passed
 
 
-def validate_pull_request_branch(loaded, head_ref):
+def validate_pull_request_branch(loaded, head_ref, head_actor=None):
     if not head_ref:
+        return []
+    # Automation-owned Dependabot heads are intentionally excluded from the
+    # manual human/AI branch registry, matching validate_live_branches().
+    if head_ref.startswith(AUTOMATED_BRANCH_PREFIXES) and head_actor == "dependabot[bot]":
         return []
     names = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
     if head_ref not in names:
@@ -204,7 +208,7 @@ def run_audit(root: Path, github=False):
     errors.extend(validate_unique_ids(loaded))
     errors.extend(validate_build_integrity(loaded))
     errors.extend(validate_cross_references(loaded))
-    errors.extend(validate_pull_request_branch(loaded, os.environ.get("GITHUB_HEAD_REF")))
+    errors.extend(validate_pull_request_branch(loaded, os.environ.get("GITHUB_HEAD_REF"), os.environ.get("GITHUB_PR_AUTHOR")))
     link_errors, link_count, link_passed = check_markdown_links(root)
     errors.extend(link_errors)
     report = {

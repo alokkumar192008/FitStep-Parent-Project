@@ -99,3 +99,12 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - GitHub reports Parent branches unprotected and repository rulesets collection empty. FIT-004 remains blocked on owner-only Administration settings.
 - Created FIT-005 issue #12 and lead branch `ai/chatgpt/FIT-005-multiai-fire-drill` from exact main SHA `dba313647ad26b9677de5e1ef1889708a29d32e4`. A distinct worker is not yet assigned or verified; no fire-drill success is claimed.
 - No Android application source, Anatomy Atlas or Nutrition implementation was changed in this work.
+
+
+## 2027-01-02 — FIT-005 lead setup merged; FIT-007 CI fix underway
+
+- Merged Parent PR #13 at df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8 after reviewing the 11-file docs/registry/map diff and passing exact-head City validation.
+- Closed FIT-003 issue #5 as completed.
+- Created FIT-007 issue #14 and branch `ai/chatgpt/FIT-007-dependabot-pr-audit`; PR #15 contains an author-verified Dependabot exemption and regression tests for human/AI accountability.
+- Latest FIT-007 exact head is `479b0228ebb4dd6bb7a7862120fb7970854b34c5`; current CI run is being checked before merge.
+- FIT-005 issue #12 remains in progress; a separate Copilot cloud worker has not yet been assigned. The lead setup PR is merged, but no multi-agent result is claimed.
