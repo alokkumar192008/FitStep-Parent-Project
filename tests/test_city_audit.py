@@ -1,8 +1,9 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references
+from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references, validate_live_branches
 
 
 class CityAuditTests(unittest.TestCase):
@@ -50,6 +51,17 @@ class CityAuditTests(unittest.TestCase):
         errors = validate_build_integrity(loaded)
         self.assertTrue(any("source_commit" in error for error in errors))
         self.assertTrue(any("artifact.archive_sha256" in error for error in errors))
+
+    def test_dependabot_branches_are_reported_but_not_required_in_manual_registry(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}, {"name": "ai/task"}]}}
+        with patch("scripts.city_audit.fetch_live_branches", return_value=[
+            "main", "ai/task", "dependabot/pip/example-1.2.3"
+        ]):
+            errors, metrics = validate_live_branches(loaded)
+        self.assertEqual(errors, [])
+        self.assertEqual(metrics["registered_branch_coverage_percent"], 100.0)
+        self.assertEqual(metrics["automated_branch_count"], 1)
+        self.assertEqual(metrics["automated_live_branches"], ["dependabot/pip/example-1.2.3"])
 
 if __name__ == "__main__":
     unittest.main()
