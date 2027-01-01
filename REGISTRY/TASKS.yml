@@ -78,29 +78,47 @@ tasks:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/3
     created_on: "2027-01-01"
   - id: FIT-003
-    issue: null
-    title: Reconcile Android repository branches, PRs, history and contributor records
-    objective: Audit every live Android repository branch and PR, identify ownership and intended purpose, and record unclassified/stale states without guessing.
-    requested_by: project_owner
+    issue: 5
+    title: Reconcile Android branches, original requirements and build evidence
+    objective: Audit every live Android repository branch and PR; reconcile progress history, source integrity, the original FTDOC-046 specification, protected feature code/data/tests, CI runs and v1.0 candidate provenance without modifying application source.
+    requested_by: alokkumar192008
     accountable_principal: alokkumar192008
-    primary_agent_id: null
+    primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
+    status: in_progress
     scope:
-      - Inspect open/closed PRs, branch heads, merges and Actions
-      - Reconcile progress ledger against live GitHub facts
-      - Assign task/agent metadata only when evidence exists
+      - Inspect all live Android branches, PR histories, merge destinations, commit heads and branch protection states.
+      - Reconcile stale progress ledgers, architecture inventories, task references and previous build records against current GitHub evidence.
+      - Extract and visually inspect all 15 pages of original FTDOC-046 from unchanged Android main; retain its private bytes only in the private Android repository.
+      - Map original page and requirement groups to exact source modules, data contracts, tests and verification evidence; treat FTDOC-008 as a derived interpretation only.
+      - Inventory Anatomy Atlas source, GLBs, runtime configuration and regression tests; verify preservation by exact blob SHA.
+      - Inventory Nutrition data, repositories, contracts and tests; record data-license and verification limitations without changing content.
+      - Verify the v1.0 artifact, its source SHA, CI checks, APK size and checksums; distinguish emulator from physical-device acceptance.
+      - Record all findings, unresolved issues, build/version provenance and exact handover routes in the Parent Project.
     non_goals:
-      - Deleting or rebasing any Android branch
-      - Merging Android PRs
-    branch_ids: []
+      - Editing Android application source, app tests, Nutrition content, Anatomy Atlas code or model assets.
+      - Merging, rebasing, force-pushing, deleting or retargeting Android branches or PRs other than the already owner-authorized Android PR #3 merge.
+      - Publishing Android APK/source ZIP/master PDF/private binaries into the public Parent Project.
+      - Claiming physical-device acceptance or release readiness from emulator/CI evidence.
+      - Treating inferred ownership/task metadata as verified when branch/PR evidence is absent.
+    branch_ids:
+      - BR-PARENT-FIT-003
     dependencies:
       - FIT-001
+      - FIT-002
     acceptance:
-      - Every branch has a verified status and an explicit unknown state where attribution is missing
-      - Progress ledger conflicts are documented with source evidence
-    evidence: {}
-    created_on: "2027-01-01"
+      - Every live Android branch and PR has exact head/base refs, state, history and evidence or an explicit unclassified status.
+      - All stale progress claims are corrected or preserved with a dated correction and source evidence.
+      - Original FTDOC-046 is directly inspected and all page groups are mapped to source and verification status.
+      - Anatomy Atlas and Nutrition code/data/test paths are recorded and protected source blobs are proven unchanged.
+      - Candidate build provenance is tied to exact source SHA, run, artifact, APK byte size and hashes.
+      - Reports explicitly list release gaps and unknown remote local-worktree state.
+      - Parent schemas, cross-references, local links, city audit tests and CI pass.
+      - A complete durable handover supports resumption without repeating completed work.
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/5
+      branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt/FIT-003-android-audit
+    created_on: "2027-01-02"
   - id: FIT-004
     issue: null
     title: Activate owner-controlled GitHub protection and security settings
