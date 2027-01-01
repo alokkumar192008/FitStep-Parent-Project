@@ -1,24 +1,24 @@
 # Planned work
 
-## FIT-002 — Original document preservation and Library intake
-Audit every original PDF/specification/research/design file, inspect contents, calculate hashes, classify authority and create a non-destructive import plan.
+## FIT-004 — GitHub enforcement activation — blocked on owner action
 
-## FIT-003 — Android repository history/branch reconciliation
-Inspect every branch, PR diff/review, commit and Actions run. Reconcile stale progress snapshots and classify unresolved work. Do not delete or merge branches during audit.
+Configure repository rulesets/branch protection, required status checks, code-owner review, secret scanning and push protection. The ChatGPT Codex Connector lacks Administration read/write, so the owner must apply these settings in GitHub and provide settings/test-PR evidence. No protections are claimed active.
 
-## FIT-004 — GitHub enforcement activation
-Owner enables rulesets, required status checks, code-owner approvals, secret scanning and push protection. Verify with a test PR and captured settings evidence.
+## FIT-005 — Multi-agent coordination fire drill — in progress
 
-## FIT-005 — Multi-agent coordination fire drill
-Run one small change with a lead and at least one delegated worker. Trace declaration, task, branch, dependency, PR, CI, independent review, handover and city update.
+Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker (GitHub Copilot cloud agent is intended). Trace identity declaration, task and branch registration, scope isolation, PR, CI, independent review, handover and integration. Never claim an unconnected agent was controlled or simulate a second identity.
 
-## Subsequent city development
-- Full app architecture, dependency and data-flow maps.
+## FIT-006 — First governed development workflow — planned
+
+After FIT-005, execute a real FitStep Android task through intake, requirement mapping, branch registration, isolated implementation, tests/build, independent review, integration, version/build records and handover. Preserve Anatomy Atlas and Nutrition unless explicitly authorized.
+
+## Quality and maintenance backlog
+
+- Repair Dependabot PR-head validation: automated `dependabot/` PR heads should bypass manual branch registry validation; human/AI task branches remain registered.
+- Complete app architecture, dependency and data-flow maps.
 - Complete feature catalogue and feature-to-code/test traceability.
-- SBOM generation (CycloneDX) from Android Gradle build and release artifact.
-- Cross-repository branch/build reconciliation.
-- Scheduled city-health reports and drift repair workflow.
-- Contributor/provider adapter validation as new AI tools are adopted.
-- Formal legal/license decision and organization/team ownership model.
-
-These are part of the complete city vision. The phased sequence does not make them optional.
+- Generate a CycloneDX SBOM from the Android Gradle build and release artifact.
+- Reconcile cross-repository branch/build history and local-only unknowns.
+- Add scheduled city-health reporting and drift repair workflows.
+- Validate provider adapters as new AI tools are adopted.
+- Complete the formal license and organization/team ownership decisions.

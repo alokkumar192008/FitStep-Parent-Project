@@ -17,8 +17,8 @@ branches:
     target_version: null
     pull_request: null
     status: active
-    protection_status: not_yet_verified
-    notes: GitHub currently reports this ref as unprotected. Human owner must configure and verify rulesets/branch protection.
+    protection_status: unprotected_verified_2027-01-02
+    notes: GitHub branches API reports protected=false and repository rulesets collection is empty; owner must configure and verify protection.
   - id: BR-PARENT-FIT-001
     name: ai/chatgpt/FIT-001-city-foundation
     branch_type: task
@@ -36,7 +36,7 @@ branches:
     pull_request: 2
     status: merged
     protection_status: inherits_repository_settings
-    notes: FIT-001 PR #2 was merged by the repository owner into main on 2027-01-01; the branch is retained as historical provenance.
+    notes: FIT-001 PR #2 merged into main at c39625cd05572109d7a048cd31c970ea39a5ce74; branch retained as historical provenance. GitHub reports protected=false.
   - id: BR-PARENT-FIT-002
     name: ai/chatgpt/FIT-002-library-preservation
     branch_type: task
@@ -52,9 +52,9 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 4
-    status: in_review
+    status: merged
     protection_status: inherits_repository_settings
-    notes: FIT-002 remains an open draft proposal targeting main after FIT-001 PR #2 was merged. Android repository remained read-only during FIT-002; public-content owner review is still required.
+    notes: FIT-002 PR #4 merged into main at dba313647ad26b9677de5e1ef1889708a29d32e4. Android repository remained read-only; branch retained as historical provenance. GitHub reports protected=false.
   - id: BR-PARENT-FIT-003
     name: ai/chatgpt/FIT-003-android-audit
     branch_type: task
@@ -72,4 +72,23 @@ branches:
     pull_request: 6
     status: merged
     protection_status: inherits_repository_settings
-    notes: FIT-003 Parent PR #6 was merged by the repository owner into the FIT-002 task branch; its audit records are now included in PR #4. Android PR #3 was merged only into Android work/expand-v4-source; Android main remains untouched.
+    notes: FIT-003 Parent PR #6 merged into FIT-002 at c0310bcd20e867f03f52b6f5e03c41865ea09899; FIT-002 then merged into main via PR #4 at dba313647ad26b9677de5e1ef1889708a29d32e4. Android PR #3 was merged only into Android work/expand-v4-source; Android main remains untouched.
+
+  - id: BR-PARENT-FIT-005
+    name: ai/chatgpt/FIT-005-multiai-fire-drill
+    branch_type: task
+    purpose: Coordinate a real multi-agent delegation, isolated worker branch, independent review and handover
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-005
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: unprotected_verified_2027-01-02
+    notes: Lead branch created from exact main SHA dba313647ad26b9677de5e1ef1889708a29d32e4; worker identity and branch must be separately declared and registered.

@@ -11,3 +11,12 @@ The following bootstrap files and source-repository observations have been creat
 - Android source discovery and v1.0 candidate build provenance.
 - City audit tooling, tests, CI workflow, CODEOWNERS, Dependabot and PR/issue templates.
 - Original source documents not copied or modified; intake task FIT-002 remains planned.
+
+
+## 2027-01-02 — FIT-001, FIT-002 and FIT-003 integration confirmed
+
+- FIT-001 PR #2 merged into main at c39625cd05572109d7a048cd31c970ea39a5ce74.
+- FIT-002 PR #4 merged into main at dba313647ad26b9677de5e1ef1889708a29d32e4.
+- FIT-003 PR #6 merged into FIT-002 at c0310bcd20e867f03f52b6f5e03c41865ea09899, then carried into main through PR #4.
+- Main validation run #53200521234 passed all steps and 16/16 tests.
+- FIT-004 remains blocked on owner-only Administration settings; FIT-005 has started but is not complete.
