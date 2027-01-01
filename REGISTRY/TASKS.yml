@@ -229,6 +229,8 @@ tasks:
       governance_reconciliation_branch_id: BR-SUPPORT-FIT-005-CHATGPT-MANAGER
       governance_reconciliation_branch_url: https://github.com/alokkumar192008/FitStep-Parent-Project/tree/ai/chatgpt-manager/FIT-005-governance-reconciliation
       governance_reconciliation_base_commit: 746343fa5a9575ed194e2c59589f39ddda9df530
+      governance_reconciliation_pr_number: 19
+      governance_reconciliation_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19
       pr18_merge_commit_sha: 746343fa5a9575ed194e2c59589f39ddda9df530
       pr18_head_sha: 0f9b20b3d9d6bef89b2718584c0d9ace23573bf6
       pr18_head_ci_run: 53210981658
