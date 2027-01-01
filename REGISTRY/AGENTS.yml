@@ -48,4 +48,4 @@ agents:
       - FIT-005
     status: active
     first_registered: "2027-01-02"
-    notes: Supporting governance coordinator and verifier. Separate declared session of OpenAI GPT-6, not a different provider and not an accepted independent FIT-005 worker.
+    notes: Owner-approved FIT-005 same-provider exception recorded in PR #20. Counts as a distinct worker session for this project task only, based on separate session context, agent declaration, branch, deliverable and handover. Same provider (OpenAI) and same model family (GPT-6) as lead; does not establish cross-provider diversity, cryptographic identity or adversarial independence.
