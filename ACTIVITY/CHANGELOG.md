@@ -28,3 +28,12 @@ All project-level governance, map, registry, architecture and release-record cha
 - Verified source SHA-1, exact byte size and SHA-256 for the muscular/skeletal Atlas model files FTDOC-048/049.
 - Reconciled all six Android branch trees and confirmed the original master PDF and FitStep source ZIP are the only PDF/ZIP records at source-root; no further PDF or Office documents were discovered.
 - Added the external asset checksum ledger and automated schema/duplicate-group validation.
+
+
+## 2027-01-02 — FIT-002 final integrity verification (proposed)
+
+- Verified 49 manifest records: 45/45 Markdown snapshots and four private binary source pointers.
+- Materialized all 24 existing ChatGPT Library assets and verified each SHA-256; found four exact duplicate groups without deleting copies.
+- Added a regression test for external checksum CSV column alignment and updated isolated test fixtures to supply the required external asset ledger.
+- Final CI run #53184545833 passed: 10/10 tests, 134/134 Markdown links, 6/6 schemas, 3/3 Parent live branches reconciled, 45 snapshots verified, 24 external assets verified and four duplicate groups validated.
+- FIT-002 remains in owner review; no PR was merged and no Android source was modified.
