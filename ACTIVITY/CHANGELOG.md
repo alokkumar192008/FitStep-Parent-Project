@@ -91,3 +91,10 @@ All project-level governance, map, registry, architecture and release-record cha
 - Exact PR-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed on `7c6331df9333cdcdde122053e34272f9fba90e5c`.
 - Verified 28/28 unit tests, six registry schemas, 150/150 Markdown links, 9/9 accountable live branches registered (100%), five automation refs, zero stale refs and zero unregistered refs.
 - PR #18 remains draft pending human review because it changes governance and CI enforcement. No self-approval or self-merge is recorded.
+
+
+## 2027-01-02 — FIT-005 owner-review authority clarified
+
+- Clarified that the accountable project owner is the trusted human reviewer and retains final review/merge authority, including governance and CI changes.
+- AI-assisted technical review is supporting evidence; no outside reviewer is required unless the owner requests one. AI agents cannot approve their own work or make the owner's decision.
+- Documented the GitHub identity edge case: when integration-mediated work is attributed to the owner account and GitHub blocks self-approval, the owner's personally reviewed merge records the sign-off.
