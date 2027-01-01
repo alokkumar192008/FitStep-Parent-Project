@@ -17,7 +17,7 @@
 
 ## Active work
 
-- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): still in progress. Copilot PR #17 was merged by the owner, but its generated `copilot/...` branch violates the mandatory naming format. Registry marks it `abandoned/non_compliant`; it does not count toward task acceptance. A compliant worker execution is still required. City validation runs on the Copilot head ended `action_required` with zero jobs; no independent review is recorded.
+- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): still in progress. Copilot PR #17 was merged by the owner, but its generated `copilot/...` branch violates the mandatory naming format. Registry marks it `abandoned/non_compliant`; it does not count toward task acceptance. A compliant worker execution is still required. City validation runs on the Copilot head ended `action_required` with zero jobs; no independent review is recorded. Copilot was removed from issue #12 assignees and the issue was reopened.
 - FIT-004 is blocked on owner-only GitHub Administration settings.
 - Five Dependabot PRs (#7–#11) remain open. Their old failing runs predate the author-verified bot exemption. They should be revalidated before considering merges.
 
@@ -42,5 +42,5 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 ## Next actions
 
 1. FIT-004: owner applies and verifies repository security settings.
-2. FIT-005: obtain a compliant worker on a branch created as `ai/<agent-short-name>/FIT-005-<purpose>` before work; run CI, independent review and integration. PR #17 is historical and rejected for acceptance.
+2. FIT-005: strict branch-name CI enforcement is in [PR #18](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18). Exact-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed 28/28 tests, 150/150 links, six schemas and 100% accountable branch coverage. PR #18 requires a human reviewer under project policy. FIT-005 still needs a compliant independent worker; PR #17 is rejected for acceptance.
 3. FIT-006: run the first complete governed development workflow after FIT-005.
