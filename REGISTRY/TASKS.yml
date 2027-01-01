@@ -77,3 +77,73 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/3
     created_on: "2027-01-01"
+  - id: FIT-003
+    issue: null
+    title: Reconcile Android repository branches, PRs, history and contributor records
+    objective: Audit every live Android repository branch and PR, identify ownership and intended purpose, and record unclassified/stale states without guessing.
+    requested_by: project_owner
+    accountable_principal: alokkumar192008
+    primary_agent_id: null
+    repository: alokkumar192008/FitStep-Parent-Project
+    status: planned
+    scope:
+      - Inspect open/closed PRs, branch heads, merges and Actions
+      - Reconcile progress ledger against live GitHub facts
+      - Assign task/agent metadata only when evidence exists
+    non_goals:
+      - Deleting or rebasing any Android branch
+      - Merging Android PRs
+    branch_ids: []
+    dependencies:
+      - FIT-001
+    acceptance:
+      - Every branch has a verified status and an explicit unknown state where attribution is missing
+      - Progress ledger conflicts are documented with source evidence
+    evidence: {}
+    created_on: "2027-01-01"
+  - id: FIT-004
+    issue: null
+    title: Activate owner-controlled GitHub protection and security settings
+    objective: Enable and verify rulesets, required reviews/checks, code-owner review, secret scanning and push protection after the owner reviews the proposed policy.
+    requested_by: project_owner
+    accountable_principal: alokkumar192008
+    primary_agent_id: null
+    repository: alokkumar192008/FitStep-Parent-Project
+    status: planned
+    scope:
+      - Protect main against direct pushes, deletion and force pushes
+      - Require status checks and human code-owner review
+      - Verify secret scanning, Dependabot and security alerts
+    non_goals:
+      - Claiming settings are active before GitHub confirms them
+    branch_ids: []
+    dependencies:
+      - FIT-001
+    acceptance:
+      - GitHub settings/API evidence recorded
+      - A test PR confirms expected rejection/approval behavior
+    evidence: {}
+    created_on: "2027-01-01"
+  - id: FIT-005
+    issue: null
+    title: Build cross-agent delegation and coordination operations
+    objective: Define and test lead-agent, sub-agent, dependency, integration and conflict-resolution workflows across supported AI providers.
+    requested_by: project_owner
+    accountable_principal: alokkumar192008
+    primary_agent_id: null
+    repository: alokkumar192008/FitStep-Parent-Project
+    status: planned
+    scope:
+      - Agent roster and principal model
+      - Delegation/task interfaces and shared status
+      - Concurrent branch isolation and integration checks
+      - Cross-agent handovers and provenance
+    non_goals:
+      - Assuming unconnected agents can be forced to follow repository instructions
+    branch_ids: []
+    dependencies:
+      - FIT-001
+    acceptance:
+      - A multi-agent fire drill completes with traceable outputs and no unregistered work
+    evidence: {}
+    created_on: "2027-01-01"

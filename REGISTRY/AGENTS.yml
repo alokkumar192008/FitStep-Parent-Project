@@ -7,7 +7,7 @@ agents:
     declared_model: GPT-6
     identity_status: self_declared
     accountability_principal: alokkumar192008
-    principal_basis: Repository owner and explicit requester for FIT-001/FIT-002 in this conversation
+    principal_basis: Repository owner and explicit requester for FIT-001 in this conversation
     github_actor: integration_mediated
     github_actor_verification: Inspect actual commit author/committer and audit events; do not infer from the agent name
     current_task_ids:
