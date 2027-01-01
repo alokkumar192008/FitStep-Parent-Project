@@ -72,7 +72,9 @@
 - FTDOC-009 is research, not a product commitment.
 - FTDOC-016 and FTDOC-045 are distinct attribution files; the difference is unresolved and both are retained.
 - The other Markdown snapshots are historical instructions, architecture notes, progress snapshots, changelogs, integration references, test records and indices. Their age does not make them current policy.
-- SHA-256 for text snapshots will be recorded by the local checkout verification step; source/import Git blob SHA-1 equality is already established for all 45.
+- SHA-256 values for all 45 Markdown snapshots were populated from their exact imported bytes; CI recomputes and compares both Git blob SHA-1 and SHA-256 for every stored snapshot.
+- The four private binary pointers carry source Git blob SHA-1, exact byte size and SHA-256 calculated from the original private bytes during FIT-002. CI validates pointer digest format and presence but cannot re-hash bytes intentionally not copied into this public repository.
+- The 24 external ChatGPT Library assets were individually materialized and SHA-256 hashed during FIT-002. CI validates their ledger format/status/duplicate relationships; it cannot access or recompute those external Library file bytes.
 
 
 ## Additional protected binary source records

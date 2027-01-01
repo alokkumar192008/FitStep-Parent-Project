@@ -44,3 +44,10 @@ All project-level governance, map, registry, architecture and release-record cha
 - Corrected the v1.0 candidate APK SHA-256 against the exact original Library file.
 - Added strict 40-character source commit and 64-character artifact/APK digest validation, with regression tests.
 - FIT-002 is synchronized with this updated FIT-001 governance baseline; its original Library work and records are retained.
+
+
+## 2027-01-02 — verification semantics and registry reconciliation
+
+- Clarified which Library digests are recomputed by CI versus recorded from original private/external bytes during FIT-002; renamed audit metrics to avoid implying CI can access files it cannot see.
+- Added strict hexadecimal validation for private pointer digests and tests for pointer digest format.
+- Synchronized the complete FIT-001 task and agent registries into FIT-002 without dropping planned FIT-003/004/005 records.

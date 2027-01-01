@@ -40,3 +40,10 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 
 - Merged the updated FIT-001 governance baseline into the existing FIT-002 branch without resetting or recreating the task branch or PR.
 - Preserved FIT-002 Library records and source snapshots; added build-digest validation and corrected the v1.0 APK checksum from the original bytes.
+
+
+## 2027-01-02 — verification metric correction and baseline sync
+
+- Distinguished snapshot SHA-256 recomputation from pointer/external digest-format validation in the automated reports.
+- Added a regression test for malformed non-hex private pointer SHA-256 values.
+- Synchronized FIT-002 with FIT-001 commit `4c32e5563ea592d3e181656eb5ae7d78ac9817e0`, retaining the full task roadmap.

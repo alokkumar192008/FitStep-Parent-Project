@@ -65,3 +65,8 @@ Four exact duplicate pairs were verified by full-file SHA-256:
 The v1.0 APK's observed SHA-256 is `747649243bd32f69ecbb4de34a5fef14df86c09385267121c555ff267db28d76`, matching the previously recorded v1.0 candidate checksum. Its candidate status is unchanged; the project's special major-to-major success rule still applies.
 
 The checksum ledger identifies duplicates only. It does not authorize deletion, overwriting or consolidation.
+
+
+## Verification boundary
+
+The 24 original files were materialized from the user's ChatGPT Library and SHA-256 was calculated over each exact original byte stream during FIT-002. GitHub Actions does not have access to those external Library bytes. The automated Library audit validates each ledger digest's 64-character hexadecimal format, recorded materialization/verification status, byte-size field, asset IDs and duplicate-group consistency; it does **not** recompute the 24 external file hashes. The per-file SHA-256 values are the task's recorded results from the original materialized files. By contrast, CI reads and recomputes SHA-256 and Git blob SHA-1 for the 45 Markdown snapshots stored in this repository.
