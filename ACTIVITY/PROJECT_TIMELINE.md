@@ -22,3 +22,9 @@ This timeline is append-only. Add new dated entries; correct errors with a new c
 
 - Reconciled FIT-002's task record to the completed Library preservation scope and added its existing issue/branch references; no task or branch was recreated.
 - Updated the agent roster to show both FIT-001 and FIT-002 as active review tasks.
+
+
+## 2027-01-02 — current status evidence refreshed
+
+- Refreshed the health/status reports against FIT-001 commit 4c32e5563ea592d3e181656eb5ae7d78ac9817e0 and FIT-002 CI run 53194565368.
+- Recorded public visibility, missing license decision, unprotected branches and unverified secret-scanning settings as owner-controlled risks.
