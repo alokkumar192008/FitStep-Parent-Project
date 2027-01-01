@@ -72,3 +72,7 @@ This is the principal directory of the project. Every durable system resource sh
 “Read the FitStep rules, inspect the project, and start the assigned work in GitHub.”
 
 The agent must follow AGENTS.md and the entry procedure before editing. This command is not a permission to skip human approval or protected-branch controls.
+
+## FIT-002 extension — asset checksum ledger
+
+The central Library now includes [24-file external asset SHA-256 ledger](../LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv), four exact duplicate-pair groups, and verified private-source pointers for the muscular and skeletal Anatomy Atlas models (FTDOC-048/049). The complete machine-readable source manifest now contains **49 records**: 45 distinct Markdown snapshots and four private binary pointers. No app code, model bytes, APK or private source archive was copied into this public repository.

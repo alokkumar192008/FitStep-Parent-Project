@@ -59,3 +59,10 @@ User Library:
 | Verification | Exact tests/workflows/build artifacts | FIT-003 maps test and build provenance |
 
 The graph is intentionally explicit about its current gap: requirement-to-feature sources are indexed, but clause-level requirement IDs, exact source-code paths, data ownership, test paths and build evidence are not fully reconciled yet. Those must be added by FIT-003 before any protected feature changes.
+
+## FIT-002 checksum and protected-model links
+
+- `FTDOC-048` muscular.glb and `FTDOC-049` skeletal.glb are the verified model assets for `FIT-FEAT-ATLAS`. They remain private-source pointers; they are never copied into the public Parent Project.
+- The 24 ChatGPT Library files are indexed in [EXTERNAL_ASSETS.md](../LIBRARY/EXTERNAL_ASSETS.md) with exact SHA-256 values in [EXTERNAL_ASSET_CHECKSUMS.csv](../LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv).
+- Four byte-identical pairs were verified by full-file SHA-256. All copies remain preserved; no deduplication or deletion was performed.
+- The v1.0 APK's materialized SHA-256 matches its previously recorded checksum. The custom milestone status remains candidate until the next-major acceptance rule is satisfied.

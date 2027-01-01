@@ -19,3 +19,14 @@ The base64 content returned by the GitHub file endpoint is line-wrapped. Verific
 ## Why the binaries are not duplicated here
 
 The source archive contains private application source. Publishing it from the private Android repository into the public Parent Project would expose the app source. The PDF may also contain internal product requirements. Their private originals remain untouched; their full provenance is recorded here. If the owner later makes the Parent Project private or approves publication, import can be done as raw files or a dedicated private artifact store with the same checksums.
+
+
+## Additional protected Anatomy Atlas model assets
+
+| ID | Asset | Private source branch/path | Git blob SHA-1 | Bytes | SHA-256 |
+|---|---|---|---|---:|---|
+| FTDOC-048 | muscular.glb | `work/expand-v4-source:expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/muscular.glb` | `2097c33f82101c4fd4630458d397e9c74bb548cd` | 7,578,288 | `86b6d78902d07ffbb2700d33afb78c3f61496a85f8acbf903d75c94b7fa7dfd5` |
+| FTDOC-049 | skeletal.glb | `work/expand-v4-source:expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/skeletal.glb` | `350116fb99196e3d3c52afbaa6d1155278239f0d` | 3,550,172 | `bcc3a8cc4f449e9210b39d70a7a528e39d3a482e6394870bb0e913417f6fd0c3` |
+
+The cleanup branch renamed/moved these model assets to `anatomy-source/fitstep-anatomy/models/`; exact Git blob identities show the content was preserved. They are source assets for the protected Anatomy Atlas and are not copied into the public Parent Project.
+

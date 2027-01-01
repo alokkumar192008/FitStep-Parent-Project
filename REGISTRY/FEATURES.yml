@@ -11,6 +11,8 @@ features:
       - FTDOC-016
       - FTDOC-045
       - FTDOC-007
+      - FTDOC-048
+      - FTDOC-049
     code_paths: []
     test_paths: []
     owner: project_owner

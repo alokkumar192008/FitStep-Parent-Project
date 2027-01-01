@@ -37,3 +37,11 @@ Never use one directory for unrelated artifacts. Never create a second README as
 | scripts/library_audit.py | SHA-1/SHA-256 and byte-count checks for Library snapshots | Tooling owner |
 | tests/test_library_audit.py | Tests for Library integrity logic | Tooling owner |
 | DEVELOPMENT/HANDOVERS/FIT-002.md | Task completion evidence and next-agent route | FIT-002 owner
+
+## FIT-002 Library additions
+
+| Path | Purpose |
+|---|---|
+| `LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv` | 24 ChatGPT Library items with original name, timestamp, MIME, exact byte size, SHA-256, asset class and exact-duplicate group |
+| `LIBRARY/BINARY_SOURCE_ARCHIVE/README.md` | FTDOC-046–049 private binary source pointers, including the two Atlas models |
+| `LIBRARY/MANIFEST.csv` | 49 document/source records: 45 exact Markdown snapshots and four private binary pointers |

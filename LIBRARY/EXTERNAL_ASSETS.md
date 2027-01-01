@@ -44,6 +44,24 @@
 ## Handling policy
 
 - APKs are build outputs, not source-of-truth. Store them in Actions artifacts/releases or the external artifact library with checksums and build provenance.
-- ZIPs remain immutable source candidates until hashes and commit relationships are verified. Matching filename or size alone does not prove identity.
+- SHA-256 has now been calculated from all 24 original ChatGPT Library files. Four exact duplicate pairs are identified in the checksum ledger; no original or duplicate has been deleted.
 - The custom milestone rule remains controlling: a vX.Y series is not successful until the next major feature number X+1.0 is produced and accepted; v1.0 remains a candidate until then.
-- FIT-003 must hash ZIP/APK assets, compare exact duplicate candidates, and map each source bundle to an Android commit/build run. Delete nothing during that audit.
+- FIT-003 must reconcile the already-hashed ZIP/APK artifacts to exact Android commits and GitHub Actions build runs. Do not delete any Library copy until the owner approves a retention decision.
+
+
+## FIT-002 byte-integrity verification — 2027-01-02
+
+[Downloadable-by-repository checksum ledger](EXTERNAL_ASSET_CHECKSUMS.csv) contains SHA-256 for every one of the 24 materialized original Library objects (total 228,672,846 bytes). The files were materialized from their existing Library file IDs with no warnings; the exact byte length of every materialized file matches the Library metadata.
+
+Four exact duplicate pairs were verified by full-file SHA-256:
+
+| Duplicate group | First Library name | Second Library name | Shared SHA-256 |
+|---|---|---|---|
+| IMG-001 | `1000126940.webp` | `Screenshot_2026-12-27-23-38-09-24_1b6211f71329986ee9d64d9ab487cb90.webp` | `31e8c35b9700af61ffa50aded68120d83192dd6ffe83ed150c6601eae62113c0` |
+| APK-231-PREVIEW | `FitStep_2_3_1_Profile_Strength_Atlas_Preview(1).apk` | `FitStep_2_3_1_Profile_Strength_Atlas_Preview.apk` | `38a22d77be05443ac6a55be0174506530c5370d9cdaee8a4ffb4a42dde91f308` |
+| ZIP-231-SOURCE | `FitStep_2_3_1_Source(1).zip` | `FitStep_2_3_1_Source.zip` | `691cd0474b7ddfbe358f316050f0f49ac295c87b62d25c238e7944983e5f5295` |
+| APK-223-PREVIEW | `FitStep_Atlas_Preview_2.2.3(1).apk` | `FitStep_Atlas_Preview_2.2.3.apk` | `23325116bd5f28dc696bc4ae71ffb1af0964c4ea690d2c39c9aca8e480ed9ff2` |
+
+The v1.0 APK's observed SHA-256 is `747649243bd32f69ecbb4de34a5fef14df86c09385267121c555ff267db28d76`, matching the previously recorded v1.0 candidate checksum. Its candidate status is unchanged; the project's special major-to-major success rule still applies.
+
+The checksum ledger identifies duplicates only. It does not authorize deletion, overwriting or consolidation.

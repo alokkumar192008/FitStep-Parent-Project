@@ -19,3 +19,14 @@ New features receive a stable feature ID, owner, status, requirement links, code
 - Nutrition requirement context: original master handoff (FTDOC-046), master specification implementation audit (FTDOC-008), nutrition import format (FTDOC-022), and integration register (FTDOC-021).
 - These are requirement and history pointers, not permission to change implementation. Anatomy Atlas and Nutrition remain protected. Code paths, data contracts, tests, dependencies and acceptance criteria must be mapped against the exact Android commit in FIT-003 before either feature is edited.
 - The master spec audit is a derived interpretation; where it conflicts with the original handoff PDF, record the discrepancy for owner review and do not silently replace the source requirement.
+
+## FIT-002 model asset inventory
+
+The protected Anatomy Atlas source assets are indexed separately from Markdown requirements and architecture documentation:
+
+| Feature | Asset ID | Source asset | Status |
+|---|---|---|---|
+| FIT-FEAT-ATLAS | FTDOC-048 | muscular.glb | Protected private-source pointer; exact SHA-1/size/SHA-256 verified |
+| FIT-FEAT-ATLAS | FTDOC-049 | skeletal.glb | Protected private-source pointer; exact SHA-1/size/SHA-256 verified |
+
+No model contents or Anatomy Atlas implementation files were changed. Detailed viewer/model/code/test linkage remains an FIT-003 activity.

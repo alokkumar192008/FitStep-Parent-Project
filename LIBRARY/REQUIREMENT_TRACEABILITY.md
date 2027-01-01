@@ -16,3 +16,12 @@ This is a source navigation map, not yet a clause-level acceptance matrix. The s
 For every actual requirement, create a stable requirement ID and record: verbatim source document/page/heading; original status; owner-approved interpretation; feature ID; architecture component; exact Android repository commit and file path; data/schema dependencies; test path and result; build/release evidence; known gap; and approval status.
 
 Do not fill code or test links from memory, filenames or stale progress notes. Verify them against the relevant branch commit. Anatomy Atlas and Nutrition stay protected until the complete map is reviewed.
+
+## FIT-002 model/asset traceability additions
+
+| Requirement area | Source asset | Protected feature | Current code/test mapping |
+|---|---|---|---|
+| Anatomy Atlas model content | FTDOC-048 muscular.glb | FIT-FEAT-ATLAS | Exact model identity and provenance verified; renderer/loader/code/test mapping remains for FIT-003 |
+| Anatomy Atlas model content | FTDOC-049 skeletal.glb | FIT-FEAT-ATLAS | Exact model identity and provenance verified; renderer/loader/code/test mapping remains for FIT-003 |
+
+The 24 ChatGPT Library files are checksum-indexed separately in `EXTERNAL_ASSET_CHECKSUMS.csv`; their SHA-256 does not make them product requirements or authorize deletion of exact duplicates.

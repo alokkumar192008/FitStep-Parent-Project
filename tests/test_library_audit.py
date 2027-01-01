@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.library_audit import audit_manifest, git_blob_sha1
+from scripts.library_audit import audit_external_assets, audit_manifest, git_blob_sha1
 
 
 class LibraryAuditTests(unittest.TestCase):
@@ -63,6 +63,68 @@ class LibraryAuditTests(unittest.TestCase):
         self.assertEqual(errors,[])
         self.assertEqual(report["private_pointer_records"],1)
 
+
+    def write_external_assets(self, root: Path, rows):
+        fields = ["asset_id", "original_filename", "size_bytes", "sha256",
+                  "asset_class", "duplicate_group", "verification_status"]
+        with (root / "LIBRARY" / "EXTERNAL_ASSET_CHECKSUMS.csv").open(
+            "w", encoding="utf-8", newline=""
+        ) as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_external_asset_ledger_accepts_verified_duplicate_pair(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "LIBRARY").mkdir()
+        digest = "a" * 64
+        rows = [
+            {"asset_id":"A1","original_filename":"copy-a.zip","size_bytes":"123",
+             "sha256":digest,"asset_class":"source_archive","duplicate_group":"ZIP-1",
+             "verification_status":"materialized_and_sha256_verified"},
+            {"asset_id":"A2","original_filename":"copy-b.zip","size_bytes":"123",
+             "sha256":digest,"asset_class":"source_archive","duplicate_group":"ZIP-1",
+             "verification_status":"materialized_and_sha256_verified"},
+        ]
+        self.write_external_assets(root, rows)
+        errors, report = audit_external_assets(root)
+        self.assertEqual(errors, [])
+        self.assertEqual(report["external_asset_rows"], 2)
+        self.assertEqual(report["external_exact_duplicate_groups"], 1)
+
+    def test_external_asset_ledger_rejects_ungrouped_exact_duplicates(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "LIBRARY").mkdir()
+        digest = "b" * 64
+        rows = [
+            {"asset_id":"A1","original_filename":"copy-a.zip","size_bytes":"123",
+             "sha256":digest,"asset_class":"source_archive","duplicate_group":"",
+             "verification_status":"materialized_and_sha256_verified"},
+            {"asset_id":"A2","original_filename":"copy-b.zip","size_bytes":"123",
+             "sha256":digest,"asset_class":"source_archive","duplicate_group":"",
+             "verification_status":"materialized_and_sha256_verified"},
+        ]
+        self.write_external_assets(root, rows)
+        errors, _ = audit_external_assets(root)
+        self.assertTrue(any("not consistently grouped" in error for error in errors))
+
+    def test_external_asset_ledger_rejects_invalid_sha256(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "LIBRARY").mkdir()
+        rows = [
+            {"asset_id":"A1","original_filename":"copy.zip","size_bytes":"123",
+             "sha256":"bad","asset_class":"source_archive","duplicate_group":"",
+             "verification_status":"materialized_and_sha256_verified"},
+        ]
+        self.write_external_assets(root, rows)
+        errors, _ = audit_external_assets(root)
+        self.assertTrue(any("invalid/missing SHA-256" in error for error in errors))
 
 if __name__ == "__main__":
     unittest.main()

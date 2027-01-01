@@ -42,3 +42,16 @@ Git branch heads and PR state are authoritative for live repository status. The 
 ## Next inspection
 
 FIT-003 should compare PR diffs/reviews/commit ancestry; inspect the feature/UI fix history and agent-team handoffs; reconcile historical progress snapshots to GitHub commit and Actions evidence; map the exact requirement clauses to Android source paths, tests, builds and known issues. Never merge, rebase or delete Android branches during that audit.
+
+## Additional non-Markdown source assets — 2027-01-02
+
+All six live Android branch trees were compared for PDFs and common office-document formats. The only PDF is the original master handoff on `main` (FTDOC-046); no DOC/DOCX, PPT/PPTX, XLS/XLSX or additional PDF files were found in the six inspected branch trees. The FitStep v4 source ZIP occurs with the same Git blob SHA-1 across `main`, the development/history branches and the cleanup branch's moved archive path (FTDOC-047).
+
+The document scan also identified two binary Anatomy Atlas models that were not included in the initial Markdown-only count:
+
+| ID | Asset | Source path on work branch | Source Git blob SHA-1 | Bytes | SHA-256 |
+|---|---|---|---|---:|---|
+| FTDOC-048 | muscular.glb | `expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/muscular.glb` | `2097c33f82101c4fd4630458d397e9c74bb548cd` | 7,578,288 | `86b6d78902d07ffbb2700d33afb78c3f61496a85f8acbf903d75c94b7fa7dfd5` |
+| FTDOC-049 | skeletal.glb | `expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/skeletal.glb` | `350116fb99196e3d3c52afbaa6d1155278239f0d` | 3,550,172 | `bcc3a8cc4f449e9210b39d70a7a528e39d3a482e6394870bb0e913417f6fd0c3` |
+
+Both are repeated byte-identically across the bootstrap, hybrid, preview-fix and work branches; the cleanup branch relocated them under `anatomy-source/` without changing their blob identities. Both are protected Anatomy Atlas assets, and their private originals remain in the Android repository.

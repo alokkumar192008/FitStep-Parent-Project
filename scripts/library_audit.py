@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 MANIFEST = Path("LIBRARY/MANIFEST.csv")
+EXTERNAL_ASSETS = Path("LIBRARY/EXTERNAL_ASSET_CHECKSUMS.csv")
 SHA1_LEN = 40
 SHA256_LEN = 64
 
@@ -16,6 +17,77 @@ def git_blob_sha1(data: bytes) -> str:
     header = b"blob " + str(len(data)).encode("ascii") + b"\0"
     return hashlib.sha1(header + data).hexdigest()
 
+
+def audit_external_assets(root: Path):
+    path = root / EXTERNAL_ASSETS
+    errors = []
+    if not path.is_file():
+        return [f"Missing external asset checksum ledger: {EXTERNAL_ASSETS}"], {
+            "external_asset_rows": 0,
+            "external_asset_sha256_verified": 0,
+            "external_exact_duplicate_groups": 0,
+        }
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        rows = list(reader)
+        fields = set(reader.fieldnames or [])
+    required = {"asset_id", "original_filename", "size_bytes", "sha256",
+                "asset_class", "duplicate_group", "verification_status"}
+    missing = sorted(required - fields)
+    if missing:
+        return [f"External asset ledger missing columns: {missing}"], {
+            "external_asset_rows": len(rows),
+            "external_asset_sha256_verified": 0,
+            "external_exact_duplicate_groups": 0,
+        }
+    ids = [row.get("asset_id", "").strip() for row in rows]
+    if len(ids) != len(set(ids)):
+        errors.append("External asset ledger contains duplicate asset_id values")
+    by_hash = {}
+    by_group = {}
+    sha_verified = 0
+    for row in rows:
+        asset_id = row.get("asset_id", "<unknown>")
+        filename = row.get("original_filename", "").strip()
+        digest = row.get("sha256", "").strip().lower()
+        group = row.get("duplicate_group", "").strip()
+        status = row.get("verification_status", "").strip()
+        try:
+            size = int(row.get("size_bytes", ""))
+            if size <= 0:
+                raise ValueError("size must be positive")
+        except ValueError:
+            errors.append(f"{asset_id}: invalid external asset byte size")
+            continue
+        if not filename:
+            errors.append(f"{asset_id}: missing original_filename")
+        if len(digest) != SHA256_LEN or any(c not in "0123456789abcdef" for c in digest):
+            errors.append(f"{asset_id}: invalid/missing SHA-256")
+        else:
+            sha_verified += 1
+            by_hash.setdefault(digest, []).append(row)
+        if status != "materialized_and_sha256_verified":
+            errors.append(f"{asset_id}: asset bytes are not marked materialized_and_sha256_verified")
+        if group:
+            by_group.setdefault(group, []).append(row)
+    for digest, same_bytes in by_hash.items():
+        if len(same_bytes) > 1:
+            groups = {row.get("duplicate_group", "").strip() for row in same_bytes}
+            if len(groups) != 1 or "" in groups:
+                names = [row.get("original_filename", "") for row in same_bytes]
+                errors.append(f"Exact duplicate bytes are not consistently grouped: {names}")
+    for group, members in by_group.items():
+        digests = {row.get("sha256", "").strip().lower() for row in members}
+        if len(members) < 2:
+            errors.append(f"Duplicate group {group} has fewer than two members")
+        if len(digests) != 1 or "" in digests:
+            errors.append(f"Duplicate group {group} contains different or missing SHA-256 values")
+    report = {
+        "external_asset_rows": len(rows),
+        "external_asset_sha256_verified": sha_verified,
+        "external_exact_duplicate_groups": len(by_group),
+    }
+    return errors, report
 
 def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool = False):
     path = root / MANIFEST
@@ -87,7 +159,10 @@ def audit_manifest(root: Path, require_sha256: bool = False, write_sha256: bool 
             writer.writeheader()
             writer.writerows(rows)
 
+    external_errors, external_report = audit_external_assets(root)
+    errors.extend(external_errors)
     report = {
+        **external_report,
         "manifest_rows": len(rows),
         "snapshot_files": snapshot_count,
         "private_pointer_records": pointer_count,

@@ -20,3 +20,11 @@ All project-level governance, map, registry, architecture and release-record cha
 - Catalogued the user's ChatGPT Library builds, source bundles, audit report and screenshots without importing APKs into Git.
 - Added source, feature, conflict, document and handover maps. Anatomy Atlas and Nutrition remain protected.
 - Android repository was read-only throughout.
+
+## 2027-01-02 — FIT-002 preservation audit extension (proposed)
+
+- Materialized all 24 existing ChatGPT Library artifacts without warnings and recorded SHA-256 for every exact byte stream (228,672,846 bytes total).
+- Confirmed four exact duplicate pairs by SHA-256; retained every copy.
+- Verified source SHA-1, exact byte size and SHA-256 for the muscular/skeletal Atlas model files FTDOC-048/049.
+- Reconciled all six Android branch trees and confirmed the original master PDF and FitStep source ZIP are the only PDF/ZIP records at source-root; no further PDF or Office documents were discovered.
+- Added the external asset checksum ledger and automated schema/duplicate-group validation.

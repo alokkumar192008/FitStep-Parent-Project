@@ -35,3 +35,5 @@ The Parent Project repository is public as observed during this task. Every sour
 5. New files enter through the intake procedure and receive a stable FTDOC ID.
 6. Whenever a source branch changes, append a new manifest record; do not rewrite the previous snapshot.
 7. Feature-to-code/test relationships are incomplete until FIT-003 verifies them against exact Android commits.
+
+- [External asset SHA-256 ledger](EXTERNAL_ASSET_CHECKSUMS.csv) — 24 preserved ChatGPT Library files, checksums and exact-duplicate groups.

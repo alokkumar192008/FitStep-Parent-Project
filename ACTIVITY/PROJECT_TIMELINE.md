@@ -19,3 +19,9 @@ This timeline is append-only. Add new dated entries; correct errors with a new c
 - Captured source PDF and ZIP size/SHA-1/SHA-256. Kept the raw private binaries in their original private repository; the public Parent Project stores provenance pointers only.
 - Added the central Library manifest, document register, branch audit, conflict register, external asset catalogue and cross-project maps.
 - Android source, Anatomy Atlas and Nutrition implementation were not modified.
+
+## 2027-01-02 — FIT-002 continuation checkpoint
+
+Connection recovery resumed on the existing branch `ai/chatgpt/FIT-002-library-preservation` and the existing draft PR #4. The last verified commit before continuation was `3d7906c3b6cf9dc3f579c0ce8dea5fc34e1304d4`, with CI run #10 successful. The branch was not reset, and no duplicate issue, branch or pull request was created.
+
+The task was extended to index two protected Anatomy Atlas model assets (FTDOC-048/049) and SHA-256 all 24 previously catalogued ChatGPT Library artifacts. Four exact duplicate pairs were confirmed without deleting any copies. The new CSV ledger and CI tests extend, rather than replace, the original Library work.

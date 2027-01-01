@@ -8,8 +8,10 @@
 
 - **45 distinct Markdown Git blobs** preserved as exact source snapshots.
 - **118 branch/path occurrences** reconciled across five document-bearing non-main branches.
-- **2 private binary source records** indexed with original Git blob SHA-1, exact byte length and verified SHA-256. Their raw bytes remain in the private Android repository; they are not copied into the public Parent Project.
+- **4 private binary source records** indexed with original Git blob SHA-1, exact byte length and verified SHA-256. Their raw bytes remain in the private Android repository; they are not copied into the public Parent Project.
 - **No source Android code, APK build or model bundle** is copied into this public Parent Project by FIT-002.
+
+- **24 existing ChatGPT Library assets** are individually SHA-256 hashed; four exact duplicate pairs are identified but no copies are deleted.
 
 ## Indexed records
 
@@ -71,3 +73,13 @@
 - FTDOC-016 and FTDOC-045 are distinct attribution files; the difference is unresolved and both are retained.
 - The other Markdown snapshots are historical instructions, architecture notes, progress snapshots, changelogs, integration references, test records and indices. Their age does not make them current policy.
 - SHA-256 for text snapshots will be recorded by the local checkout verification step; source/import Git blob SHA-1 equality is already established for all 45.
+
+
+## Additional protected binary source records
+
+| ID | Asset | Source branch/path | Git blob SHA-1 | Bytes | SHA-256 | Preservation |
+|---|---|---|---|---:|---|---|
+| FTDOC-048 | `muscular.glb` | `work/expand-v4-source:expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/muscular.glb` | `2097c33f82101c4fd4630458d397e9c74bb548cd` | 7,578,288 | `86b6d78902d07ffbb2700d33afb78c3f61496a85f8acbf903d75c94b7fa7dfd5` | Private source pointer; exact SHA-1, size and SHA-256 verified |
+| FTDOC-049 | `skeletal.glb` | `work/expand-v4-source:expanded/v4-archive/FitStep_Integrated_Project/FitStep_3D_Anatomy_Atlas_Fixed/fitstep-anatomy/models/skeletal.glb` | `350116fb99196e3d3c52afbaa6d1155278239f0d` | 3,550,172 | `bcc3a8cc4f449e9210b39d70a7a528e39d3a482e6394870bb0e913417f6fd0c3` | Private source pointer; exact SHA-1, size and SHA-256 verified |
+
+Both models are protected Anatomy Atlas content. Their identical Git blob identities recur on the bootstrap, hybrid-control-plane and preview-fix branches. The cleanup branch moved them into `anatomy-source/`; the bytes remain identical. No model file was copied into the public Parent Project.

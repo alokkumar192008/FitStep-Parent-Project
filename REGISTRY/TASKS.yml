@@ -48,6 +48,8 @@ tasks:
     scope:
       - Audit six live Android branches and all three recorded PRs
       - Preserve 45 unique Markdown source blobs across 118 path/branch occurrences
+      - Index protected Anatomy Atlas muscular/skeletal GLB assets using exact source Git object identity and SHA-256
+      - Materialize and SHA-256 hash all 24 pre-existing ChatGPT Library files; identify exact duplicate pairs without deleting them
       - Record original PDF and source archive provenance, Git blob SHA-1 and SHA-256
       - Catalogue user Library source archives, APKs, reports and screenshots without placing build binaries in Git
       - Map original specification, derived audit, features, architecture, research and project history
@@ -65,7 +67,8 @@ tasks:
       - FIT-001
     acceptance:
       - All discovered Markdown source versions are represented by exact matching Git blob SHAs
-      - PDF and source archive are identified with matching source Git blob SHA-1, exact size and SHA-256
+      - PDF, source archive and protected anatomy GLB model assets are identified with matching source Git blob SHA-1, exact size and SHA-256
+      - All 24 ChatGPT Library artifacts have exact materialized byte counts and SHA-256 entries; exact duplicates are grouped without deletion
       - Manifest, document register, source audit, knowledge map and conflicts agree
       - Existing user Library assets are classified and linked by identity without duplicating binaries into Git
       - City validation, Library integrity tests and GitHub branch reconciliation pass
