@@ -29,7 +29,7 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: 1
+    pull_request: 2
     status: in_review
     protection_status: inherits_repository_settings
     notes: Self-declared ChatGPT contribution using integration-mediated GitHub operations; verify commit actor and review independently.
