@@ -30,7 +30,7 @@ builds:
     apk:
       filename: FitStep_v1.0.apk
       size_bytes: 15716858
-      sha256: 747649243bd32f69bb4de34a5fef14df86c09385267121c555ff267db28d76
+      sha256: 747649243bd32f69ecbb4de5a34fef14df86c09385267121c555ff267db28d76
     tests:
       apk_jvm_workflow: success
       repository_layout_workflow: success

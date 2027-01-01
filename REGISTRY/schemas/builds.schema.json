@@ -69,10 +69,30 @@
             "type": "object"
           },
           "artifact": {
-            "type": "object"
+            "type": "object",
+            "required": [
+              "archive_sha256"
+            ],
+            "properties": {
+              "archive_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
           },
           "apk": {
-            "type": "object"
+            "type": "object",
+            "required": [
+              "sha256"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": true
           },
           "tests": {
             "type": "object"

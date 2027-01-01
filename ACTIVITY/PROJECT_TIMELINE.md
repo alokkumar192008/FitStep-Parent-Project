@@ -34,3 +34,9 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Final Library totals: 49 manifest records (45 exact Markdown snapshots + 4 private binary pointers), 24 external asset SHA-256 rows and 4 exact duplicate groups.
 - Automated checks: 10/10 tests; 134/134 local links; 6/6 schemas; all three live Parent branches registered; build checksum coverage 100%.
 - PR #4 remains draft/open/unmerged; FIT-001 PR #2 remains draft/open/unmerged. Parent main and Android source repository remain untouched.
+
+
+## 2027-01-02 — FIT-002 baseline synchronization
+
+- Merged the updated FIT-001 governance baseline into the existing FIT-002 branch without resetting or recreating the task branch or PR.
+- Preserved FIT-002 Library records and source snapshots; added build-digest validation and corrected the v1.0 APK checksum from the original bytes.

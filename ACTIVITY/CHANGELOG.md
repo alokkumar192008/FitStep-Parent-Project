@@ -37,3 +37,10 @@ All project-level governance, map, registry, architecture and release-record cha
 - Added a regression test for external checksum CSV column alignment and updated isolated test fixtures to supply the required external asset ledger.
 - Final CI run #53184545833 passed: 10/10 tests, 134/134 Markdown links, 6/6 schemas, 3/3 Parent live branches reconciled, 45 snapshots verified, 24 external assets verified and four duplicate groups validated.
 - FIT-002 remains in owner review; no PR was merged and no Android source was modified.
+
+
+## 2027-01-02 — FIT-001 build-integrity correction (proposed)
+
+- Corrected the v1.0 candidate APK SHA-256 against the exact original Library file.
+- Added strict 40-character source commit and 64-character artifact/APK digest validation, with regression tests.
+- FIT-002 is synchronized with this updated FIT-001 governance baseline; its original Library work and records are retained.
