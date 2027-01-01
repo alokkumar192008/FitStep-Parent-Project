@@ -44,8 +44,7 @@ agents:
     github_actor: integration_mediated
     github_actor_verification: GitHub operations are performed through an integration; inspect commit author/committer and audit events separately. The declared AI session identity is not cryptographically verified.
     execution_channel: ChatGPT session with GitHub connector-mediated repository operations
-    current_task_ids:
-      - FIT-005
-    status: active
+    current_task_ids: []
+    status: inactive
     first_registered: "2027-01-02"
-    notes: Owner-approved FIT-005 same-provider exception recorded in PR #20. Counts as a distinct worker session for this project task only, based on separate session context, agent declaration, branch, deliverable and handover. Same provider (OpenAI) and same model family (GPT-6) as lead; does not establish cross-provider diversity, cryptographic identity or adversarial independence.
+    notes: Completed accepted FIT-005 worker session under the owner-approved same-provider exception recorded in PR #20. Separate self-declared OpenAI/GPT-6 session; not cross-provider diversity, cryptographically verified identity or adversarial independence.

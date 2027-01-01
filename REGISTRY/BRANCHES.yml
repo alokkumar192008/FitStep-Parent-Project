@@ -184,10 +184,10 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 19
-    status: in_review
+    status: merged
     compliance_status: compliant
     protection_status: unprotected_verified_2027-01-02
-    notes: Owner-approved same-provider FIT-005 worker-session exception, documented in PR #20. Separate ChatGPT Manager session with its own declaration, branch, scoped deliverable and handover. Counts as a worker session for FIT-005 only; not a different provider and not evidence of cross-provider diversity. PR #19 merged at fe1fbc2b3de8f35c67b60695842fac7cd002b8b8; exact-head PR and push CI passed in runs #53214212949 and #53214209162.
+    notes: Owner-approved same-provider FIT-005 worker-session exception documented in PR #20. PR #19 merged at fe1fbc2b3de8f35c67b60695842fac7cd002b8b8 from exact head 8d7346123792a55af6144db91f14160b59f7148c; exact-head PR and push CI runs #53214212949 and #53214209162 passed. Counts as a distinct worker session for FIT-005 only; not cross-provider diversity or cryptographically verified identity.
 
 
   - id: BR-PARENT-FIT-005-SAME-PROVIDER-EXCEPTION
@@ -205,7 +205,28 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 20
-    status: in_review
+    status: merged
     compliance_status: compliant
     protection_status: unprotected_verified_2027-01-02
-    notes: Documentation-only exception record. Owner explicitly authorized AI-CHATGPT-MANAGER-001 to count as a distinct worker session for FIT-005 only, despite sharing OpenAI provider and GPT-6 model family with the lead. This is not cross-provider diversity or cryptographic identity verification.
+    notes: Documentation-only exception record merged at ed07aa0ddda727611b9e0583dc8691cd9100890a. Owner explicitly authorized AI-CHATGPT-MANAGER-001 to count as a distinct worker session for FIT-005 only despite sharing OpenAI/GPT-6 with the lead; no cross-provider diversity or cryptographic identity is claimed.
+
+
+  - id: BR-PARENT-FIT-005-CLOSEOUT
+    name: ai/chatgpt/FIT-005-closeout
+    branch_type: task
+    purpose: Complete lead-side FIT-005 evidence review, registry reconciliation and final handover
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-005
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: ed07aa0ddda727611b9e0583dc8691cd9100890a
+    parent_branch_id: BR-PARENT-FIT-005
+    target_ref: main
+    target_version: null
+    pull_request: 21
+    status: merged
+    compliance_status: compliant
+    protection_status: unprotected_verified_2027-01-02
+    notes: Final evidence-review and closeout PR #21, opened against main from exact base SHA ed07aa0ddda727611b9e0583dc8691cd9100890a. On PR merge this branch records FIT-005 acceptance and closes issue #12.

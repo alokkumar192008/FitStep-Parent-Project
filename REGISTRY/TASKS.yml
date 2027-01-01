@@ -160,7 +160,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_progress
+    status: done
     scope:
       - Agent roster and principal model
       - Delegation/task interfaces and shared status
@@ -175,8 +175,10 @@ tasks:
       - BR-PARENT-FIT-005-COMPLIANCE
       - BR-SUPPORT-FIT-005-CHATGPT-MANAGER
       - BR-PARENT-FIT-005-SAME-PROVIDER-EXCEPTION
+      - BR-PARENT-FIT-005-CLOSEOUT
     worker_agent_ids:
       - AI-COPILOT-001
+      - AI-CHATGPT-MANAGER-001
     accepted_worker_agent_ids:
       - AI-CHATGPT-MANAGER-001
     rejected_worker_agent_ids:
@@ -187,6 +189,7 @@ tasks:
       - Every worker branch follows the mandatory ai/<agent-short-name>/<TASK-ID>-<purpose> convention before implementation.
       - All task, agent, branch and PR records are registered and traceable.
       - A multi-agent fire drill completes with traceable outputs and no unregistered work
+      - Any owner-approved worker-session exception is explicitly bounded, registered and reviewed without claiming provider diversity or cryptographic identity.
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12
       base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
@@ -209,7 +212,8 @@ tasks:
       worker_policy_disposition: non_compliant_abandoned
       worker_accepted_for_fit005: false
       worker_pr17_merge_sha: 6234baa56c3c4178bcceb57882aa458d475dd1f4
-      worker_reexecution_required: true
+      worker_reexecution_required: false
+      copilot_reexecution_required: false
       compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
       compliance_enforcement_ci_run: 53210392531
       compliance_enforcement_ci_result: success_after_integration_bypass_correction
@@ -253,6 +257,42 @@ tasks:
       same_provider_exception_worker_pr_ci_run: 53214212949
       same_provider_exception_worker_push_ci_run: 53214209162
       same_provider_exception_record_pr: 20
+      lead_setup_pr_number: 13
+      lead_setup_branch_id: BR-PARENT-FIT-005
+      lead_setup_base_commit: dba313647ad26b9677de5e1ef1889708a29d32e4
+      lead_setup_head_sha: 4d14425cddc1ab9f7e1ff4056ff8912731dcd12c
+      lead_setup_merge_sha: df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8
+      lead_setup_pr_ci_run: 53203161311
+      lead_setup_push_ci_run: 53203155381
+      worker_reviewed_by_agent_id: AI-CHATGPT-001
+      worker_review_pr_number: 19
+      worker_review_exact_head_sha: 8d7346123792a55af6144db91f14160b59f7148c
+      worker_review_result: pass
+      worker_reviewed_changed_files: 11
+      worker_review_compare_ahead_by: 28
+      worker_review_compare_behind_by: 0
+      worker_review_merge_base_sha: 746343fa5a9575ed194e2c59589f39ddda9df530
+      worker_review_formal_github_reviews: 0
+      worker_review_inline_threads: 0
+      worker_review_owner_signoff: owner_merged_after_review
+      worker_pr_merge_sha: fe1fbc2b3de8f35c67b60695842fac7cd002b8b8
+      worker_pr_ci_run: 53214212949
+      worker_push_ci_run: 53214209162
+      worker_pr_ci_result: success
+      worker_push_ci_result: success
+      exception_record_pr_head_sha: 67b1b3a0d34ce372e145d2a90f5dc2c489f5a1f3
+      exception_record_pr_base_sha: fe1fbc2b3de8f35c67b60695842fac7cd002b8b8
+      exception_record_merge_sha: ed07aa0ddda727611b9e0583dc8691cd9100890a
+      exception_record_pr_ci_run: 53214653814
+      exception_record_push_ci_run: 53214645329
+      exception_record_pr_ci_result: success
+      exception_record_push_ci_result: success
+      closeout_branch_id: BR-PARENT-FIT-005-CLOSEOUT
+      closeout_base_main_sha: ed07aa0ddda727611b9e0583dc8691cd9100890a
+      closeout_pr_number: 21
+      closeout_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/21
+      closeout_pr_head_sha_at_open: 840115c3441ac1d0ba3b721629a712a3b148b627
+      issue_closes_on_closeout_merge: true
     created_on: "2027-01-02"
 
   - id: FIT-007
