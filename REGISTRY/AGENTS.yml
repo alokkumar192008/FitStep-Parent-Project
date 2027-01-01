@@ -12,6 +12,7 @@ agents:
     github_actor_verification: Inspect actual commit author/committer and audit events; do not infer from the agent name
     current_task_ids:
       - FIT-001
+      - FIT-002
     status: active
     first_registered: "2027-01-01"
     notes: This entry identifies the declared assistant and accountable repository owner; it is not cryptographic model identity.

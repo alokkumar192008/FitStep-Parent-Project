@@ -38,30 +38,44 @@ tasks:
     created_on: "2027-01-01"
   - id: FIT-002
     issue: 3
-    title: Audit and preserve original FitStep specifications and planning documents
-    objective: Inventory every original PDF, specification, research note, plan and design document in the Android repository; hash and classify before non-destructive Library intake.
-    requested_by: project_owner
+    title: Audit and preserve original FitStep knowledge sources
+    objective: Build a provenance-aware central Library index, preserve exact Markdown source snapshots from all relevant Android branches, record private binary source pointers with SHA-256, map requirements to product and architecture records, and document conflicts without choosing winners.
+    requested_by: alokkumar192008
     accountable_principal: alokkumar192008
-    primary_agent_id: null
+    primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
     status: in_review
     scope:
-      - Inspect original source docs and PDF page content
-      - Build a complete manifest with provenance and SHA-256
-      - Identify duplicates, conflicts and authority levels
-      - Prepare a reviewed copy/import plan
+      - Audit six live Android branches and all three recorded PRs
+      - Preserve 45 unique Markdown source blobs across 118 path/branch occurrences
+      - Index protected Anatomy Atlas muscular/skeletal GLB assets using exact source Git object identity and SHA-256
+      - Materialize and SHA-256 hash all 24 pre-existing ChatGPT Library files; identify exact duplicate pairs without deleting them
+      - Record original PDF and source archive provenance, Git blob SHA-1 and SHA-256
+      - Catalogue user Library source archives, APKs, reports and screenshots without placing build binaries in Git
+      - Map original specification, derived audit, features, architecture, research and project history
+      - Record branch-version differences, duplicates and authority conflicts
+      - Add repeatable Library integrity audit and CI checks
     non_goals:
-      - Overwriting originals
-      - Deleting source copies
+      - Editing Android application source or merging Android PRs
+      - Publishing APKs or the private Android application source ZIP into the public Parent Project
+      - Overwriting or deleting any source document
+      - Selecting a canonical historical branch document where evidence conflicts
+      - Merging FIT-001 or FIT-002 without human review
     branch_ids:
       - BR-PARENT-FIT-002
     dependencies:
       - FIT-001
     acceptance:
-      - Manifest covers all located source documents
-      - Original bytes are preserved and hash-verified
-      - Conflicts and duplicates are documented, not silently resolved
-    evidence: {}
+      - All discovered Markdown source versions are represented by exact matching Git blob SHAs
+      - PDF, source archive and protected anatomy GLB model assets are identified with matching source Git blob SHA-1, exact size and SHA-256
+      - All 24 ChatGPT Library artifacts have exact materialized byte counts and SHA-256 entries; exact duplicates are grouped without deletion
+      - Manifest, document register, source audit, knowledge map and conflicts agree
+      - Existing user Library assets are classified and linked by identity without duplicating binaries into Git
+      - City validation, Library integrity tests and GitHub branch reconciliation pass
+      - Android source remains unchanged
+      - A handover records exact completion evidence and next inspection route
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/3
     created_on: "2027-01-01"
   - id: FIT-003
     issue: null

@@ -16,3 +16,9 @@ All project-level governance, map, registry, architecture and release-record cha
 - Corrected the v1.0 candidate APK SHA-256 against the exact 15,716,858-byte Library APK.
 - Added build-registry validation for 40-character source Git SHAs and 64-character artifact/APK SHA-256 values, with regression tests.
 - Reconciled the FIT-002 task and branch in the FIT-001 proposal registry so the live Parent Project branch audit reflects the stacked task.
+
+
+## 2027-01-02 — task registry reconciliation
+
+- Replaced the stale FIT-002 planning-only placeholder in the FIT-001 proposal registry with the accepted preservation task scope, verified branch/issue linkage, non-goals and evidence.
+- Updated the declared ChatGPT agent's active task list to include FIT-002; the agent identity remains self-declared and the GitHub actor remains integration-mediated.

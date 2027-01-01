@@ -16,3 +16,9 @@ This timeline is append-only. Add new dated entries; correct errors with a new c
 - Recomputed the v1.0 APK SHA-256 from the original Library file and corrected the malformed registry value; the byte size remains 15,716,858.
 - Added schema and executable audit checks that reject malformed build source/artifact hashes; added regression tests.
 - Recorded FIT-002 issue #3 and its registered stacked branch/PR in the proposal's central task and branch registries.
+
+
+## 2027-01-02 — FIT-001 registry correction
+
+- Reconciled FIT-002's task record to the completed Library preservation scope and added its existing issue/branch references; no task or branch was recreated.
+- Updated the agent roster to show both FIT-001 and FIT-002 as active review tasks.
