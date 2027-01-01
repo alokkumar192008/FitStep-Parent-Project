@@ -10,7 +10,7 @@
 ## Executive result
 
 - Android PR #3 was merged, with the owner's explicit authorization, into **`work/expand-v4-source` only**. Merge commit: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`. Android `main` remains unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
-- Before merge, the exact PR #3 head had a successful APK/JVM build (45 tests), API 35 instrumentation and repository-layout check. The new push-triggered build and instrumentation runs on the merge commit were still running at the last observation; see the CI section below. Do not treat pre-merge CI as proof of post-merge CI.
+- Before merge, the exact PR #3 head had a successful APK/JVM build (45 tests), API 35 instrumentation and repository-layout check. After merge, the development merge-head build and API 35 instrumentation were rerun independently and both passed on exact commit `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; this is not inferred from the PR-head checks.
 - The v1.0 build is a **preview candidate**, not a production-signed release and not a successful version milestone under the project owner's custom X.Y rule. Physical-device acceptance for this candidate is not recorded.
 - The v1.0 repository reorganisation preserved the protected feature source: **all 5/5 Anatomy Atlas source blobs and all 6/6 Nutrition source blobs are byte-identical** at their new paths. The 2 Atlas model files retain their FIT-002 source identities and were present in the inspected APK artifact.
 - The original FTDOC-046 15-page handoff PDF was retrieved from unchanged Android `main`, text-extracted, and every page was visually inspected. Its raw bytes have not been copied into the public Parent Project.
@@ -167,6 +167,12 @@ Both merge-head workflows completed successfully on the exact commit `48c6661b27
 - APK `FitStep_v1.0.apk`: 15,716,860 bytes; SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
 - This is still a preview/debug-compatible artifact, not a production-signed release. Emulator passes do not imply physical-device acceptance.
 
+### Parent audit validation
+
+- Parent FIT-003 review PR: [#6](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/6), stacked on FIT-002.
+- Parent City validation run [#53199085279](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53199085279) passed on exact branch head `f667574f6b37e587c2bf2b94c95cb2fb920b5404`.
+- It verified 49 Library manifest rows, 45 stored source snapshots with recomputed SHA-256, 24 external asset digest entries, 6 registry schemas, 143/143 Markdown links, 14/14 unit tests, and all 4 live Parent branches (4/4 registered, no stale or unregistered branches).
+
 ## 6. Current project gaps — do not mark release-ready
 
 1. **Physical device:** fresh acceptance for v1.0 on the target OPPO A9 / Android 11 is not evidenced. Emulator CI is not a substitute for step sensor, reboot, GPS, background restrictions, notifications, PIN/biometric and older WebView runtime checks.
@@ -186,4 +192,4 @@ Both merge-head workflows completed successfully on the exact commit `48c6661b27
 - Android PR #3 was merged only into the development branch, after successful PR-head checks and exact source-tree comparison. Android `main` was not touched.
 - Android PR #2 remains draft/open and awaits independent verifier review.
 - The unclassified preview-fix branch and the temporary spec-extraction helper branch are preserved, not discarded.
-- Parent task/branch/build/feature registries and maps are being reconciled in this FIT-003 PR. The task remains `in_progress` until merged-head CI and Parent validation are confirmed.
+- Parent task/branch/build/feature registries and maps are reconciled in this FIT-003 PR. The task is `in_review`; PR #6 is open, non-draft and mergeable, with no reviews or inline threads yet.
