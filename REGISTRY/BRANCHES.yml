@@ -54,4 +54,22 @@ branches:
     pull_request: 4
     status: in_review
     protection_status: inherits_repository_settings
-    notes: Stacked proposal. Android repository is read-only. Parent main remains unchanged. Draft PR review required before any merge.
+    notes: Stacked proposal. Android repository was read-only during FIT-002. Parent main remains unchanged. Draft PR review required before any merge.
+  - id: BR-PARENT-FIT-003
+    name: ai/chatgpt/FIT-003-android-audit
+    branch_type: task
+    purpose: Audit Android branches, PRs, original requirements, protected feature traceability, CI and candidate build provenance without editing app source
+    created_on: "2027-01-02"
+    parent_task_id: FIT-002
+    task_id: FIT-003
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: ai/chatgpt/FIT-002-library-preservation
+    base_commit: 340326430d735a9335c39c82ee1815e97f69cfa4
+    parent_branch_id: BR-PARENT-FIT-002
+    target_ref: ai/chatgpt/FIT-002-library-preservation
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: inherits_repository_settings
+    notes: FIT-003 issue #5. Android repo inspected read-only. PR #3 was owner-authorized and merged only into Android work/expand-v4-source; Android main remains untouched. Temporary Android spec-extraction helper branch is documented in the audit report, not this Parent-repository branch registry.
