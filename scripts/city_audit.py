@@ -214,9 +214,10 @@ def run_audit(root: Path, github=False):
         for build in builds:
             artifact = build.get("artifact", {})
             apk = build.get("apk", {})
-            if (isinstance(build.get("source_commit"), str) and SHA1_RE.fullmatch(build["source_commit"])
-                    and isinstance(artifact.get("archive_sha256"), str) and SHA256_RE.fullmatch(artifact["archive_sha256"])
-                    and (not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"]))):
+            source_valid = isinstance(build.get("source_commit"), str) and SHA1_RE.fullmatch(build["source_commit"])
+            archive_valid = isinstance(artifact.get("archive_sha256"), str) and SHA256_RE.fullmatch(artifact["archive_sha256"])
+            apk_valid = not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"]))
+            if source_valid and archive_valid and apk_valid:
                 complete += 1
         report["build_checksum_coverage_percent"] = round(100 * complete / len(builds), 2)
     if github:
