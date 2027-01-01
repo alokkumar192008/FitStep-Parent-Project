@@ -42,5 +42,5 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 ## Next actions
 
 1. FIT-004: owner applies and verifies repository security settings.
-2. FIT-005: strict branch-name CI enforcement is in [PR #18](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18). Exact-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed 28/28 tests, 150/150 links, six schemas and 100% accountable branch coverage. PR #18 requires a human reviewer under project policy. FIT-005 still needs a compliant independent worker; PR #17 is rejected for acceptance.
+2. FIT-005: strict branch-name CI enforcement is in [PR #18](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18). Exact-head run [#53207501114](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53207501114) passed 28/28 tests, 150/150 links, six schemas and 100% accountable branch coverage. PR #18 requires the accountable project owner's human review and approval; the owner may use ChatGPT's technical review and makes the final merge decision. No outside reviewer is required. FIT-005 still needs a compliant independent worker; PR #17 is rejected for acceptance.
 3. FIT-006: run the first complete governed development workflow after FIT-005.
