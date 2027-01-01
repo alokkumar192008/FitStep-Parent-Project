@@ -5,6 +5,8 @@ branches:
     name: main
     branch_type: integration
     purpose: Official integration branch and intended canonical source for approved city laws
+    created_on: "2027-01-01"
+    parent_task_id: null
     task_id: null
     agent_id: null
     accountable_principal: alokkumar192008
@@ -21,6 +23,8 @@ branches:
     name: ai/chatgpt/FIT-001-city-foundation
     branch_type: task
     purpose: Establish the FitStep City constitution, maps, registries, schemas, CI validation and initial source-repository audit
+    created_on: "2027-01-01"
+    parent_task_id: null
     task_id: FIT-001
     agent_id: AI-CHATGPT-001
     accountable_principal: alokkumar192008
@@ -37,6 +41,8 @@ branches:
     name: ai/chatgpt/FIT-002-library-preservation
     branch_type: task
     purpose: Preserve and catalogue FitStep project source knowledge and establish a provenance-aware central Library
+    created_on: "2027-01-01"
+    parent_task_id: FIT-001
     task_id: FIT-002
     agent_id: AI-CHATGPT-001
     accountable_principal: alokkumar192008
