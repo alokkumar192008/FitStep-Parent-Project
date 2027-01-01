@@ -1,0 +1,35 @@
+schema_version: 1
+repository: alokkumar192008/FitStep-Parent-Project
+branches:
+  - id: BR-MAIN
+    name: main
+    branch_type: integration
+    purpose: Official integration branch and intended canonical source for approved city laws
+    task_id: null
+    agent_id: null
+    accountable_principal: alokkumar192008
+    base_ref: null
+    base_commit: null
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: not_yet_verified
+    notes: GitHub currently reports this ref as unprotected. Human owner must configure and verify rulesets/branch protection.
+  - id: BR-PARENT-FIT-001
+    name: ai/chatgpt/FIT-001-city-foundation
+    branch_type: task
+    purpose: Establish the FitStep City constitution, maps, registries, schemas, CI validation and initial source-repository audit
+    task_id: FIT-001
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: e70c5023f8c1171fa00225345dfdcc994db0c28b
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: 1
+    status: in_review
+    protection_status: inherits_repository_settings
+    notes: Self-declared ChatGPT contribution using integration-mediated GitHub operations; verify commit actor and review independently.

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FitStep feature registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "features"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "protection",
+          "inventory_status",
+          "source_repository"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FIT-FEAT-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "protection": {
+            "enum": [
+              "protected",
+              "standard",
+              "deprecated",
+              "retired"
+            ]
+          },
+          "inventory_status": {
+            "enum": [
+              "pending_source_audit",
+              "in_progress",
+              "verified",
+              "stale"
+            ]
+          },
+          "source_repository": {
+            "type": "string"
+          },
+          "requirement_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "code_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "test_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "owner": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

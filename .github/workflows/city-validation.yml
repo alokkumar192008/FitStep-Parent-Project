@@ -1,0 +1,56 @@
+name: FitStep City validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "ai/**", "human/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 1"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: city-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-city:
+    name: Validate maps, registries, links and branch accountability
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install audit dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Validate schemas, cross-references and Markdown links
+        run: python scripts/city_audit.py --report city-health.json
+      - name: Reconcile live GitHub branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: python scripts/city_audit.py --github --report city-health-github.json
+      - name: Run audit unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Upload city audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitstep-city-audit-${{ github.run_id }}
+          path: |
+            city-health.json
+            city-health-github.json
+          if-no-files-found: warn
+          retention-days: 30

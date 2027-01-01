@@ -1,0 +1,26 @@
+id: BUILD-PRODUCT-VERSION-DATE-NN
+product: Product name
+product_version: vX.Y
+disposition: candidate_preview
+repository: owner/repo
+source_ref: branch-or-tag
+source_commit: 0000000000000000000000000000000000000000
+task_id: FIT-###
+produced_by: declared agent or workflow
+workflow:
+  id: 0
+  conclusion: unknown
+  url: ""
+artifact:
+  name: ""
+  id: 0
+  url: ""
+  archive_sha256: ""
+apk:
+  filename: ""
+  size_bytes: 0
+  sha256: ""
+tests: {}
+release_approval: not_recorded
+successful_milestone: false
+notes: ""

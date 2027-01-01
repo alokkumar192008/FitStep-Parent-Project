@@ -1,0 +1,14 @@
+id: AI-NEW-###
+declared_name: Name shown by the AI/provider
+provider: Provider
+agent_type: AI
+declared_model: null
+identity_status: self_declared
+accountability_principal: human-or-organization-id
+principal_basis: explicit authorization or organizational delegation
+github_actor: actual GitHub account or integration name
+github_actor_verification: evidence URL or pending
+current_task_ids: []
+status: active
+first_registered: YYYY-MM-DD
+notes: Self-declared name is not cryptographic identity.

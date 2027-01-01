@@ -1,0 +1,29 @@
+name: City/system defect
+description: Report a broken rule, map, registry, workflow or product cross-reference
+title: "BUG — "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and evidence
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior under project laws
+    validations:
+      required: true
+  - type: input
+    id: affected_ref
+    attributes:
+      label: Repository, branch, commit or file path
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact, related task and recommended next inspection
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+schema_version: 1
+product: FitStep Android
+scheme: FitStep custom X.Y; see GOVERNANCE/VERSIONING_RULES.md
+current_candidate: v1.0
+successful_milestones: []
+records:
+  - version: v1.0
+    status: candidate
+    candidate_branch: chore/clean-repository-versioning
+    candidate_head: aa8c210a90d8ebfaf5b83f32f5772951807a15de
+    source_repository: alokkumar192008/FitStep-Android-v4
+    pull_request: 3
+    pull_request_url: https://github.com/alokkumar192008/FitStep-Android-v4/pull/3
+    target_branch: work/expand-v4-source
+    build_id: BUILD-ANDROID-V1-0-PREVIEW-20270101-01
+    built_source_commit: b27d290454b34adf6b5ee144be3c4b805626603c
+    next_major_trigger: v2.0
+    successful_milestone: false
+    user_facing_release: not_verified
+    notes: Current candidate is not a successful milestone under the default rule. v2.0 has not been evidenced. PR #3 is not merged and does not target Android main.

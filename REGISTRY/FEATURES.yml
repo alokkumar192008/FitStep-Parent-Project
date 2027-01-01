@@ -1,0 +1,22 @@
+schema_version: 1
+features:
+  - id: FIT-FEAT-ATLAS
+    name: Anatomy Atlas
+    protection: protected
+    inventory_status: pending_source_audit
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources: []
+    code_paths: []
+    test_paths: []
+    owner: project_owner
+    notes: Do not change or remove until original specifications, model assets, viewer, navigation, tests and known issues have been inspected.
+  - id: FIT-FEAT-NUTRITION
+    name: Nutrition
+    protection: protected
+    inventory_status: pending_source_audit
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources: []
+    code_paths: []
+    test_paths: []
+    owner: project_owner
+    notes: Preserve all existing nutrition functionality and data. Detailed source/requirements inventory is pending.
