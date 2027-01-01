@@ -108,3 +108,11 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - Created FIT-007 issue #14 and branch `ai/chatgpt/FIT-007-dependabot-pr-audit`; PR #15 contains an author-verified Dependabot exemption and regression tests for human/AI accountability.
 - Latest FIT-007 exact head is `479b0228ebb4dd6bb7a7862120fb7970854b34c5`; current CI run is being checked before merge.
 - FIT-005 issue #12 remains in progress; a separate Copilot cloud worker has not yet been assigned. The lead setup PR is merged, but no multi-agent result is claimed.
+
+
+## 2027-01-02 — FIT-007 Dependabot validation fix merged
+
+- PR #15 merged into Parent main at `d5400597c1b6fd0b5dc996c04952d105e75b8a71`; issue #14 closed.
+- Exact PR-head CI run #53203650055 passed on commit `eb92d61ce2fe0af19893de65be2eac908e5c7284`.
+- Validator now accepts a Dependabot-prefixed PR branch only when the GitHub PR author is `dependabot[bot]`. Human/AI branch accountability remains enforced.
+- Exact test evidence: 20/20 unit tests passed; 145/145 local Markdown links passed; 6 registry schemas validated; 6/6 accountable live branches registered; 5 automated Dependabot refs accounted separately.

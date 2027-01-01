@@ -108,9 +108,9 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 15
-    status: in_review
+    status: merged
     protection_status: unprotected_verified_2027-01-02
-    notes: Separate CI audit bug fix branch created from exact main SHA df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; no application code is in scope.
+    notes: Separate CI audit bug fix branch created from exact main SHA df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8; no application code was changed. PR #15 merged into main at d5400597c1b6fd0b5dc996c04952d105e75b8a71; exact PR-head validation passed in run #53203650055.
   - id: BR-PARENT-FIT-007-CLOSEOUT
     name: ai/chatgpt/FIT-007-closeout
     branch_type: task
@@ -125,7 +125,7 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 16
+    status: merged
     protection_status: unprotected_verified_2027-01-02
     notes: Follow-up closeout branch for FIT-007; original implementation was merged through PR #15 at d5400597c1b6fd0b5dc996c04952d105e75b8a71.
