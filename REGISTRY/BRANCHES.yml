@@ -34,9 +34,9 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 2
-    status: in_review
+    status: merged
     protection_status: inherits_repository_settings
-    notes: Self-declared ChatGPT contribution using integration-mediated GitHub operations; verify commit actor and review independently.
+    notes: FIT-001 PR #2 was merged by the repository owner into main on 2027-01-01; the branch is retained as historical provenance.
   - id: BR-PARENT-FIT-002
     name: ai/chatgpt/FIT-002-library-preservation
     branch_type: task
@@ -49,12 +49,12 @@ branches:
     base_ref: ai/chatgpt/FIT-001-city-foundation
     base_commit: 290b49bf697fc40a4be46ba5d792913f8a0fa09a
     parent_branch_id: BR-PARENT-FIT-001
-    target_ref: ai/chatgpt/FIT-001-city-foundation
+    target_ref: main
     target_version: null
     pull_request: 4
     status: in_review
     protection_status: inherits_repository_settings
-    notes: Stacked proposal. Android repository was read-only during FIT-002. Parent main remains unchanged. Draft PR review required before any merge.
+    notes: FIT-002 remains an open draft proposal targeting main after FIT-001 PR #2 was merged. Android repository remained read-only during FIT-002; public-content owner review is still required.
   - id: BR-PARENT-FIT-003
     name: ai/chatgpt/FIT-003-android-audit
     branch_type: task
@@ -70,6 +70,6 @@ branches:
     target_ref: ai/chatgpt/FIT-002-library-preservation
     target_version: null
     pull_request: 6
-    status: in_review
+    status: merged
     protection_status: inherits_repository_settings
-    notes: FIT-003 issue #5 and stacked Parent PR #6.  Android repo inspected read-only. PR #3 was owner-authorized and merged only into Android work/expand-v4-source; Android main remains untouched. Temporary Android spec-extraction helper branch is documented in the audit report, not this Parent-repository branch registry.
+    notes: FIT-003 Parent PR #6 was merged by the repository owner into the FIT-002 task branch; its audit records are now included in PR #4. Android PR #3 was merged only into Android work/expand-v4-source; Android main remains untouched.
