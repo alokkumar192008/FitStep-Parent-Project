@@ -12,9 +12,9 @@ Run one real, small, isolated change with ChatGPT as lead and at least one separ
 
 After FIT-005, execute a real FitStep Android task through intake, requirement mapping, branch registration, isolated implementation, tests/build, independent review, integration, version/build records and handover. Preserve Anatomy Atlas and Nutrition unless explicitly authorized.
 
-## FIT-007 — Dependabot PR validation fix — in progress
+## FIT-007 — Dependabot PR validation fix — completed
 
-Fix PR-head validation for genuine Dependabot automation by verifying both the configured `dependabot/` head prefix and PR author `dependabot[bot]`. Preserve strict registration for all human/AI branches; do not merge dependency updates as part of this fix.
+Merged via PR #15. The exemption requires both a configured `dependabot/` head prefix and verified PR author `dependabot[bot]`; human/AI branches still require registry entries. Exact PR-head CI run #53203650055 passed 20/20 tests and 145/145 local links.
 
 ## Quality and maintenance backlog
 
