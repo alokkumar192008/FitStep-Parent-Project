@@ -125,3 +125,12 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - PR #17 is open in draft, targets `main`, and is distinct from merged lead PR #13. Assignment flow generated the `copilot/` branch name; the required `ai/<agent>/...` naming and lead-branch base were not exposed as editable options. This deviation is escalated to the lead; no exception is claimed.
 - Added the independently authored worker handover and updated task navigation/current status. Android and protected Anatomy Atlas/Nutrition paths were not changed.
 - Local validation passed: 20/20 unit tests; six registry files; 150/150 local Markdown links; 45/45 source snapshots; 24/24 external asset digest entries; no whitespace errors or detected secrets. City validation run #53205266507 on exact source head `b12224b94ffd87d0e31c772835e0b3304ad41eef` completed with `action_required` and zero jobs. The reason is not exposed. Executable CI, independent review and integration remain pending.
+
+
+## 2027-01-02 — FIT-005 branch policy enforcement started
+
+- Inspected the merged Copilot PR #17 and its exact head `f4ce7f2c0c898f1371659647b97a344967319efd`; PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- Determined that `copilot/fit-005-multi-agent-coordination-fire-drill` violates `GOVERNANCE/BRANCH_CREATION_RULES.md`, which requires `ai/<agent-short-name>/<TASK-ID>-<short-purpose>` for AI contributors.
+- No exception is granted. The worker branch is marked abandoned/non-compliant for FIT-005 acceptance. Its PR merge is preserved as GitHub history and is not represented as a successful worker completion.
+- Created lead correction branch `ai/chatgpt/FIT-005-branch-compliance` from exact main SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`. Its initial change registers the branch and records the rejection before implementation.
+- Next: add CI enforcement for branch naming, close the stale worker handover as rejected, and obtain a fresh worker contribution from an agent that can use a compliant branch name.

@@ -108,9 +108,10 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 17
-    status: active
+    status: abandoned
+    compliance_status: non_compliant
     protection_status: unprotected_verified_2027-01-01
-    notes: GitHub issue assignment generated the copilot/ branch name and PR #17 targeting main; the required ai/<agent>/<task>-<purpose> name and lead-branch PR base were not exposed as editable options. The FIT-005 lead setup is already integrated into main. Draft PR is not yet ready for independent review; lead must disposition the naming deviation.
+    notes: GitHub issue assignment generated the copilot/ branch name and PR #17 targeting main; the required ai/<agent>/<task>-<purpose> name and lead-branch PR base were not exposed as editable options. The FIT-005 lead setup is already integrated into main. PR #17 was merged by the repository owner at 6234baa56c3c4178bcceb57882aa458d475dd1f4, but the branch violates the mandatory ai/<agent>/<TASK-ID>-<purpose> naming rule. This branch is retained only as historical evidence, marked abandoned/non-compliant, and does not satisfy FIT-005 worker acceptance. No naming exception is granted.
 
   - id: BR-PARENT-FIT-007
     name: ai/chatgpt/FIT-007-dependabot-pr-audit
@@ -148,3 +149,22 @@ branches:
     status: merged
     protection_status: unprotected_verified_2027-01-02
     notes: Follow-up closeout branch for FIT-007; original implementation was merged through PR #15 at d5400597c1b6fd0b5dc996c04952d105e75b8a71.
+
+  - id: BR-PARENT-FIT-005-COMPLIANCE
+    name: ai/chatgpt/FIT-005-branch-compliance
+    branch_type: task
+    purpose: Enforce mandatory branch naming and reject the non-compliant FIT-005 Copilot attempt
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-005
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: 6234baa56c3c4178bcceb57882aa458d475dd1f4
+    parent_branch_id: BR-PARENT-FIT-005
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: unprotected_verified_2027-01-02
+    notes: Registered correction branch created from exact main SHA 6234baa56c3c4178bcceb57882aa458d475dd1f4; first change records this branch before implementation.
