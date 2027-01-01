@@ -209,9 +209,9 @@ tasks:
       compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
       compliance_enforcement_pr_head: 62836d761dc73e0d2758ef4498ca5c61a2cd7421
       compliance_enforcement_ci_run: 53209684073
-      compliance_enforcement_ci_result: queued
-      compliance_enforcement_previous_successful_ci_run: 53207501114
       compliance_enforcement_ci_result: success
+      compliance_enforcement_ci_run_head: 62836d761dc73e0d2758ef4498ca5c61a2cd7421
+      compliance_enforcement_previous_successful_ci_run: 53207501114
       compliance_enforcement_unit_tests: 28
       compliance_enforcement_markdown_links: 150
       compliance_enforcement_registered_branches_percent: 100
