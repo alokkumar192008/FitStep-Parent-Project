@@ -34,7 +34,7 @@ tasks:
       - A handover records all findings and remaining activation tasks
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/1
-      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/1
+      pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/2
     created_on: "2027-01-01"
   - id: FIT-002
     issue: null
