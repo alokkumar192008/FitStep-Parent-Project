@@ -225,8 +225,8 @@ branches:
     parent_branch_id: BR-PARENT-FIT-005
     target_ref: main
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 21
+    status: merged
     compliance_status: compliant
     protection_status: unprotected_verified_2027-01-02
-    notes: Registered before closeout implementation. Created from exact main SHA ed07aa0ddda727611b9e0583dc8691cd9100890a; intended to record the lead review and final FIT-005 acceptance.
+    notes: Final evidence-review and closeout PR #21, opened against main from exact base SHA ed07aa0ddda727611b9e0583dc8691cd9100890a. On PR merge this branch records FIT-005 acceptance and closes issue #12.
