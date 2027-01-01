@@ -33,7 +33,7 @@ The report and handover added for FIT-003 are now part of the review branch. Do 
 - Candidate merged to development: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android main unchanged.
 - Merge-head Build run #53197573626 passed and generated artifact #18425545939.
 - APK: 15,716,860 bytes; SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
-- Merge-head API35 run #53197573659 was in progress at this snapshot. It must be recorded separately from PR-head instrumentation success.
+- Merge-head API35 run #53197573659 passed 15/15 emulator instrumentation tests on exact commit 48c6661. This evidence is separate from PR-head CI.
 - v1.0 is a preview candidate, not a production-signed release or successful feature milestone.
 
 ## Interpretation rules
