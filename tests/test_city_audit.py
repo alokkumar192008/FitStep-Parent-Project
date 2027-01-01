@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references, validate_live_branches
+from scripts.city_audit import check_markdown_links, validate_build_integrity, validate_cross_references, validate_live_branches, validate_pull_request_branch
 
 
 class CityAuditTests(unittest.TestCase):
@@ -62,6 +62,24 @@ class CityAuditTests(unittest.TestCase):
         self.assertEqual(metrics["registered_branch_coverage_percent"], 100.0)
         self.assertEqual(metrics["automated_branch_count"], 1)
         self.assertEqual(metrics["automated_live_branches"], ["dependabot/pip/example-1.2.3"])
+
+
+    def test_dependabot_pull_request_head_is_exempt_from_manual_registry(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
+        self.assertEqual(
+            validate_pull_request_branch(loaded, "dependabot/pip/example-1.2.3"),
+            [],
+        )
+
+    def test_unregistered_human_pull_request_head_still_fails(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}
+        errors = validate_pull_request_branch(loaded, "human/unregistered")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("not registered", errors[0])
+
+    def test_registered_ai_pull_request_head_passes(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}, {"name": "ai/worker/FIT-007"}]}}
+        self.assertEqual(validate_pull_request_branch(loaded, "ai/worker/FIT-007"), [])
 
     def test_unregistered_non_automation_branch_still_fails(self):
         loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}]}}

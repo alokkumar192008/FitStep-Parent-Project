@@ -149,6 +149,10 @@ def check_markdown_links(root: Path):
 def validate_pull_request_branch(loaded, head_ref):
     if not head_ref:
         return []
+    # Automation-owned Dependabot heads are intentionally excluded from the
+    # manual human/AI branch registry, matching validate_live_branches().
+    if head_ref.startswith(AUTOMATED_BRANCH_PREFIXES):
+        return []
     names = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
     if head_ref not in names:
         return [f"PR head branch {head_ref!r} is not registered in REGISTRY/BRANCHES.yml"]
