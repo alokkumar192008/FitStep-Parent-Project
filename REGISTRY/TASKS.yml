@@ -174,6 +174,9 @@ tasks:
       - BR-PARENT-FIT-005-COMPLIANCE
     worker_agent_ids:
       - AI-COPILOT-001
+    accepted_worker_agent_ids: []
+    rejected_worker_agent_ids:
+      - AI-COPILOT-001
     dependencies:
       - FIT-001
     acceptance:
@@ -204,7 +207,13 @@ tasks:
       worker_pr17_merge_sha: 6234baa56c3c4178bcceb57882aa458d475dd1f4
       worker_reexecution_required: true
       compliance_enforcement_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/18
-      compliance_enforcement_pr_head: 6e1ead2ac603e40326d1d298111b0f722c1cefc0
+      compliance_enforcement_pr_head: 7c6331df9333cdcdde122053e34272f9fba90e5c
+      compliance_enforcement_ci_run: 53207501114
+      compliance_enforcement_ci_result: success
+      compliance_enforcement_unit_tests: 28
+      compliance_enforcement_markdown_links: 150
+      compliance_enforcement_registered_branches_percent: 100
+      compliance_enforcement_requires_human_review: true
     created_on: "2027-01-02"
 
   - id: FIT-007
