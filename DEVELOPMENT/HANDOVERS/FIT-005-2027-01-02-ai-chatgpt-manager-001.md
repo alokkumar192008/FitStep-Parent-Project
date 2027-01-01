@@ -3,7 +3,7 @@
 **Task:** FIT-005 — Multi-agent coordination and fire drill ([issue #12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12))  
 **Contributor:** ChatGPT Manager — OpenAI / GPT-6 (self-declared session identity; not cryptographically verified)  
 **Agent ID:** `AI-CHATGPT-MANAGER-001`  
-**Role:** Supporting governance coordinator and verifier; not the existing lead agent and not an accepted independent FIT-005 worker  
+**Role:** Accepted FIT-005 worker session under the project-owner-approved same-provider exception; distinct from the lead session but not a different provider  
 **Existing lead:** ChatGPT / `AI-CHATGPT-001`  
 **Accountable principal:** `alokkumar192008`  
 **GitHub actor:** `integration_mediated` (commit author/committer and audit identity remain separate evidence)  
@@ -12,15 +12,15 @@
 **Branch ID:** `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`  
 **Base:** `main` at `746343fa5a9575ed194e2c59589f39ddda9df530`  
 **Target:** `main`  
-**Status:** PR #19 remains open for owner review. **Final branch head at this handover checkpoint:** `6c4d8525e5f81138d80afc9ef68c78947a1990af`. Both exact-head City validation runs passed: PR run #53213902434 and push run #53213897349. This checkpoint is now historical because the subsequent append-only activity-record corrections advanced the branch; the final current branch head and its exact-head checks are maintained in the PR #19 description. Earlier checkpoints and their successful runs are retained below as historical evidence.
+**Final status:** PR #19 is merged at `fe1fbc2b3de8f35c67b60695842fac7cd002b8b8`. Its final exact head was `8d7346123792a55af6144db91f14160b59f7148c`; exact-head PR and push City validation runs #53214212949 and #53214209162 both passed. Earlier checkpoints below remain historical evidence.
 
 ## Assignment and authority
 
-The project owner explicitly approved this bounded assignment on 2027-01-02. The assignment is to reconcile stale governance documentation after PR #18 merged, register this supporting session and branch, update affected navigation/activity records, validate, and open a PR.
+The project owner explicitly approved this bounded assignment on 2027-01-02. The assignment was to reconcile the stale governance records after PR #18, register the Manager session and compliant branch, produce a separate evidence-based handover, update affected navigation/activity records, validate and open a PR.
 
-This session is a separate ChatGPT session identity declared as OpenAI GPT-6. It is not a different provider and does not claim cryptographic identity. It does not replace `AI-CHATGPT-001`, the existing lead. The work is not an independent-worker contribution for FIT-005.
+This is a separately operating ChatGPT session self-declared as OpenAI GPT-6. The project owner explicitly approved counting it as a distinct worker session for FIT-005 only, despite sharing the lead's provider and model family. This exception does not claim cross-provider diversity, cryptographic identity or adversarial independence. It does not replace `AI-CHATGPT-001`, the lead.
 
-The task's `accepted_worker_agent_ids` remains empty. The rejected Copilot record remains rejected. No task-completion claim is made.
+`AI-CHATGPT-MANAGER-001` is recorded in `accepted_worker_agent_ids`. The earlier Copilot attempt remains rejected as non-compliant and is not relabelled.
 
 ## Governance inspected
 
@@ -88,7 +88,7 @@ Documentation reconciliation commits:
 - `5cba6c9a730801cb647b331b931e0d7e2f00e29b` — activity timeline PR opening.
 - `e03ea89e62891324d2e33ca948409950e7b07e69` — changelog PR opening.
 
-PR #19 is open: [FIT-005 governance reconciliation](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19). Its base is `main` at `746343fa5a9575ed194e2c59589f39ddda9df530`. The branch head immediately before the later verification-record reconciliation was `e03ea89e62891324d2e33ca948409950e7b07e69`. Subsequent documentation-only commits update this handover and activity records; the final exact head is stated in the status and final verification sections below.
+PR #19 was opened as [FIT-005 governance reconciliation](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19). Its base is `main` at `746343fa5a9575ed194e2c59589f39ddda9df530`. The branch head immediately before the later verification-record reconciliation was `e03ea89e62891324d2e33ca948409950e7b07e69`. Subsequent documentation-only commits update this handover and activity records; the final exact head is stated in the status and final verification sections below.
 
 ## Validation and limitations
 
@@ -98,7 +98,7 @@ PR #19 is open: [FIT-005 governance reconciliation](https://github.com/alokkumar
 - Verified CI metrics: 30/30 unit tests; six registry files validated; 152/152 Markdown links; 10/10 accountable live branches registered (100%); five automated Dependabot refs; zero stale registry branches; zero unregistered live branches; 49 Library manifest rows; 45/45 source snapshot SHA-256 recomputations; 24/24 external asset digest entries. Both audits reported no errors.
 - Local tests have not been run in a separate local checkout; no local checkout or local uncommitted state was available through this session. CI is the observed executable validation.
 - The earlier checkpoint wording above is superseded by the exact-head verification recorded below; it is retained to explain the sequence of validation.
-- FIT-005 remains in progress. A compliant independent worker contribution is still required.
+- At this historical checkpoint, FIT-005 remained in progress; the later owner-approved exception and PR #20 supersede this statement.
 - `REPORTS/CITY_HEALTH.md` was deliberately not changed, as explicitly excluded by the owner.
 - No changes to Android application source, Anatomy Atlas, Nutrition implementation/data/assets/tests, repository visibility, licensing or GitHub security settings.
 
@@ -121,6 +121,21 @@ Earlier activity entries that described CI as pending or in progress are preserv
 
 ## Final state and next action
 
-- PR #19 remains open against `main`.
-- The project owner retains final review and merge authority.
-- The contributing agent must not merge this PR.
+- PR #19 merged into `main` at `fe1fbc2b3de8f35c67b60695842fac7cd002b8b8`.
+- The final PR #19 head was `8d7346123792a55af6144db91f14160b59f7148c`; exact-head runs #53214212949 (pull request) and #53214209162 (push) passed.
+- The project owner merged PR #19; no agent self-approval occurred.
+
+
+## Final worker disposition — verified 2027-01-02
+
+The owner-approved exception recorded in [PR #20](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/20) makes this separately declared ChatGPT Manager session an accepted FIT-005 worker session only. This is a task-specific distinct-session exception, not cross-provider diversity or proof of cryptographic/adversarial independence.
+
+- Agent ID: `AI-CHATGPT-MANAGER-001`; identity status remains self-declared.
+- Registered worker branch: `ai/chatgpt-manager/FIT-005-governance-reconciliation`, branch ID `BR-SUPPORT-FIT-005-CHATGPT-MANAGER`.
+- Exact base: `746343fa5a9575ed194e2c59589f39ddda9df530`.
+- Final PR #19 head: `8d7346123792a55af6144db91f14160b59f7148c`.
+- PR #19 merge commit: `fe1fbc2b3de8f35c67b60695842fac7cd002b8b8`.
+- Exact-head City validation: PR run [#53214212949](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53214212949) and push run [#53214209162](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53214209162), both success.
+- The lead-side inspection and owner merge sign-off are recorded in [FIT-005 closeout handover](FIT-005-CLOSEOUT-2027-01-02.md).
+
+The GitHub PR review API returned no formal review submissions or inline review threads. The owner merged PR #19; under `GOVERNANCE/REVIEW_AND_MERGE_POLICY.md`, owner merge after personal inspection is the sign-off path when GitHub attributes integration-mediated work to the owner and blocks formal self-approval. No AI self-approval is claimed.
