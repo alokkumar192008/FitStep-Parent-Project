@@ -289,6 +289,10 @@ tasks:
       exception_record_push_ci_result: success
       closeout_branch_id: BR-PARENT-FIT-005-CLOSEOUT
       closeout_base_main_sha: ed07aa0ddda727611b9e0583dc8691cd9100890a
+      closeout_pr_number: 21
+      closeout_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/21
+      closeout_pr_head_sha_at_open: 840115c3441ac1d0ba3b721629a712a3b148b627
+      issue_closes_on_closeout_merge: true
     created_on: "2027-01-02"
 
   - id: FIT-007
