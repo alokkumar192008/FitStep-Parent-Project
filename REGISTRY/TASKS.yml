@@ -37,14 +37,14 @@ tasks:
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/2
     created_on: "2027-01-01"
   - id: FIT-002
-    issue: null
+    issue: 3
     title: Audit and preserve original FitStep specifications and planning documents
     objective: Inventory every original PDF, specification, research note, plan and design document in the Android repository; hash and classify before non-destructive Library intake.
     requested_by: project_owner
     accountable_principal: alokkumar192008
     primary_agent_id: null
     repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
+    status: in_review
     scope:
       - Inspect original source docs and PDF page content
       - Build a complete manifest with provenance and SHA-256
@@ -53,7 +53,8 @@ tasks:
     non_goals:
       - Overwriting originals
       - Deleting source copies
-    branch_ids: []
+    branch_ids:
+      - BR-PARENT-FIT-002
     dependencies:
       - FIT-001
     acceptance:

@@ -33,3 +33,19 @@ branches:
     status: in_review
     protection_status: inherits_repository_settings
     notes: Self-declared ChatGPT contribution using integration-mediated GitHub operations; verify commit actor and review independently.
+  - id: BR-PARENT-FIT-002
+    name: ai/chatgpt/FIT-002-library-preservation
+    branch_type: task
+    purpose: Preserve and catalogue FitStep project source knowledge and establish a provenance-aware central Library
+    task_id: FIT-002
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: ai/chatgpt/FIT-001-city-foundation
+    base_commit: 290b49bf697fc40a4be46ba5d792913f8a0fa09a
+    parent_branch_id: BR-PARENT-FIT-001
+    target_ref: ai/chatgpt/FIT-001-city-foundation
+    target_version: null
+    pull_request: 4
+    status: in_review
+    protection_status: inherits_repository_settings
+    notes: Stacked proposal. Android repository is read-only. Parent main remains unchanged. Draft PR review required before any merge.

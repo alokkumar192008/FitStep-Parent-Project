@@ -10,3 +10,9 @@
 - A stale progress-ledger snapshot mismatch was recorded for later reconciliation.
 
 This timeline is append-only. Add new dated entries; correct errors with a new correction entry and link to the original.
+
+## 2027-01-02 — FIT-001 audit correction
+
+- Recomputed the v1.0 APK SHA-256 from the original Library file and corrected the malformed registry value; the byte size remains 15,716,858.
+- Added schema and executable audit checks that reject malformed build source/artifact hashes; added regression tests.
+- Recorded FIT-002 issue #3 and its registered stacked branch/PR in the proposal's central task and branch registries.

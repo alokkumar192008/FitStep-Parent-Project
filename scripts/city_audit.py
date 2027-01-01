@@ -23,6 +23,8 @@ SCHEMA_MAP = {
     "FEATURES.yml": "features.schema.json",
 }
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def load_yaml(path: Path):
@@ -65,6 +67,27 @@ def validate_unique_ids(loaded):
         duplicates = sorted(value for value in set(values) if values.count(value) > 1)
         if duplicates:
             errors.append(f"REGISTRY/{filename}: duplicate {key_name}: {duplicates}")
+    return errors
+
+
+
+def validate_build_integrity(loaded):
+    """Reject incomplete or malformed source and artifact digests in build records."""
+    errors = []
+    for build in loaded.get("BUILDS.yml", {}).get("builds", []):
+        build_id = build.get("id", "<unknown>")
+        source_commit = build.get("source_commit", "")
+        if not isinstance(source_commit, str) or not SHA1_RE.fullmatch(source_commit):
+            errors.append(f"Build {build_id}: source_commit must be a 40-character lowercase Git SHA-1")
+        artifact = build.get("artifact") or {}
+        archive_sha256 = artifact.get("archive_sha256", "")
+        if not isinstance(archive_sha256, str) or not SHA256_RE.fullmatch(archive_sha256):
+            errors.append(f"Build {build_id}: artifact.archive_sha256 must be a 64-character lowercase SHA-256")
+        apk = build.get("apk") or {}
+        if apk:
+            apk_sha256 = apk.get("sha256", "")
+            if not isinstance(apk_sha256, str) or not SHA256_RE.fullmatch(apk_sha256):
+                errors.append(f"Build {build_id}: apk.sha256 must be a 64-character lowercase SHA-256")
     return errors
 
 
@@ -173,6 +196,7 @@ def validate_live_branches(loaded):
 def run_audit(root: Path, github=False):
     errors, loaded = validate_schemas(root)
     errors.extend(validate_unique_ids(loaded))
+    errors.extend(validate_build_integrity(loaded))
     errors.extend(validate_cross_references(loaded))
     errors.extend(validate_pull_request_branch(loaded, os.environ.get("GITHUB_HEAD_REF")))
     link_errors, link_count, link_passed = check_markdown_links(root)
@@ -191,7 +215,9 @@ def run_audit(root: Path, github=False):
         for build in builds:
             artifact = build.get("artifact", {})
             apk = build.get("apk", {})
-            if build.get("source_commit") and artifact.get("archive_sha256") and (apk.get("sha256") or artifact.get("archive_sha256")):
+            if (isinstance(build.get("source_commit"), str) and SHA1_RE.fullmatch(build["source_commit"])
+                    and isinstance(artifact.get("archive_sha256"), str) and SHA256_RE.fullmatch(artifact["archive_sha256"])
+                    and (not apk or (isinstance(apk.get("sha256"), str) and SHA256_RE.fullmatch(apk["sha256"])))):
                 complete += 1
         report["build_checksum_coverage_percent"] = round(100 * complete / len(builds), 2)
     if github:
