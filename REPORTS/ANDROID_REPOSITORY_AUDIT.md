@@ -2,6 +2,7 @@
 
 **Observed:** 2027-01-02 (UTC timestamps are reproduced from GitHub where relevant)  
 **Task:** [FIT-003 issue #5](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/5)  
+**Parent review:** [FIT-003 PR #6](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/6), stacked on FIT-002  
 **Parent audit branch:** `ai/chatgpt/FIT-003-android-audit`  
 **Android repository:** [alokkumar192008/FitStep-Android-v4](https://github.com/alokkumar192008/FitStep-Android-v4) (private)  
 **Audit posture:** read-only against application code, tests, Nutrition content and Anatomy Atlas assets. The only Android-repository change made during source inspection is an isolated, read-only PDF extraction workflow on a separate helper branch; it does not change `main` or app code.
