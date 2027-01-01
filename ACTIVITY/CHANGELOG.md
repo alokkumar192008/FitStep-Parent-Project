@@ -124,3 +124,12 @@ Correction to the preceding PR #19 opening entry: the final exact-head CI was no
 - Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed, conclusion `success`.
 
 The original pending wording above is retained as a historical snapshot of the PR-opening state. This correction supersedes it for current status.
+
+## 2027-01-02 — FIT-005 PR #19 final exact-head CI verification
+
+Correction to the earlier PR #19 entries that described final exact-head validation as pending: those statements are preserved as historical snapshots of their respective points in time. Final PR #19 head is `6c4d8525e5f81138d80afc9ef68c78947a1990af`; GitHub confirms both exact-head City validation runs completed successfully:
+
+- PR-triggered run [#53213902434](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213902434): success.
+- Push-triggered run [#53213897349](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213897349): success.
+
+Previously successful checkpoints #53213688575/#53213686344, #53213441004/#53213437509 and #53213364947/#53213360781 remain historical records for their own SHAs. This entry supersedes the older pending/in-progress wording for current status; no historical record is rewritten. PR #19 remains open and unmerged for owner review.
