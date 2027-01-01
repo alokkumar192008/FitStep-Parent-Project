@@ -134,3 +134,13 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - No exception is granted. The worker branch is marked abandoned/non-compliant for FIT-005 acceptance. Its PR merge is preserved as GitHub history and is not represented as a successful worker completion.
 - Created lead correction branch `ai/chatgpt/FIT-005-branch-compliance` from exact main SHA `6234baa56c3c4178bcceb57882aa458d475dd1f4`. Its initial change registers the branch and records the rejection before implementation.
 - Next: add CI enforcement for branch naming, close the stale worker handover as rejected, and obtain a fresh worker contribution from an agent that can use a compliant branch name.
+
+
+## 2027-01-02 — FIT-005 Copilot branch rejected; strict CI enforcement added
+
+- PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` by the repository owner. The branch name `copilot/fit-005-multi-agent-coordination-fire-drill` violates the mandatory AI branch format in `GOVERNANCE/BRANCH_CREATION_RULES.md`.
+- No exception is granted. The worker branch is retained with `status: abandoned` and `compliance_status: non_compliant`; it cannot be used by a PR and does not satisfy FIT-005 acceptance.
+- The GitHub issue-assignment flow uses the `copilot/` prefix; this run is not treated as a successful worker handover.
+- Added CI branch-name validation and regression tests so malformed active task branches and PR heads are rejected.
+- Opened lead correction work on `ai/chatgpt/FIT-005-branch-compliance`, exact base `6234baa56c3c4178bcceb57882aa458d475dd1f4`.
+- FIT-005 remains in progress until a compliant worker branch, independent review, executable CI and integration are evidenced.
