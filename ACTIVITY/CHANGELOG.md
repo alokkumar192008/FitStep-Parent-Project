@@ -66,5 +66,5 @@ All project-level governance, map, registry, architecture and release-record cha
 - Retrieved and visually reviewed all 15 pages of private FTDOC-046; no original PDF or private Android binary was added to Parent Git.
 - Verified source preservation for all 5 Anatomy Atlas and all 6 Nutrition files across the v1.0 repository move; no changes to protected source or data.
 - Merged Android PR #3 to `work/expand-v4-source` only; Android `main` remained untouched.
-- Verified merge-head APK build run #53197573626 and recorded artifact #18425545939, APK size/hash and archive hash. Merge-head API35 instrumentation remained pending at the time of this entry.
+- Verified merge-head APK build run #53197573626 and recorded artifact #18425545939, APK size/hash and archive hash. Merge-head API35 instrumentation run #53197573659 subsequently passed 15/15 emulator tests; build run #53197573626 passed 45/45 JVM tests and produced artifact #18425545939 with verified APK/archive checksums.
 - v1.0 remains a preview candidate and not a successful milestone; physical-device acceptance, licensing, accessibility and release security are not complete.
