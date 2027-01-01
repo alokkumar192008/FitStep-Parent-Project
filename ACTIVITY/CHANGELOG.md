@@ -114,3 +114,13 @@ All project-level governance, map, registry, architecture and release-record cha
 - Added a dedicated evidence-based handover and navigation links. No Android, Anatomy Atlas or Nutrition files were changed.
 
 - Opened [PR #19](https://github.com/alokkumar192008/FitStep-Parent-Project/pull/19) for owner review; final exact-head City validation is pending.
+
+
+## 2027-01-02 — FIT-005 PR #19 exact-head CI wording correction
+
+Correction to the preceding PR #19 opening entry: the final exact-head CI was not pending. GitHub confirms both workflows completed successfully on exact branch/PR head `37d489825bdd45637ac4b417c2416cd0946d24a8`:
+
+- Pull-request City validation [run #53213441004](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213441004): completed, conclusion `success`.
+- Push-triggered City validation [run #53213437509](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53213437509): completed, conclusion `success`.
+
+The original pending wording above is retained as a historical snapshot of the PR-opening state. This correction supersedes it for current status.
