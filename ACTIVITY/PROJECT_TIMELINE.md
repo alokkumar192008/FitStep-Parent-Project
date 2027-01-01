@@ -153,3 +153,10 @@ The task was extended to index two protected Anatomy Atlas model assets (FTDOC-0
 - CI: 28/28 unit tests; six registry schemas; 150/150 local links; 9/9 accountable live branches registered; five automation refs; zero stale and zero unregistered refs.
 - Copilot PR #17 branch remains abandoned/non-compliant; issue #12 is open with Copilot removed from active assignees. No exception granted.
 - PR #18 modifies governance and CI enforcement and requires an independent human review before merge.
+
+
+## 2027-01-02 — FIT-005 owner review and sign-off clarification
+
+- Updated the review policy to recognize the accountable project owner as the trusted human reviewer and final merge authority.
+- Defined owner sign-off for integration-mediated PRs attributed to the owner's GitHub account: if GitHub prevents a formal self-approval, the owner personally reviews and merges; AI agents cannot approve or decide on the owner's behalf.
+- No outside reviewer requirement was added. Existing AI self-approval prohibition remains in force.
