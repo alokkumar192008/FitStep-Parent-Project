@@ -13,6 +13,7 @@ agents:
     current_task_ids:
       - FIT-001
       - FIT-002
+      - FIT-003
     status: active
     first_registered: "2027-01-01"
     notes: This entry identifies the declared assistant and accountable repository owner; it is not cryptographic model identity.
