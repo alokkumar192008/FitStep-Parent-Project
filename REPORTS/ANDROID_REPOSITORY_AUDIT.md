@@ -1,0 +1,182 @@
+# Android repository, requirements and release-evidence audit — FIT-003
+
+**Observed:** 2027-01-02 (UTC timestamps are reproduced from GitHub where relevant)  
+**Task:** [FIT-003 issue #5](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/5)  
+**Parent audit branch:** `ai/chatgpt/FIT-003-android-audit`  
+**Android repository:** [alokkumar192008/FitStep-Android-v4](https://github.com/alokkumar192008/FitStep-Android-v4) (private)  
+**Audit posture:** read-only against application code, tests, Nutrition content and Anatomy Atlas assets. The only Android-repository change made during source inspection is an isolated, read-only PDF extraction workflow on a separate helper branch; it does not change `main` or app code.
+
+## Executive result
+
+- Android PR #3 was merged, with the owner's explicit authorization, into **`work/expand-v4-source` only**. Merge commit: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`. Android `main` remains unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
+- Before merge, the exact PR #3 head had a successful APK/JVM build (45 tests), API 35 instrumentation and repository-layout check. The new push-triggered build and instrumentation runs on the merge commit were still running at the last observation; see the CI section below. Do not treat pre-merge CI as proof of post-merge CI.
+- The v1.0 build is a **preview candidate**, not a production-signed release and not a successful version milestone under the project owner's custom X.Y rule. Physical-device acceptance for this candidate is not recorded.
+- The v1.0 repository reorganisation preserved the protected feature source: **all 5/5 Anatomy Atlas source blobs and all 6/6 Nutrition source blobs are byte-identical** at their new paths. The 2 Atlas model files retain their FIT-002 source identities and were present in the inspected APK artifact.
+- The original FTDOC-046 15-page handoff PDF was retrieved from unchanged Android `main`, text-extracted, and every page was visually inspected. Its raw bytes have not been copied into the public Parent Project.
+- Anatomy Atlas and Nutrition remain protected. No feature implementation, model, nutrition data, app test or Android source file was edited as part of this audit.
+
+## 1. Repository and branch inventory
+
+All refs below were read from GitHub. GitHub branch protection reported `protected=false` for every observed Android branch. The Parent Project's own branch controls are separately tracked by FIT-004.
+
+| Android branch | Observed head | PR/task status | Classification |
+|---|---|---|---|
+| `main` | `9544e555544b7562b557a9b0a875df9bf01b1e6d` | No PR merge in this task | Unchanged default branch; contains the controlling original handoff PDF |
+| `work/expand-v4-source` | `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42` | Integration/development branch | PR #1 and PR #3 merge destination |
+| `agent-team/bootstrap` | `8b7afe6d203a1fc2812e6f2e058966056f241ef9` | PR #1 merged | Initial phone-first multi-agent setup source |
+| `agent-team/hybrid-control-plane` | `027d9284365f62b85965a2287a1d59e9b355cacc` | PR #2 draft/open | Hybrid, provider-neutral agent control-plane proposal; verifier review remains outstanding |
+| `chore/clean-repository-versioning` | `aa8c210a90d8ebfaf5b83f32f5772951807a15de` | PR #3 merged | v1.0 reorganisation branch; retained after merge |
+| `feature/fitstep-preview-ui-fix` | `7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c` | No associated PR found | Unclassified feature branch; preserve it. Its history includes local Atlas packaging and Preview UI work, but task/principal attribution is not evidenced by the inspected metadata |
+| `ai/chatgpt/FIT-003-spec-review` | `f62a4f264e72808d7e0ef9f0e4c9f08b041cb962` | FIT-003 temporary helper | Contains the read-only PDF extraction workflow; no app source/test/Atlas/Nutrition modifications |
+
+The temporary helper branch was created from unchanged Android `main` so CI could read the private controlling PDF and upload an extraction artifact without exposing the PDF in the public Parent Project. The workflow's first run failed because Poppler was absent; the workflow was corrected to install `poppler-utils`, and the second run succeeded. There is no dedicated branch-delete function in the available GitHub connection; the helper branch is therefore left intact and documented rather than being force-manipulated.
+
+### Android PR history
+
+| PR | Title | State / destination | Verified scope |
+|---|---|---|---|
+| [#1](https://github.com/alokkumar192008/FitStep-Android-v4/pull/1) | Add mobile-first multi-agent coordination system | Merged 2026-12-28 into `work/expand-v4-source`; merge SHA `d3a7f5fea2669b5a8a76584dd92195f0170a3b23` | Agent instructions, agent profiles and coordination docs. PR states no app, Atlas, Nutrition or tests were changed. |
+| [#2](https://github.com/alokkumar192008/FitStep-Android-v4/pull/2) | Build hybrid provider-neutral multi-agent control plane | Draft/open, base `work/expand-v4-source`, head `027d928...` | 10 files: `.github/workflows/agent-team-quality.yml`, `AGENTS.md`, `docs/agent-team/*`, `scripts/agent-team/validate.py`. No app source, Gradle files, app tests, Nutrition or Atlas files in the changed-file list. Its configuration-guard checks passed. It still awaits independent verifier review; no review submissions or inline threads were present. |
+| [#3](https://github.com/alokkumar192008/FitStep-Android-v4/pull/3) | Organize FitStep repository and introduce v1.0 naming | **Merged 2027-01-01 20:48:42Z into `work/expand-v4-source` only**; merge SHA `48c6661...` | Moved active Gradle project to `android/`, maintained Atlas source to `anatomy-source/`, archived original V4/V26 materials and reintroduced user-requested X.Y version naming. CI passed on exact PR head; post-merge checks are separately monitored. |
+
+No open Android feature PR was merged into `main`. No branch was deleted, rebased, reset or force-pushed. No agent or integration submitted an approval review on its own PR.
+
+## 2. v1.0 reorganisation and preservation
+
+PR #3 changed 165 paths (546 additions, 375 deletions) and contains 4 commits. The old active Android source subtree was compared to its new `android/` location using Git tree blob SHAs:
+
+- 121 source/document blobs in the audited active subtree;
+- 119/121 remained identical at the relocated path;
+- the two expected differences were the Gradle version/versionCode update and the corrected relative path in the Atlas packaging test;
+- all 5/5 maintained Anatomy Atlas source files retained the same blob IDs at `anatomy-source/fitstep-anatomy/`;
+- all 6/6 Nutrition source files retained the same blob IDs under `android/app/src/main/java/com/fitstep/app/modules/nutrition/`;
+- both models `muscular.glb` and `skeletal.glb` remain under the maintained Atlas source, and both were found in the verified preview APK.
+
+The exact protected model provenance already catalogued by FIT-002 is:
+
+| Asset | Source Git blob SHA-1 | Bytes | SHA-256 |
+|---|---|---:|---|
+| `muscular.glb` (FTDOC-048) | `2097c33f82101c4fd4630458d397e9c74bb548cd` | 7,578,288 | `86b6d78902d07ffbb2700d33afb78c3f61496a85f8acbf903d75c94b7fa7dfd5` |
+| `skeletal.glb` (FTDOC-049) | `350116fb99196e3d3c52afbaa6d1155278239f0d` | 3,550,172 | `bcc3a8cc4f449e9210b39d70a7a528e39d3a482e6394870bb0e913417f6fd0c3` |
+
+This confirms source preservation for the compared paths; it does **not** prove physical-device rendering, accessibility or complete anatomical coverage.
+
+## 3. Original master handoff — FTDOC-046
+
+**Controlling file:** `FitStep_Master_AI_Handoff_Specification (1).pdf`  
+**Original ref:** Android `main` at `9544e555544b7562b557a9b0a875df9bf01b1e6d`  
+**Git blob SHA-1:** `f22bc02b6e8494181d6a12f55e73d8afbb39e7f5`  
+**Size:** 7,252,636 bytes  
+**SHA-256:** `c280c2f69a8df940cc6e2c0635012e157cf7c9f68f354d66cb6dc05886ca851c`  
+**Pages:** 15; A4; not encrypted  
+**Extracted text SHA-256:** `31d9b6a3d5dca7249c92e327cffcf88d85ae427a75dced7f572c1a083791e069`
+
+The PDF was checked with `pdfinfo`, extracted with page-preserving layout text, rendered page-by-page, and visually inspected on all 15 pages. The private bytes were not added to this public repository. The successful extraction is evidenced by Android Actions workflow [#53197500817](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197500817), artifact [#18424747546](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197500817); the artifact contains the original private PDF, text extraction, PDF metadata and checksums and expires 2027-01-08 20:48:22Z.
+
+### Page-group interpretation and current evidence
+
+| PDF pages | Controlling concern | Current implementation/evidence | Remaining gate or discrepancy |
+|---|---|---|---|
+| 1 | Master product/architecture/design brief and decisions | FTDOC-046 remains the controlling source; FTDOC-008 is a derived audit | Keep owner decisions and approved amendments separate from derived interpretations |
+| 2 | Receiving-AI process, preservation, contract-first modules, staged delivery | Existing Kotlin/WebView/Room project and module structure retained; CI and test suite exist | Complete contract freeze, module ownership docs, integration/device acceptance and release checklist |
+| 3 | Preserve V26 baseline; Kotlin shell, WebView UI, Room storage; Atlas integration | `legacy_v26.html`, V26 migration and Room implementation remain; Atlas is bundled and offline | Current Atlas uses `https://fitstep-atlas.local` (app-intercepted virtual origin) instead of the earlier hosted Netlify concept in the historical brief. Treat as an implementation deviation and retain the decision/owner acceptance trail. |
+| 4 | Product scope: activity, running, sleep, hydration, nutrition, Atlas, achievements, social, feedback | These areas exist in modular source or deliberate local/deferred form | Nutrition verified dataset/licensing, one Atlas model only, and online/social functionality remain limited or deferred |
+| 5 | Native/WebView/module/Room/analytics/backup ownership | Kotlin native shell, WebView presentation, Room database, module repositories, Analytics and backup layers are present | Complete all module public contracts and cross-module integration matrices |
+| 6 | Shared record contracts, provenance, local dates/wake dates, history, GPS gaps, recycle bin | Stable IDs, timestamps, source/demo/deletion fields, Room, correction records and data-layer tests exist | Full historic migration paths, all module contract coverage, recycle-bin lifecycle and empirical tests remain |
+| 7 | Accuracy, phone-only use, recovery, GPS sampling, plain water, goals, reminders, privacy | Step/running/sleep/hydration engines, null-vs-zero semantics, estimates and no-fabricated-data rules exist | OEM sensor/reboot behavior, GPS accuracy, false-positive sleep estimates and every goal/reminder approval path need real-device/regression acceptance |
+| 8–9 | Approved visual identity, module colours, cards, responsive layouts, touch, motion, navigation and optional dashboard arrangement | Design tokens/themes, module styles, responsive CSS, bottom navigation and Home arrangement controls are present | Formal contrast, screen reader, reduced motion, localisation and touch-target acceptance remain. The current architecture inventory says Home card reorder exists; an older section of FTDOC-008 labels it not implemented. Reconcile that stale derived claim with the current source before treating the requirement as failed. |
+| 10 | Android SDK/permissions/foreground services/WebView security/local-first privacy/app lock | Target SDK 35, narrow origin-restricted WebMessageListener, local Room, PIN/biometric lock and Keystore backups are present | Room database encryption at rest is not implemented; target-phone background behavior and complete permission-denial paths are not accepted |
+| 11 | Staged roadmap, tests, security, migration and definition of done | Current 45-test JVM suite and API 35 emulator workflow pass on PR #3 head | Release definition of done is not met: physical device, accessibility, full recovery/migration matrix and security/release gates remain |
+| 12–13 | Reusable task assignment contract, ownership limits, deliverables and folder convention | Modular structure and contributor instructions exist | Not every module yet has complete assignment docs, error/loading/permission/offline matrix and frozen contracts |
+| 14 | Decisions 92–100 and unresolved technical approvals | Many design/data/architecture choices are implemented and documented | Track unresolved privacy/backend, SDK/FGS, data schema, encryption, dataset licensing, contrast and device approvals separately |
+| 15 | One product, independent modules, preserve working app, incremental verification | v1.0 reorganisation preserved the existing source rather than replacing the project | Product-wide traceability, regression coverage and physical/release acceptance remain incomplete |
+
+FTDOC-008 contains granular P2.01–P15.01 statements and historical status text. It is useful as a navigation/audit aid but is not an authority over FTDOC-046. Some FTDOC-008 status statements predate later source changes and are stale; examples include the Home arrangement status noted above and older progress tables that say no PRs were open after PR #3 was created.
+
+## 4. Protected feature locations and test mapping
+
+### Anatomy Atlas — protected, no changes in FIT-003
+
+Source files:
+- `anatomy-source/fitstep-anatomy/ATTRIBUTION.md`
+- `anatomy-source/fitstep-anatomy/index.html`
+- `anatomy-source/fitstep-anatomy/viewer.js`
+- `anatomy-source/fitstep-anatomy/models/muscular.glb`
+- `anatomy-source/fitstep-anatomy/models/skeletal.glb`
+
+Android configuration:
+- `android/app/src/main/java/com/fitstep/app/modules/anatomy/contracts/AnatomyAtlasConfig.kt`
+
+Tests:
+- `android/app/src/test/java/com/fitstep/app/AnatomyAtlasFullscreenLayoutTest.kt`
+- `android/app/src/test/java/com/fitstep/app/AnatomyAtlasOfflinePackagingTest.kt`
+
+The Atlas uses local packaged assets through a separate app-intercepted HTTPS virtual origin; it is not an internet endpoint. The current configuration notes that only one standard adult base model is packaged. No male/female selector should be claimed. The two model checksums and source pointers are retained in FIT-002 (FTDOC-048/049). The v1.0 move preserved all five maintained Atlas source blob IDs.
+
+### Nutrition — protected, no changes in FIT-003
+
+Source files:
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/IndianFoodCatalogSeed.kt`
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionDao.kt`
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionEntities.kt`
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionRepository.kt`
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/NutritionEngine.kt`
+- `android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/ProfileMealSuggestion.kt`
+
+Tests:
+- `android/app/src/test/java/com/fitstep/app/NutritionCatalogStructureTest.kt`
+- `android/app/src/test/java/com/fitstep/app/ProfileMealSuggestionTest.kt`
+
+All six source blobs were preserved through the v1.0 move. Catalogue nutrient values remain explicitly unverified estimates. The project audit records an IFCT 2017 electronic reproduction/licensing restriction; do not import or claim verified nutrient values without documented written permission/licensing.
+
+## 5. v1.0 candidate build and verification
+
+Product version is governed by the user's custom X.Y rule. v1.0 uses Android versionCode 10. It is a candidate preview only.
+
+### Verified on exact PR #3 head `aa8c210a90d8ebfaf5b83f32f5772951807a15de`
+
+| Workflow | Run | Result |
+|---|---:|---|
+| Build FitStep preview APK + JVM suite | [53110408458](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53110408458) | Passed; **45 JVM tests, 0 failures, 0 ignored**; APK and source archive built; Atlas packaging verified |
+| API 35 emulator instrumentation | [53110408532](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53110408532) | Passed |
+| Repository layout | [53110408484](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53110408484) | Passed |
+
+Artifact:
+- Name: `FitStep_v1.0_Preview`
+- Artifact ID: `18390530541`
+- Run: `53110408458`
+- ZIP bytes: 38,545,675
+- Downloaded ZIP SHA-256: `180dba72493ca23add0813b7dbd885695fcd2565ca8c919e4db539702f6823b4`
+- APK: `FitStep_v1.0.apk`
+- APK bytes: 15,716,856
+- APK SHA-256: `9ad445a087b2f678c4a04ac96f42df340a8d4fdec46eb5090f37d61ef32c2040`
+- This is a preview/debug-compatible APK, not a production-signed release.
+
+### Post-merge validation is a separate gate
+
+The merge to `work/expand-v4-source` triggered new workflows on merge commit `48c6661...`:
+- Build: run [53197573626](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573626)
+- API 35 instrumentation: run [53197573659](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53197573659)
+
+At the time this report was first drafted, both were in progress. The PR-head success above must not be substituted for these merge-head results; this report and handover should be updated after the run conclusions/artifact are confirmed.
+
+## 6. Current project gaps — do not mark release-ready
+
+1. **Physical device:** fresh acceptance for v1.0 on the target OPPO A9 / Android 11 is not evidenced. Emulator CI is not a substitute for step sensor, reboot, GPS, background restrictions, notifications, PIN/biometric and older WebView runtime checks.
+2. **Nutrition data:** current catalogue values are unverified; verified dataset use is blocked on licensing/permission.
+3. **Anatomy variants:** only one standard adult base model is packaged; additional variants are not implemented.
+4. **Accessibility and UI acceptance:** formal contrast, screen-reader, target-size, reduced-motion, layout/localisation and on-device audits remain.
+5. **Security/release:** Room database encryption at rest, production signing, supported-device matrix and full release QA are open.
+6. **Online features:** accounts, cross-device sync, friends and leaderboards require approved backend, security/privacy model and consent. Current local-only behavior is deliberate; do not fake network behavior.
+7. **Migration/recovery:** full historical V26 migration reconciliation and process-kill/reboot/low-storage/permission-revocation acceptance across target devices remain.
+8. **Traceability:** the original spec is mapped by page groups and exact Atlas/Nutrition paths here; a signed-off clause-level matrix across every requirement/module/test/data contract/build remains a further acceptance activity.
+9. **Governance/security controls:** Android and Parent branches currently report unprotected. The Parent branch-protection/ruleset read requires administration access the connected GitHub integration does not possess. FIT-004 remains owner-controlled.
+10. **Local workstation state:** GitHub exposes committed remote refs only. It cannot prove the presence or absence of unpushed/uncommitted changes on the user's workstation; none are claimed recovered.
+
+## 7. Action history and disposition
+
+- No Android application code, app tests, Anatomy Atlas models, Atlas source, Nutrition data or Nutrition tests were changed by FIT-003.
+- Android PR #3 was merged only into the development branch, after successful PR-head checks and exact source-tree comparison. Android `main` was not touched.
+- Android PR #2 remains draft/open and awaits independent verifier review.
+- The unclassified preview-fix branch and the temporary spec-extraction helper branch are preserved, not discarded.
+- Parent task/branch/build/feature registries and maps are being reconciled in this FIT-003 PR. The task remains `in_progress` until merged-head CI and Parent validation are confirmed.
