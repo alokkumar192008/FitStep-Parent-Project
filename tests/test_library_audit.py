@@ -8,12 +8,23 @@ from scripts.library_audit import audit_external_assets, audit_manifest, git_blo
 
 
 class LibraryAuditTests(unittest.TestCase):
+    def write_empty_external_assets(self, root: Path):
+        with (root / "LIBRARY" / "EXTERNAL_ASSET_CHECKSUMS.csv").open(
+            "w", encoding="utf-8", newline=""
+        ) as handle:
+            writer = csv.writer(handle)
+            writer.writerow([
+                "asset_id", "original_filename", "added_at", "mime_type",
+                "size_bytes", "sha256", "asset_class", "duplicate_group",
+                "verification_status", "notes"
+            ])
     def make_root(self, content: bytes, expected_sha1: str | None = None, expected_sha256: str | None = None):
         temp = tempfile.TemporaryDirectory()
         root = Path(temp.name)
         snapshot = root / "LIBRARY" / "SOURCE_SNAPSHOTS" / "doc.md"
         snapshot.parent.mkdir(parents=True)
         snapshot.write_bytes(content)
+        self.write_empty_external_assets(root)
         fields = [
             "document_id", "source_git_blob_sha1", "source_size_bytes", "sha256",
             "snapshot_path", "status"
@@ -54,6 +65,7 @@ class LibraryAuditTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         (root / "LIBRARY").mkdir()
+        self.write_empty_external_assets(root)
         fields = ["document_id", "source_git_blob_sha1", "source_size_bytes", "sha256", "snapshot_path"]
         row = {"document_id":"FTDOC-PRIVATE","source_git_blob_sha1":"1"*40,
                "source_size_bytes":"100","sha256":"2"*64,"snapshot_path":""}
