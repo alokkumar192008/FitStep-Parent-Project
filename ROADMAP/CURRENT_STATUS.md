@@ -1,7 +1,7 @@
 # Current project status
 
 **Snapshot:** 2027-01-02  
-**Parent main:** `8bdbe6ef85de74daf22743ace9b63154114706ba` — FIT-001, FIT-002, FIT-003, FIT-005 lead setup and FIT-007 closeout are integrated.
+**Parent main:** `6234baa56c3c4178bcceb57882aa458d475dd1f4` — FIT-001, FIT-002, FIT-003, FIT-005 lead setup/owner-merged non-compliant attempt and FIT-007 closeout are integrated.
 **Android main:** `9544e555544b7562b557a9b0a875df9bf01b1e6d` — unchanged.  
 **Android development:** `work/expand-v4-source` at `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
 
@@ -10,13 +10,14 @@
 - FIT-001 / PR #2 merged at `c39625cd05572109d7a048cd31c970ea39a5ce74`.
 - FIT-002 / PR #4 merged at `dba313647ad26b9677de5e1ef1889708a29d32e4`.
 - FIT-003 / PR #6 merged into FIT-002 at `c0310bcd20e867f03f52b6f5e03c41865ea09899`, then included through PR #4. Issue #5 closed.
-- FIT-005 lead setup / PR #13 merged at `df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8`. FIT-005 itself remains in progress until a distinct worker completes the fire drill.
+- FIT-005 lead setup / PR #13 merged at `df5d1fdf901b4e5abe8c106f0726d7d14c5eb7a8`.
+- Copilot PR #17 merged into main at `6234baa56c3c4178bcceb57882aa458d475dd1f4` by the owner; its generated `copilot/...` branch violates the mandatory naming law and is not accepted as a worker contribution.
 - FIT-007 / PR #15 merged at `d5400597c1b6fd0b5dc996c04952d105e75b8a71`; issue #14 closed.
 - FIT-007 exact PR-head CI [run #53203650055](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53203650055) passed. It verified 20/20 unit tests, 145/145 Markdown links, all six registry schemas, 100% accountable branch coverage and five automated Dependabot branches.
 
 ## Active work
 
-- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): lead setup is merged, and Copilot is assigned as the worker. Its separately registered branch and draft PR #17 exist; local tests and audits pass. City validation run #53205266507 on the exact worker source head is `action_required` with zero jobs. The platform-generated branch name does not follow the `ai/<agent>/...` convention and requires lead disposition. Executable CI, independent review and integration remain pending; no fire-drill completion is claimed.
+- FIT-005 issue [#12](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/12): still in progress. Copilot PR #17 was merged by the owner, but its generated `copilot/...` branch violates the mandatory naming format. Registry marks it `abandoned/non_compliant`; it does not count toward task acceptance. A compliant worker execution is still required. City validation runs on the Copilot head ended `action_required` with zero jobs; no independent review is recorded.
 - FIT-004 is blocked on owner-only GitHub Administration settings.
 - Five Dependabot PRs (#7–#11) remain open. Their old failing runs predate the author-verified bot exemption. They should be revalidated before considering merges.
 
@@ -41,5 +42,5 @@ Nutrition data rights/verification, additional Atlas variants, accessibility acc
 ## Next actions
 
 1. FIT-004: owner applies and verifies repository security settings.
-2. FIT-005: resolve the worker branch naming/base deviation; complete exact-head CI, independent review and integration for PR #17 before closing issue #12.
+2. FIT-005: obtain a compliant worker on a branch created as `ai/<agent-short-name>/FIT-005-<purpose>` before work; run CI, independent review and integration. PR #17 is historical and rejected for acceptance.
 3. FIT-006: run the first complete governed development workflow after FIT-005.
