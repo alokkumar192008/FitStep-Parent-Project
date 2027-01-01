@@ -40,3 +40,45 @@ builds:
     release_approval: not_recorded
     successful_milestone: false
     notes: Build is from b27d; current candidate branch head is aa8c, two docs-only commits ahead. The build does not include those documentation commits, and the parent app PR remains open against work/expand-v4-source.
+  - id: BUILD-ANDROID-V1-0-PREVIEW-20270102-02
+    product: FitStep Android
+    product_version: v1.0
+    disposition: candidate_preview
+    repository: alokkumar192008/FitStep-Android-v4
+    source_ref: chore/clean-repository-versioning
+    source_commit: aa8c210a90d8ebfaf5b83f32f5772951807a15de
+    source_commit_is_current_branch_head: false
+    latest_branch_head_at_audit: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+    commits_after_build: 1
+    post_build_diff: Android PR #3 merge commit on work/expand-v4-source; source tree merged into development, no claim of re-testing the merge commit yet
+    task_id: FIT-003
+    produced_by: GitHub Actions Build FitStep preview APK; exact agent attribution of the workflow actor is not inferred
+    workflow:
+      id: 53110408458
+      name: Build FitStep preview APK
+      conclusion: success
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53110408458
+      created_at: "2027-01-01T08:02:12Z"
+      updated_at: "2027-01-01T08:06:17Z"
+    artifact:
+      name: FitStep_v1.0_Preview
+      id: 18390530541
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53110408458/artifacts/18390530541
+      archive_sha256: 180dba72493ca23add0813b7dbd885695fcd2565ca8c919e4db539702f6823b4
+      size_bytes: 38545675
+      expires_at: "2027-01-31T08:06:12Z"
+    apk:
+      filename: FitStep_v1.0.apk
+      size_bytes: 15716856
+      sha256: 9ad445a087b2f678c4a04ac96f42df340a8d4fdec46eb5090f37d61ef32c2040
+    tests:
+      apk_jvm_workflow: success
+      apk_jvm_test_count: 45
+      apk_jvm_failures: 0
+      repository_layout_workflow: success
+      api35_instrumentation_workflow: success
+      api35_instrumentation_run: 53110408532
+      physical_device_acceptance: not_performed
+    release_approval: not_recorded
+    successful_milestone: false
+    notes: Latest artifact directly inspected from CI. The source commit was the exact PR #3 head; artifact is a preview/debug-compatible build, not production-signed. PR #3 was subsequently merged into development branch at 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; merge-head build and API35 workflows are pending at the time this record was drafted.
