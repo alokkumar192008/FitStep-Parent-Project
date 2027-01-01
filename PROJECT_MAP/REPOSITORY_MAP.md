@@ -16,7 +16,7 @@ Cross-repository tasks must state which repository owns each file and which comm
 ## Current refs — observed 2027-01-02
 
 - Parent Project default branch: `main` at `e70c5023f8c1171fa00225345dfdcc994db0c28b`; unchanged.
-- Parent review branches: FIT-001 `ai/chatgpt/FIT-001-city-foundation` at `82ef0f0a51b09c18d97e4f43b69113c6b59097e6`, FIT-002 `ai/chatgpt/FIT-002-library-preservation` at `340326430d735a9335c39c82ee1815e97f69cfa4`, FIT-003 `ai/chatgpt/FIT-003-android-audit` (this task; head advances with report commits). The three review branches are not merged to Parent `main`.
+- Parent review branches: FIT-001 `ai/chatgpt/FIT-001-city-foundation` at `82ef0f0a51b09c18d97e4f43b69113c6b59097e6` (PR #2), FIT-002 `ai/chatgpt/FIT-002-library-preservation` at `340326430d735a9335c39c82ee1815e97f69cfa4` (PR #4), FIT-003 `ai/chatgpt/FIT-003-android-audit` (issue #5, PR #6 stacked on FIT-002). All three review branches are unmerged to Parent `main`.
 - Android default branch: `main` at `9544e555544b7562b557a9b0a875df9bf01b1e6d`; unchanged.
 - Android development branch: `work/expand-v4-source` at `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
 - Android PR #3 (v1.0 repository reorganisation) merged into `work/expand-v4-source` at `48c6661...`; not merged into Android `main`.
