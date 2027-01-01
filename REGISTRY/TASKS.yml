@@ -174,9 +174,11 @@ tasks:
       - BR-WORKER-FIT-005-COPILOT
       - BR-PARENT-FIT-005-COMPLIANCE
       - BR-SUPPORT-FIT-005-CHATGPT-MANAGER
+      - BR-PARENT-FIT-005-SAME-PROVIDER-EXCEPTION
     worker_agent_ids:
       - AI-COPILOT-001
-    accepted_worker_agent_ids: []
+    accepted_worker_agent_ids:
+      - AI-CHATGPT-MANAGER-001
     rejected_worker_agent_ids:
       - AI-COPILOT-001
     dependencies:
@@ -238,6 +240,19 @@ tasks:
       pr18_merge_ci_run: 53211208320
       pr18_merge_ci_result: success
       pr18_status: merged
+      same_provider_exception_agent_id: AI-CHATGPT-MANAGER-001
+      same_provider_exception_owner_authorized: true
+      same_provider_exception_scope: FIT-005 only
+      same_provider_exception_basis: Distinct separately declared ChatGPT session with separate context, branch, scoped contribution and handover; owner explicitly approved counting it as a worker session.
+      same_provider_exception_provider_diversity_claimed: false
+      same_provider_exception_identity_cryptographically_verified: false
+      same_provider_exception_worker_branch_id: BR-SUPPORT-FIT-005-CHATGPT-MANAGER
+      same_provider_exception_worker_pr_number: 19
+      same_provider_exception_worker_pr_merge_sha: fe1fbc2b3de8f35c67b60695842fac7cd002b8b8
+      same_provider_exception_worker_exact_head_sha: 8d7346123792a55af6144db91f14160b59f7148c
+      same_provider_exception_worker_pr_ci_run: 53214212949
+      same_provider_exception_worker_push_ci_run: 53214209162
+      same_provider_exception_record_pr: 20
     created_on: "2027-01-02"
 
   - id: FIT-007
