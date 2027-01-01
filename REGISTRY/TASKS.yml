@@ -37,98 +37,40 @@ tasks:
       pull_request_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/2
     created_on: "2027-01-01"
   - id: FIT-002
-    issue: null
-    title: Audit and preserve original FitStep specifications and planning documents
-    objective: Inventory every original PDF, specification, research note, plan and design document in the Android repository; hash and classify before non-destructive Library intake.
-    requested_by: project_owner
+    issue: 3
+    title: Audit and preserve original FitStep knowledge sources
+    objective: Build a provenance-aware central Library index, preserve exact Markdown source snapshots from all relevant Android branches, record private binary source pointers with SHA-256, map requirements to product and architecture records, and document conflicts without choosing winners.
+    requested_by: alokkumar192008
     accountable_principal: alokkumar192008
-    primary_agent_id: null
+    primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
+    status: in_review
     scope:
-      - Inspect original source docs and PDF page content
-      - Build a complete manifest with provenance and SHA-256
-      - Identify duplicates, conflicts and authority levels
-      - Prepare a reviewed copy/import plan
+      - Audit six live Android branches and all three recorded PRs
+      - Preserve 45 unique Markdown source blobs across 118 path/branch occurrences
+      - Record original PDF and source archive provenance, Git blob SHA-1 and SHA-256
+      - Catalogue user Library source archives, APKs, reports and screenshots without placing build binaries in Git
+      - Map original specification, derived audit, features, architecture, research and project history
+      - Record branch-version differences, duplicates and authority conflicts
+      - Add repeatable Library integrity audit and CI checks
     non_goals:
-      - Overwriting originals
-      - Deleting source copies
-    branch_ids: []
+      - Editing Android application source or merging Android PRs
+      - Publishing APKs or the private Android application source ZIP into the public Parent Project
+      - Overwriting or deleting any source document
+      - Selecting a canonical historical branch document where evidence conflicts
+      - Merging FIT-001 or FIT-002 without human review
+    branch_ids:
+      - BR-PARENT-FIT-002
     dependencies:
       - FIT-001
     acceptance:
-      - Manifest covers all located source documents
-      - Original bytes are preserved and hash-verified
-      - Conflicts and duplicates are documented, not silently resolved
-    evidence: {}
-    created_on: "2027-01-01"
-  - id: FIT-003
-    issue: null
-    title: Reconcile Android repository branches, PRs, history and contributor records
-    objective: Audit every live Android repository branch and PR, identify ownership and intended purpose, and record unclassified/stale states without guessing.
-    requested_by: project_owner
-    accountable_principal: alokkumar192008
-    primary_agent_id: null
-    repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
-    scope:
-      - Inspect open/closed PRs, branch heads, merges and Actions
-      - Reconcile progress ledger against live GitHub facts
-      - Assign task/agent metadata only when evidence exists
-    non_goals:
-      - Deleting or rebasing any Android branch
-      - Merging Android PRs
-    branch_ids: []
-    dependencies:
-      - FIT-001
-    acceptance:
-      - Every branch has a verified status and an explicit unknown state where attribution is missing
-      - Progress ledger conflicts are documented with source evidence
-    evidence: {}
-    created_on: "2027-01-01"
-  - id: FIT-004
-    issue: null
-    title: Activate owner-controlled GitHub protection and security settings
-    objective: Enable and verify rulesets, required reviews/checks, code-owner review, secret scanning and push protection after the owner reviews the proposed policy.
-    requested_by: project_owner
-    accountable_principal: alokkumar192008
-    primary_agent_id: null
-    repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
-    scope:
-      - Protect main against direct pushes, deletion and force pushes
-      - Require status checks and human code-owner review
-      - Verify secret scanning, Dependabot and security alerts
-    non_goals:
-      - Claiming settings are active before GitHub confirms them
-    branch_ids: []
-    dependencies:
-      - FIT-001
-    acceptance:
-      - GitHub settings/API evidence recorded
-      - A test PR confirms expected rejection/approval behavior
-    evidence: {}
-    created_on: "2027-01-01"
-  - id: FIT-005
-    issue: null
-    title: Build cross-agent delegation and coordination operations
-    objective: Define and test lead-agent, sub-agent, dependency, integration and conflict-resolution workflows across supported AI providers.
-    requested_by: project_owner
-    accountable_principal: alokkumar192008
-    primary_agent_id: null
-    repository: alokkumar192008/FitStep-Parent-Project
-    status: planned
-    scope:
-      - Agent roster and principal model
-      - Delegation/task interfaces and shared status
-      - Concurrent branch isolation and integration checks
-      - Cross-agent handovers and provenance
-    non_goals:
-      - Assuming unconnected agents can be forced to follow repository instructions
-    branch_ids: []
-    dependencies:
-      - FIT-001
-    acceptance:
-      - A multi-agent fire drill completes with traceable outputs and no unregistered work
-    evidence: {}
+      - All discovered Markdown source versions are represented by exact matching Git blob SHAs
+      - PDF and source archive are identified with matching source Git blob SHA-1, exact size and SHA-256
+      - Manifest, document register, source audit, knowledge map and conflicts agree
+      - Existing user Library assets are classified and linked by identity without duplicating binaries into Git
+      - City validation, Library integrity tests and GitHub branch reconciliation pass
+      - Android source remains unchanged
+      - A handover records exact completion evidence and next inspection route
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/3
     created_on: "2027-01-01"

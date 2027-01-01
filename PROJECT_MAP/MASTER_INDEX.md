@@ -39,6 +39,12 @@ This is the principal directory of the project. Every durable system resource sh
 - [Design guides](../LIBRARY/DESIGN_GUIDES/README.md)
 - [Decisions](../LIBRARY/DECISIONS/README.md)
 
+## Library and FIT-002 evidence
+
+- [Document register](../LIBRARY/DOCUMENT_REGISTER.md) · [manifest](../LIBRARY/MANIFEST.csv) · [source branch audit](../LIBRARY/SOURCE_BRANCH_AUDIT.md)
+- [Conflict register](../LIBRARY/CONFLICT_REGISTER.md) · [knowledge map](KNOWLEDGE_MAP.md) · [external assets](../LIBRARY/EXTERNAL_ASSETS.md)
+- [Binary source provenance](../LIBRARY/BINARY_SOURCE_ARCHIVE/README.md) · [FIT-002 handover](../DEVELOPMENT/HANDOVERS/FIT-002.md)
+
 ## Registries and forms
 
 - [Registry guide](../REGISTRY/README.md)

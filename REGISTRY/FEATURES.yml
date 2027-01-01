@@ -3,20 +3,29 @@ features:
   - id: FIT-FEAT-ATLAS
     name: Anatomy Atlas
     protection: protected
-    inventory_status: pending_source_audit
+    inventory_status: source_documents_indexed_code_mapping_pending
     source_repository: alokkumar192008/FitStep-Android-v4
-    requirement_sources: []
+    requirement_sources:
+      - FTDOC-046
+      - FTDOC-008
+      - FTDOC-016
+      - FTDOC-045
+      - FTDOC-007
     code_paths: []
     test_paths: []
     owner: project_owner
-    notes: Do not change or remove until original specifications, model assets, viewer, navigation, tests and known issues have been inspected.
+    notes: Protected. Source attribution snapshots and master specification references are indexed. Detailed viewer/model/navigation/code/test linkage remains for FIT-003; no implementation changes authorized.
   - id: FIT-FEAT-NUTRITION
     name: Nutrition
     protection: protected
-    inventory_status: pending_source_audit
+    inventory_status: source_documents_indexed_code_mapping_pending
     source_repository: alokkumar192008/FitStep-Android-v4
-    requirement_sources: []
+    requirement_sources:
+      - FTDOC-046
+      - FTDOC-008
+      - FTDOC-022
+      - FTDOC-021
     code_paths: []
     test_paths: []
     owner: project_owner
-    notes: Preserve all existing nutrition functionality and data. Detailed source/requirements inventory is pending.
+    notes: Protected. Nutrition import format and integration register snapshots are indexed. Detailed source/data/test linkage remains for FIT-003; no implementation changes authorized.

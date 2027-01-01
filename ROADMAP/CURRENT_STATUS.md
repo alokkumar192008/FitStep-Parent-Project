@@ -22,3 +22,12 @@
 - v1.0 is not a successful milestone under the custom version rule.
 - Original PDF/specification inventory and byte-for-byte Library intake are not complete.
 - Multi-agent execution has not yet passed a formal fire drill.
+
+## FIT-002 — Library foundation in review
+
+- Issue #3 and branch `ai/chatgpt/FIT-002-library-preservation` are registered; work is based on FIT-001 proposal commit `290b49bf697fc40a4be46ba5d792913f8a0fa09a`.
+- The current audit identified 45 distinct Markdown Git blobs across 118 branch/path occurrences and indexed all source branch aliases.
+- Source PDF and ZIP identities/checksums are verified. Because Android source is private and Parent Project is public, private application binaries are not copied into the public repo; original private source files remain untouched and linked by exact Git identity.
+- User Library artifacts have been catalogued separately; APKs and source ZIPs remain external artifacts, not committed to Git.
+- Conflicts and authority differences are recorded without choosing a canonical branch document.
+- FIT-002 remains in review until CI and manifest SHA-256 completeness pass; FIT-003 must complete exact source-to-code/test linkage.

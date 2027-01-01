@@ -100,7 +100,7 @@ def check_markdown_links(root: Path):
     checked = 0
     passed = 0
     for md_path in sorted(root.rglob("*.md")):
-        if any(part in {".git", ".venv", "node_modules"} for part in md_path.parts):
+        if any(part in {".git", ".venv", "node_modules"} for part in md_path.parts) or "SOURCE_SNAPSHOTS" in md_path.parts:
             continue
         text = md_path.read_text(encoding="utf-8")
         for raw in LINK_RE.findall(text):

@@ -31,3 +31,20 @@ The branch listing reported all six Android branches as unprotected. This Parent
 ## Next inspection route
 
 FIT-003 should inspect PR #1, #2, #3 diffs and reviews; inspect feature/fitstep-preview-ui-fix history and agent-team branches; compare progress ledger snapshots against actual commit/Actions metadata; inspect docs/agent-team/ACTIVE.md, docs/PROJECT_PROGRESS.md, root AGENTS.md, original specification PDFs and workflow definitions. Do not close, delete, rebase or merge any Android branch as part of that audit.
+
+## FIT-002 live source reconciliation — 2027-01-01
+
+The Android repository still reports default branch `main` at `9544e555544b7562b557a9b0a875df9bf01b1e6d`. Six live branches were confirmed, all with `protected=false` in the branch listing:
+
+| Branch | Head SHA |
+|---|---|
+| `main` | `9544e555544b7562b557a9b0a875df9bf01b1e6d` |
+| `work/expand-v4-source` | `d3a7f5fea2669b5a8a76584dd92195f0170a3b23` |
+| `agent-team/bootstrap` | `8b7afe6d203a1fc2812e6f2e058966056f241ef9` |
+| `agent-team/hybrid-control-plane` | `027d9284365f62b85965a2287a1d59e9b355cacc` |
+| `chore/clean-repository-versioning` | `aa8c210a90d8ebfaf5b83f32f5772951807a15de` |
+| `feature/fitstep-preview-ui-fix` | `7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c` |
+
+PR #1 is merged into `work/expand-v4-source`; PR #2 is open/draft; PR #3 is open/non-draft. None of these PRs is merged into Android `main`. See `LIBRARY/SOURCE_BRANCH_AUDIT.md` for full refs and document statistics.
+
+The main-branch source PDF and FitStep v4 ZIP have verified SHA-1, SHA-256 and exact byte lengths in `LIBRARY/MANIFEST.csv`. Android source remained read-only during FIT-002.

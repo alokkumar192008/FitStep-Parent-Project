@@ -12,3 +12,10 @@ This map identifies protected areas known from the project owner's instructions.
 Before changing any feature, inspect its original requirements, implementation, data ownership, dependencies, UI, tests, known issues and prior decisions. Update this map with exact source links and acceptance criteria after the audit.
 
 New features receive a stable feature ID, owner, status, requirement links, code paths, dependencies, test coverage and release/version lineage. Deprecated features remain indexed with a retirement decision and migration path; they are not erased from history.
+
+## FIT-002 source links and protection
+
+- Anatomy Atlas requirement context: original master handoff (FTDOC-046), master specification implementation audit (FTDOC-008), architecture/feature inventory (FTDOC-007), and source-attribution records (FTDOC-016 and FTDOC-045). The two attribution variants remain separate because their blob SHAs differ.
+- Nutrition requirement context: original master handoff (FTDOC-046), master specification implementation audit (FTDOC-008), nutrition import format (FTDOC-022), and integration register (FTDOC-021).
+- These are requirement and history pointers, not permission to change implementation. Anatomy Atlas and Nutrition remain protected. Code paths, data contracts, tests, dependencies and acceptance criteria must be mapped against the exact Android commit in FIT-003 before either feature is edited.
+- The master spec audit is a derived interpretation; where it conflicts with the original handoff PDF, record the discrepancy for owner review and do not silently replace the source requirement.
