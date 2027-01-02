@@ -480,6 +480,7 @@ tasks:
       - BR-ANDROID-FIT-008
       - BR-ANDROID-FIT-008-UI
       - BR-PARENT-FIT-008-POSTMERGE
+      - BR-ANDROID-FIT-008-POSTMERGE
     dependencies:
       - FIT-001
       - FIT-002
@@ -509,11 +510,18 @@ tasks:
       post_merge_reconciliation_branch: ai/chatgpt/FIT-008-post-merge-reconciliation
       post_merge_reconciliation_pr: 29
       post_merge_reconciliation_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/29
-      post_merge_reconciliation_head_sha: 488354266ac8f7c25aa0685b0be82479be5393eb
-      post_merge_reconciliation_push_run: 53280197821
-      post_merge_reconciliation_pr_validation_run: 53280203018
-      post_merge_reconciliation_artifact_id: 18459170516
-      post_merge_reconciliation_artifact_sha256: 18ad5a1931b95e5bc85e40d3cf4ea62fe7e4fd33246e245bda02fc5bb46f80e6
+      android_postmerge_checkpoint_branch: ai/chatgpt/FIT-008-android-postmerge-checkpoint
+      android_postmerge_checkpoint_pr: 7
+      android_postmerge_checkpoint_head_sha: 6efac0d12d763d603e90b13864fced4e043d4571
+      android_postmerge_checkpoint_config_guard_run: 53280447308
+      android_postmerge_checkpoint_layout_run: 53280447304
+      android_postmerge_checkpoint_artifact_for_device: 18458616197
+      android_postmerge_checkpoint_status: open_owner_review_required
+      post_merge_reconciliation_preceding_validated_head_sha: ae8bf2bd818c40df84945190ffe6789fd4909a70
+      post_merge_reconciliation_push_run: 53280537271
+      post_merge_reconciliation_pr_validation_run: 53280543171
+      post_merge_reconciliation_artifact_id: 18458646509
+      post_merge_reconciliation_artifact_sha256: 60bcf523e4951e4279a003bc26ae78c6e444f3794dfd9eca415fa84cd587f73f
       parent_live_branch_count: 22
       parent_accountable_branches: 17
       parent_accountable_branch_registration: 17
