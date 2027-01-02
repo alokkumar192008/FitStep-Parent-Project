@@ -19,7 +19,7 @@ Cross-repository tasks must state which repository owns each file and which comm
 
 - Default branch: main at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; FIT-008 Parent PR #28 is merged.
 - Main protection: active ruleset DOOM — Protect Main (ID 31064892); branch API reports protected=true. Rules require PR, one approval, Code Owner review, approval of latest push, conversation resolution, City validation and block deletion/force-push; Admin bypass is PR-only.
-- Live branches: 22 refs at this observation, comprising 17 accountable/task branches and five Dependabot automation branches. The newly created post-merge status-reconciliation branch is registered in `REGISTRY/BRANCHES.yml`; exact-head validation for its PR will verify the complete inventory.
+- Live branches: 22 refs at this observation, comprising 17 accountable/task branches and five Dependabot automation branches. Exact-head City validation on follow-up PR #29 confirmed 17/17 accountable refs registered, five automation refs classified, and no stale or unregistered refs.
 - FIT-008 Parent task branch `ai/chatgpt/FIT-008-city-completion` was merged by the owner in PR #28 at `9afbba7b7f32a2b66cb8059cc407878503e0f210`. A follow-up branch `ai/chatgpt/FIT-008-post-merge-reconciliation` records the post-merge state.
 - Parent PRs #2, #4, #6, #13, #15, #16, #17, #18, #19, #20, #21, #24, #25 and #26 are closed/merged. PR #17 is preserved as a historical non-compliant Copilot attempt, not a valid cross-provider contribution.
 - Open Parent dependency PRs: #7 upload-artifact v7, #8 setup-python v7, #9 checkout v7, #10 PyYAML 6.0.5 and #11 jsonschema 4.26.0. All five have been rebased onto current Parent `main` and passed their own exact-head City validation; their downloaded audit artifacts and archive digests were inspected. The PRs remain unmerged and require owner review/approval.
@@ -54,3 +54,8 @@ Cross-repository tasks must state which repository owns each file and which comm
 - Android PR #5 is merged at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source`. The post-merge preview build #53278826494 passed on that exact commit and produced inspected APK/SBOM/provenance files. Android merge-commit instrumentation #53278826607 passed all 15 API 35 tests. Android main remains unchanged.
 - Parent PRs #7–#11 are the remaining open dependency updates. All five refreshed exact-head City validation runs passed; none is auto-approved or merged.
 - FitStep City FIT-008 remains in progress because device, legal, security, signing, branch-protection, backend/privacy and genuine external-provider acceptance tasks remain open.
+
+
+## Final post-merge reconciliation check — 2027-01-02
+
+Parent PR #29 final head `488354266ac8f7c25aa0685b0be82479be5393eb` passed exact-head City validation [#53280203018](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53280203018). Its report artifact #18459170516 matched GitHub's SHA-256 metadata. The audit validated all six registries, six build records, 159/159 local links, 17/17 accountable Parent refs, five Dependabot automation refs, 45/45 Library snapshot hashes and 24/24 external asset digests with zero errors.
