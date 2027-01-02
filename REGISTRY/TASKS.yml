@@ -505,17 +505,19 @@ tasks:
       android_branch: ai/chatgpt/FIT-008-android-audit
       android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
       parent_pr: 28
-      last_passed_parent_pr_head_sha: 1c38dba831ce87ccffdf7438ab45460489af0474
-      last_passed_parent_ci_run: 53262877222
+      last_passed_parent_pr_head_sha: 59ee7c0bad9e9ffd4902a393bd97c5e29cb1109a
+      last_passed_parent_ci_run: 53264617988
       android_ui_pr: 6
+      android_ui_pr_state: closed_superseded
+      android_ui_changes_consolidated_into_android_pr: 5
       android_ui_branch: ai/chatgpt/FIT-008-ui-inventory
       android_pr: 5
-      android_pr_head_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
-      android_pr_latest_branch_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
+      android_pr_head_sha: 241b9f85b2a5bc5733e246ca510982245aa5205e
+      android_pr_latest_branch_sha: 241b9f85b2a5bc5733e246ca510982245aa5205e
       android_build_run: 53262448728
       android_instrumentation_run: 53262448717
-      android_layout_run: 53262448721
-      android_agent_guard_run: 53262448707
+      android_layout_run: 53275591206
+      android_agent_guard_run: 53275591212
       android_preview_artifact_id: 18451303715
       android_sbom_component_count: 80
       android_jvm_tests: 47
