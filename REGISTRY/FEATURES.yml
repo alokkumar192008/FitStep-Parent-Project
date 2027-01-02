@@ -47,3 +47,207 @@ features:
       - android/app/src/test/java/com/fitstep/app/ProfileMealSuggestionTest.kt
     owner: project_owner
     notes: Protected; six source files and two test suites are indexed. Catalog entries are visibly unverified estimates. Do not import or electronically reproduce IFCT 2017 into the product without written permission/licensing. No Nutrition source, data or test content was changed in FIT-003.
+  - id: FIT-FEAT-HOME
+    name: Home and navigation
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/MainActivity.kt
+      - android/app/src/main/assets/index.html
+      - android/app/src/main/assets/design/tokens.css
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/HomeAccessibilityBaselineTest.kt
+    owner: project_owner
+    notes: Current source/test navigation is indexed. FIT-006 delivered a scoped Home accessibility baseline only; whole-app WCAG and physical TalkBack acceptance remain open.
+  - id: FIT-FEAT-ACTIVITY
+    name: Activity and step tracking
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/activity/data/ActivityRepository.kt
+      - android/app/src/main/java/com/fitstep/app/modules/activity/domain/StepCalculator.kt
+      - android/app/src/main/java/com/fitstep/app/modules/activity/service/StepTrackingForegroundService.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/StepAndCalorieDeduplicationTest.kt
+      - android/app/src/test/java/com/fitstep/app/DateTimeConventionsTest.kt
+    owner: project_owner
+    notes: Source and regression anchors mapped. Physical sensor continuity, OEM background policy and OPPO A9 / Android 11 acceptance remain unperformed.
+  - id: FIT-FEAT-RUNNING
+    name: Running and GPS
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/running/data/RunningRepository.kt
+      - android/app/src/main/java/com/fitstep/app/modules/running/domain/RunningEngine.kt
+      - android/app/src/main/java/com/fitstep/app/modules/running/service/RunningForegroundService.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/RunningGpsFilterAndGapTest.kt
+      - android/app/src/test/java/com/fitstep/app/StaminaAndPaceTest.kt
+    owner: project_owner
+    notes: GPS filtering and pace domain tests are indexed. Device permission, route continuity, process-death and battery validation remain open.
+  - id: FIT-FEAT-SLEEP
+    name: Sleep and inactivity estimates
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/sleep/data/SleepRepository.kt
+      - android/app/src/main/java/com/fitstep/app/modules/sleep/domain/PhoneInactivitySleepEstimator.kt
+      - android/app/src/main/java/com/fitstep/app/modules/sleep/service/SleepInactivityTracker.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/SleepNapsAndInactivityTest.kt
+    owner: project_owner
+    notes: Inactivity output is an estimate and must not be represented as definitive sleep measurement. OEM battery and false-positive acceptance remain open.
+  - id: FIT-FEAT-HYDRATION
+    name: Hydration and reminders
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/hydration/data/HydrationRepository.kt
+      - android/app/src/main/java/com/fitstep/app/modules/hydration/domain/HydrationEngine.kt
+      - android/app/src/main/java/com/fitstep/app/modules/hydration/service/HydrationReminderWorker.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/HydrationGoalAndBridgeSecurityTest.kt
+    owner: project_owner
+    notes: Domain/security regression anchor mapped. Real notification delivery and permission behavior require device testing.
+  - id: FIT-FEAT-ANALYTICS
+    name: Analytics and aggregates
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/analytics/domain/AnalyticsAggregateTotals.kt
+      - android/app/src/main/java/com/fitstep/app/modules/analytics/domain/AnalyticsEngine.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/AnalyticsAggregateTotalsTest.kt
+    owner: project_owner
+    notes: Analytics derives from canonical source repositories/DAOs; avoid duplicate persistent aggregates or fabricated zero values.
+  - id: FIT-FEAT-ACHIEVEMENTS
+    name: Achievements and challenges
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/achievements/data/AchievementDao.kt
+      - android/app/src/main/java/com/fitstep/app/modules/achievements/data/AchievementEntities.kt
+      - android/app/src/main/java/com/fitstep/app/modules/achievements/domain/AchievementEngine.kt
+    test_paths: []
+    owner: project_owner
+    notes: Source navigation recorded. No dedicated test file was located in the current JVM test inventory; named coverage and requirement-level acceptance need review.
+  - id: FIT-FEAT-SOCIAL
+    name: Social and community
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/social/contracts/SocialContracts.kt
+      - android/app/src/main/java/com/fitstep/app/modules/social/data/SocialDao.kt
+      - android/app/src/main/java/com/fitstep/app/modules/social/data/SocialEntities.kt
+      - android/app/src/main/java/com/fitstep/app/modules/social/data/SocialLocalRepository.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/SocialPrivacyAndChallengesTest.kt
+    owner: project_owner
+    notes: Current repository is local-first; online friends, sync, leaderboard and account service are not asserted without backend, consent and privacy decisions.
+  - id: FIT-FEAT-FEEDBACK
+    name: Feedback
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/feedback/data/FeedbackDao.kt
+      - android/app/src/main/java/com/fitstep/app/modules/feedback/data/FeedbackEntities.kt
+      - android/app/src/main/java/com/fitstep/app/modules/feedback/data/FeedbackRepository.kt
+    test_paths: []
+    owner: project_owner
+    notes: Local-first implementation indexed. No dedicated feedback test file was located in the current JVM test inventory; remote feedback submission is not asserted.
+  - id: FIT-FEAT-STRENGTH
+    name: Strength workout catalogue
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/modules/strength/domain/StrengthWorkoutCatalog.kt
+    test_paths:
+      - android/app/src/test/java/com/fitstep/app/StrengthWorkoutCatalogTest.kt
+    owner: project_owner
+    notes: Catalogue and test are indexed. A complete dedicated strength-plan module is not evidenced in the current source tree.
+  - id: FIT-FEAT-BACKUP
+    name: Backup and restore
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/core/backup/BackupManager.kt
+      - android/app/src/main/java/com/fitstep/app/core/backup/AutomaticBackupManager.kt
+    test_paths: []
+    owner: project_owner
+    notes: Backup/restore behavior and explicit table allowlist are sensitive and excluded from FIT-008 changes. Encrypted backup snapshots do not imply live Room database encryption at rest; device restore validation remains open.
+  - id: FIT-FEAT-MIGRATION
+    name: Legacy V26 migration
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/core/migration/LegacyV26Migrator.kt
+    test_paths:
+      - android/app/src/androidTest/java/com/fitstep/app/LegacyV26MigrationAndRecycleBinTest.kt
+      - android/app/src/androidTest/java/com/fitstep/app/Migration1To2AndSocialTest.kt
+    owner: project_owner
+    notes: Migration source/tests indexed. Preserve identifiers, timestamps, provenance and demo flags. No migration or backup code was changed in FIT-008.
+  - id: FIT-FEAT-APP-SECURITY
+    name: App lock and WebView bridge security
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/core/security/AppLockManager.kt
+      - android/app/src/main/java/com/fitstep/app/core/bridge/BridgeOriginPolicy.kt
+      - android/app/src/main/java/com/fitstep/app/core/bridge/BridgeWebMessageRegistrar.kt
+    test_paths:
+      - android/app/src/androidTest/java/com/fitstep/app/BridgeWebMessageRegistrarTest.kt
+      - android/app/src/test/java/com/fitstep/app/HydrationGoalAndBridgeSecurityTest.kt
+    owner: project_owner
+    notes: Current origin/main-frame boundary and app-lock implementation mapped; security threat model and database encryption design remain separate, approval-dependent work. FIT-008 did not modify app security behavior.
+  - id: FIT-FEAT-NOTIFICATIONS
+    name: Notifications and boot recovery
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/java/com/fitstep/app/core/notifications/FitStepNotificationManager.kt
+      - android/app/src/main/java/com/fitstep/app/core/sensors/BootRecoveryReceiver.kt
+    test_paths: []
+    owner: project_owner
+    notes: Notification/boot entry points mapped. Reboot, background restriction and notification-delivery behavior require physical-device acceptance.
