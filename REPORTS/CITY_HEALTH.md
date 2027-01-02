@@ -61,7 +61,7 @@ Android PRs #1–#4 are merged into work/expand-v4-source; no open Android PRs w
 | #10 | PyYAML 6.0.2 → 6.0.5 | Open Dependabot PR |
 | #11 | jsonschema 4.23.0 → 4.26.0 | Open Dependabot PR |
 
-These five PRs must be reviewed against their complete patches and exact-head checks before the owner decides to merge them. Their presence is not evidence of a broken project.
+Patch inspection shows the five changes are isolated bumps of actions/upload-artifact, actions/setup-python, actions/checkout, PyYAML and jsonschema. All five previous PR validation runs failed because the workflow did not pass GITHUB_HEAD_REF and GITHUB_PR_AUTHOR to the first audit step; the Dependabot exemption code itself checks the correct bot author and prefix. FIT-008 adds those environment values at the first step. Merge the workflow correction first, then rerun/refresh the five Dependabot PR checks before deciding to merge them. They remain open and unmerged.
 
 ## Build, release and product acceptance
 
