@@ -379,6 +379,27 @@ branches:
     protection_status: ruleset_verified_2027-01-02
     notes: Follow-up PR #29 records the owner merges of Parent PR #28 and Android PR #5, post-merge Android preview/emulator validation, refreshed Dependabot checks and remaining acceptance gates. Documentation/registry-only scope; no app source or constitutional law changes.
 
+  - id: BR-ANDROID-FIT-008-POSTMERGE
+    name: ai/chatgpt/FIT-008-android-postmerge-checkpoint
+    branch_type: task
+    purpose: Refresh Android-side post-merge checkpoint, exact build/emulator evidence and physical-device candidate instructions
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: 474e58f5fdd738c5438bc00f44175773677f2d69
+    parent_branch_id: BR-PARENT-FIT-008-POSTMERGE
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: 7
+    status: in_review
+    protection_status: unprotected_verified_2027-01-02
+    observed_head_sha: 6efac0d12d763d603e90b13864fced4e043d4571
+    notes: Documentation-only Android follow-up PR #7; updates coordinator checkpoint, progress ledger, active register and physical-device acceptance plan with the exact post-merge artifact/source. Agent/configuration/UI inventory guard #53280447308 and layout #53280447304 passed on this exact head. No Android runtime source changed; Android main untouched.
+
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory
     branch_type: task
