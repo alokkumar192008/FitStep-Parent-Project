@@ -266,7 +266,10 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 25
-    status: in_review
+    merge_commit_sha: 777a114e52d876149b3b015bb9578ec0f185ecd5
+    merged_at: "2027-01-02T00:42:50Z"
+    observed_branch_head: ff664d83889ac13d1f563a96de924258fda43dee
+    status: merged
     protection_status: ruleset_verified_2027-01-02
     notes: Documentation-only FIT-004 closeout branch. Records owner merge of PR #24 at 9cf5769f616e0b1296d208273640d15776eb6214 and successful post-merge City validation run #53223522151. This branch's own PR #25 remains subject to normal City validation and owner merge; no self-approval is claimed.
   - id: BR-ANDROID-FIT-006-ACCESSIBILITY
@@ -303,10 +306,13 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: null
-    status: in_review
+    pull_request: 26
+    merge_commit_sha: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+    merged_at: "2027-01-02T00:45:39Z"
+    observed_branch_head: 51d5be26741a83c581ae5d7223740d4d247f5dfd
+    status: merged
     protection_status: ruleset_verified_2027-01-02
-    notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged.
+    notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged. FIT-006 Parent closeout PR #26 is merged; Parent issue #23 is closed.
 
   - id: BR-PARENT-FIT-008
     name: ai/chatgpt/FIT-008-city-completion
