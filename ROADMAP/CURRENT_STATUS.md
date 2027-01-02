@@ -70,3 +70,14 @@ FIT-008 is actively reconciling Parent status/maps/registries/health and Android
 - Android has 10 branch refs; all currently report unprotected. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`. The development base remains `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`.
 - The five Dependabot PRs are open but stale against Parent main; all are 222 commits behind at the last comparison and their prior CI failed at the common initial validation step. Revalidate after PR #28 is merged.
 - Routine second AI review is not a default gate for low-risk changes under the owner's FIT-008 direction. ChatGPT's self-review is disclosed and not described as independent or as an approval; owner review remains, with Constitution law 10 unchanged.
+
+ 
+## FIT-008 follow-up current review state — 2027-01-02 (UTC)
+
+- Parent PR #28 current head at this observation is `d08886f06904abdd68a9993bf78bdf6ee72a8543`; the last passing City run #53264617988 was on earlier head `59ee7c0bad9e9ffd4902a393bd97c5e29cb1109a`. The latest head requires a fresh City validation.
+- Android PR #5 is the sole open Android FIT-008 PR; current consolidated head `0ec5372f5c430d05569fff28f12f0bb189b4577a`, base `work/expand-v4-source`. Its UI inventory/module-guide implementation is included.
+- Android PR #6 was closed unmerged as superseded; its changes are included in PR #5. Guard/UI inventory check #53276150731 and layout #53276150685 passed on the consolidated PR #5 head. Preview build #53276150674 and API35 instrumentation #53276150669 were running at this observation.
+- The previous SBOM/APK artifact #18451303715 was built from older PR #5 head c603ec... and is not evidence for the consolidated head.
+- Android has 10 branch refs; all currently report unprotected. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`. The development base remains `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`.
+- The five Dependabot PRs are open but stale against Parent main; all are 222 commits behind at the last comparison and their prior CI failed at the common initial validation step. Revalidate after PR #28 is merged.
+- Routine second AI review is not a default gate for low-risk changes under the owner's FIT-008 direction. ChatGPT's self-review is disclosed and not described as independent or as an approval; owner review remains, with Constitution law 10 unchanged.
