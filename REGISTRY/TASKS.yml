@@ -136,7 +136,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_review
+    status: done
     scope:
       - Protect main against direct updates, deletion and force pushes through an active default-branch ruleset
       - Require pull requests, one approval, Code Owner review, latest-push approval and conversation resolution
@@ -187,12 +187,17 @@ tasks:
       test_pr_head_sha: ceebf89fb8dc12b0006c5393e71f4d301e459ff3
       test_pr_status_check_initial_run: 53221491430
       test_pr_status_check_initial_result: success_on_initial_handover_head
-      test_pr_latest_verified_head: ceebf89fb8dc12b0006c5393e71f4d301e459ff3
-      test_pr_latest_verified_run: 53221783875
-      test_pr_latest_verified_result: success
-      test_pr_review_gate_state: owner_signoff_required; owner may inspect and merge under GOVERNANCE/REVIEW_AND_MERGE_POLICY.md
+      test_pr_latest_verified_head: eaf8ba9725e589284c9802d258eef988f1208969
+      test_pr_latest_verified_run: 53223522151
+      test_pr_latest_verified_result: success_on_post_merge_push
+      test_pr_review_gate_state: owner_bypassed_required_review_under_configured_admin_pull_request_bypass; owner_signoff_recorded_by_merge
       test_pr_formal_review_count_at_check: 0
-      remaining: Owner review and merge of PR #24; then confirm the resulting merge record. FIT-004 remains in_review until that action.
+      merge_commit_sha: 9cf5769f616e0b1296d208273640d15776eb6214
+      merged_into_main: true
+      owner_signoff: Owner personally executed configured Admin pull-request bypass and merged PR #24; no AI self-approval or independent human review is claimed.
+      post_merge_city_validation_run: 53223522151
+      post_merge_city_validation_result: success
+      remaining: None for FIT-004 acceptance; Administration security switches remain screenshot-supported, not API-verified.
     created_on: "2027-01-01"
 
   - id: FIT-005

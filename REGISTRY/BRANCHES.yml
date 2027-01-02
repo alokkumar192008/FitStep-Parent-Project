@@ -247,9 +247,28 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 24
+    status: merged
+    protection_status: ruleset_verified_2027-01-02
+    notes: Parent PR #24 is the non-destructive FIT-004 evidence PR and FIT-006 task-registration closeout. Ruleset ID 31064892 was live and active at branch creation; PR #24 merged by owner at 9cf5769f616e0b1296d208273640d15776eb6214 after configured Admin PR-only bypass; post-merge City validation run #53223522151 passed.
+  - id: BR-PARENT-FIT-004-CLOSEOUT
+    name: ai/chatgpt/FIT-004-closeout
+    branch_type: task
+    purpose: Record the completed FIT-004 owner merge and post-merge City validation evidence
+    created_on: "2027-01-02"
+    parent_task_id: FIT-004
+    task_id: FIT-004
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Parent-Project
+    base_ref: main
+    base_commit: 9cf5769f616e0b1296d208273640d15776eb6214
+    parent_branch_id: BR-PARENT-FIT-004-VERIFY
+    target_ref: main
+    target_version: null
+    pull_request: 25
     status: in_review
     protection_status: ruleset_verified_2027-01-02
-    notes: Parent PR #24 is the non-destructive FIT-004 evidence PR and FIT-006 task-registration closeout. Ruleset ID 31064892 was live and active at branch creation; PR #24 remains open for owner review/merge.
+    notes: Documentation-only FIT-004 closeout branch. Records owner merge of PR #24 at 9cf5769f616e0b1296d208273640d15776eb6214 and successful post-merge City validation run #53223522151. This branch's own PR #25 remains subject to normal City validation and owner merge; no self-approval is claimed.
   - id: BR-ANDROID-FIT-006-ACCESSIBILITY
     name: ai/chatgpt/FIT-006-home-accessibility
     branch_type: task

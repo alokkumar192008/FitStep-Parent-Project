@@ -1,8 +1,8 @@
 # Planned work
 
-## FIT-004 — GitHub enforcement activation — in progress
+## FIT-004 — GitHub enforcement activation — completed
 
-The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 demonstrates the required City validation check (run #53221783875 passed on exact head ceebf89fb8dc12b0006c5393e71f4d301e459ff3). No formal reviews or unresolved review threads are recorded. The documented owner-sign-off route applies when GitHub prevents self-approval; FIT-004 awaits owner inspection and merge.
+The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 was merged by the owner at 9cf5769f616e0b1296d208273640d15776eb6214 using the configured Admin PR-only bypass. Post-merge City validation run #53223522151 passed. No AI self-approval or independent human review is claimed. Administration security switches remain screenshot-supported, not API-verified.
 
 ## FIT-005 — Multi-agent coordination fire drill — completed
 
