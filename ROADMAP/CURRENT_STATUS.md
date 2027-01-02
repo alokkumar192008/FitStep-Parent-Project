@@ -21,7 +21,7 @@
 
 - Parent main is protected by active ruleset DOOM — Protect Main, ID 31064892. GitHub reports the branch protected. The ruleset requires PR merges, one approval, Code Owner review, latest-push approval, conversation resolution and the required City validation check; it prevents deletion/force-push. Admin bypass is PR-only.
 - The Parent branch API currently reports 21 refs: 16 accountable refs plus five Dependabot refs. All 16 accountable refs are registered; no unregistered or stale Parent refs were found in this snapshot.
-- Five Parent dependency PRs remain open: #7 upload-artifact, #8 setup-python, #9 checkout, #10 PyYAML and #11 jsonschema. Their patches are isolated dependency bumps, but all five current validation attempts fail in the initial audit because the workflow omitted GITHUB_HEAD_REF/GITHUB_PR_AUTHOR from that step. FIT-008 adds those environment inputs; the owner should merge the correction, then the bot PRs must be revalidated before merge. No bot PR is merged by FIT-008.
+- Five Parent dependency PRs remain open: #7 upload-artifact, #8 setup-python, #9 checkout, #10 PyYAML and #11 jsonschema. Their patches are isolated dependency bumps. The failed attempts were traced to missing GITHUB_HEAD_REF/GITHUB_PR_AUTHOR context in the first audit step; FIT-008 fixes the environment wiring. After Parent PR #28 merges, rerun their exact-head checks before any owner merge decision. No Dependabot PR has been merged by FIT-008.
 - Parent issue #27 is open for FIT-008. No other open Parent issues were observed.
 - Android currently has nine refs and no branch reports protected=true. Android main and work/expand-v4-source are both unprotected according to the branch API. The nine refs and their PR/task classifications are recorded in the current Android audit/health report.
 - Android PRs #1–#4 are merged; no open Android PRs were observed.
@@ -36,7 +36,7 @@
 - Nutrition catalogue values remain estimates requiring verification; data rights and IFCT reuse/licensing remain unresolved.
 - Online Social/Feedback capabilities are not asserted; current repositories are local-first/local-only pending backend, consent, privacy and owner decisions.
 - Production signing, release approval, supported-device matrix, full release QA, security review and successful milestone acceptance remain open.
-- The Android SBOM implementation and provider-neutral operating-model updates are in FIT-008 task branches; exact PR-head validation is pending and no completion claim is made yet.
+- Android PR #5 targets work/expand-v4-source and has passed exact-head build/JVM/SBOM/APK run #53262448728 (47 JVM tests, 0 failures), API 35 instrumentation #53262448717 (15 tests), layout #53262448721 and agent guard #53262448707 at head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7. The uploaded preview artifact includes a validated CycloneDX 1.6 SBOM (80 dependency components), provenance and four-file checksum manifest. This remains a preview build, not production release or physical-device acceptance.
 
 ## Owner-dependent gates and external evidence
 
@@ -53,3 +53,11 @@
 ## Current FIT-008 work
 
 FIT-008 is actively reconciling Parent status/maps/registries/health and Android architecture, provider-neutral contributor onboarding, CI SBOM generation and build evidence. All repository work is branch-based. Parent main and Android main remain untouched.
+
+
+## FIT-008 review state and exact preview evidence
+
+- Parent PR #28 remains open against main; last passing Parent PR validation before the latest health/hand-over registry edits was #53263649647 at head 0f523b1d68ea40abced49971018a0e67edf54890. A fresh run is required for the latest Parent PR head.
+- Android PR #5 remains open against work/expand-v4-source; exact head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 passed all required workflows.
+- Android preview artifact #18451303715 contains APK, reports, CycloneDX 1.6 JSON/XML, source/run provenance and a four-file checksum manifest; all recorded file hashes were recomputed and matched.
+- The Android branch is not merged to work/expand-v4-source yet; Android main remains unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d. Keep the v1.0 build record classified as a PR preview candidate, not a current development-branch release.
