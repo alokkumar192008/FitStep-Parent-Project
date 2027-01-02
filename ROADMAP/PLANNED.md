@@ -1,20 +1,20 @@
 # Planned work
 
-## FIT-004 — GitHub enforcement activation — blocked on owner action
+## FIT-004 — GitHub enforcement activation — in progress
 
-Configure repository rulesets/branch protection, required status checks, code-owner review, secret scanning and push protection. The ChatGPT Codex Connector lacks Administration read/write, so the owner must apply these settings in GitHub and provide settings/test-PR evidence. No protections are claimed active.
+The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 demonstrates the required City validation check (run #53221783875 passed on exact head ceebf89fb8dc12b0006c5393e71f4d301e459ff3). No formal reviews or unresolved review threads are recorded. The documented owner-sign-off route applies when GitHub prevents self-approval; FIT-004 awaits owner inspection and merge.
 
-## FIT-005 — Multi-agent coordination fire drill — in progress
+## FIT-005 — Multi-agent coordination fire drill — completed
 
-Run one real, small, isolated change with ChatGPT as lead and at least one separately declared worker. The lead setup merged in PR #13. Copilot PR #17 is preserved as historical evidence but rejected for task acceptance because its platform-generated `copilot/` branch violates the mandatory `ai/<agent-short-name>/FIT-005-<purpose>` convention. A different execution path/provider must create and register a compliant branch before implementation. No exception is permitted. Branch-name enforcement is in PR #18. Review found and corrected an integration-branch exemption bypass. Exact-head CI [run #53210392531](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53210392531) passed on pre-documentation-sync head `dc902e606428212840c41e142670af2b4778d603`: 30/30 unit tests, six schemas, 150/150 links and 100% accountable branch coverage. The following documentation reconciliation requires a new green exact-head check before merge. The owner reviews the governance/CI diff and retains final merge authority; no outside reviewer is required.
+Final evidence closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2d9e672baf; issue #12 closed. The accepted ChatGPT Manager worker session is counted under the owner-approved FIT-005-only same-provider exception. The platform-generated Copilot branch/PR remains historical non-compliant evidence and is not accepted as the worker contribution.
 
-## FIT-006 — First governed development workflow — planned
+## FIT-006 — First governed development workflow — in progress
 
-After FIT-005, execute a real FitStep Android task through intake, requirement mapping, branch registration, isolated implementation, tests/build, independent review, integration, version/build records and handover. Preserve Anatomy Atlas and Nutrition unless explicitly authorized.
+Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source. Exact-head build/JVM and preview APK run #53221522243, API 35 emulator run #53221522242, and layout run #53221522887 all passed.
 
 ## FIT-007 — Dependabot PR validation fix — completed
 
-Merged via PR #15. The exemption requires both a configured `dependabot/` head prefix and verified PR author `dependabot[bot]`; human/AI branches still require registry entries. Exact PR-head CI run #53203650055 passed 20/20 tests and 145/145 local links.
+Merged via PR #15. The exemption requires both a configured dependabot/ head prefix and verified PR author dependabot[bot]; human/AI branches still require registry entries. Exact PR-head CI run #53203650055 passed 20/20 tests and 145/145 local links.
 
 ## Quality and maintenance backlog
 
