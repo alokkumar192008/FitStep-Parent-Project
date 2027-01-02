@@ -512,12 +512,12 @@ tasks:
       android_ui_changes_consolidated_into_android_pr: 5
       android_ui_branch: ai/chatgpt/FIT-008-ui-inventory
       android_pr: 5
-      android_pr_head_sha: 241b9f85b2a5bc5733e246ca510982245aa5205e
-      android_pr_latest_branch_sha: 241b9f85b2a5bc5733e246ca510982245aa5205e
+      android_pr_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+      android_pr_latest_branch_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
       android_build_run: 53262448728
       android_instrumentation_run: 53262448717
-      android_layout_run: 53275591206
-      android_agent_guard_run: 53275591212
+      android_layout_run: 53276150685
+      android_agent_guard_run: 53276150731
       android_preview_artifact_id: 18451303715
       android_sbom_component_count: 80
       android_jvm_tests: 47
