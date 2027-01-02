@@ -516,7 +516,9 @@ tasks:
       android_postmerge_checkpoint_config_guard_run: 53280447308
       android_postmerge_checkpoint_layout_run: 53280447304
       android_postmerge_checkpoint_artifact_for_device: 18458616197
-      android_postmerge_checkpoint_status: open_owner_review_required
+      android_postmerge_checkpoint_status: merged
+      android_postmerge_checkpoint_merged_at: "2027-01-02T10:34:20Z"
+      android_postmerge_checkpoint_merge_commit: 403420ff8a71e2dbb904973a70d5eb5e4a20efaf
       post_merge_reconciliation_preceding_validated_head_sha: ae8bf2bd818c40df84945190ffe6789fd4909a70
       post_merge_reconciliation_push_run: 53280537271
       post_merge_reconciliation_pr_validation_run: 53280543171
