@@ -307,3 +307,41 @@ branches:
     status: in_review
     protection_status: ruleset_verified_2027-01-02
     notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged.
+
+  - id: BR-PARENT-FIT-008
+    name: ai/chatgpt/FIT-008-city-completion
+    branch_type: task
+    purpose: Reconcile and complete safely executable FitStep City governance, documentation, automation and evidence work
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: ruleset_verified_2027-01-02
+    notes: Parent task branch created from exact protected-main base. No direct main edits; owner review and merge required.
+  - id: BR-ANDROID-FIT-008
+    name: ai/chatgpt/FIT-008-android-audit
+    branch_type: task
+    purpose: Complete safe Android source architecture, dependency, requirement traceability and reproducible SBOM work
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
+    parent_branch_id: BR-PARENT-FIT-008
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: unprotected_verified_2027-01-02
+    notes: Cross-repository task branch created from exact Android development HEAD. Android main must remain untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; no app data, Atlas, Nutrition, Room schema or backup behavior changes are authorized.
