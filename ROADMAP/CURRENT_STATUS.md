@@ -95,4 +95,4 @@ Exact PR head `0ec5372f5c430d05569fff28f12f0bb189b4577a` passed:
 
 The resulting preview artifact is #18457321776; its checksum manifest was checked against the APK, CycloneDX JSON/XML and provenance file. The app runtime SBOM is scoped to `previewRuntimeClasspath` only. Physical OPPO A9 / Android 11 validation, production signing and release acceptance remain open.
 
-Android PR #6 is closed unmerged as superseded; all its scanner, inventory, tests, CI checks and module guide contents are now included in PR #5. The old `feature/fitstep-preview-ui-fix` branch is registered as a blocked historical experiment awaiting owner disposition (3 commits ahead / 160 behind current dev, no PR).
+Android PR #6 is closed unmerged as superseded; all its scanner, inventory, tests, CI checks and module guide contents are now included in PR #5. The old `feature/fitstep-preview-ui-fix` branch is registered as preserved non-compliant historical work (abandoned/inactive status, not deleted) because it predates task/worker branch naming rules; it is 3 commits ahead / 160 behind current dev and has no PR. Owner disposition remains pending.
