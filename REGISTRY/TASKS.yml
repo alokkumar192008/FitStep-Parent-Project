@@ -129,29 +129,62 @@ tasks:
       parent_main_sha_after_integration: dba313647ad26b9677de5e1ef1889708a29d32e4
     created_on: "2027-01-02"
   - id: FIT-004
-    issue: null
+    issue: 22
     title: Activate owner-controlled GitHub protection and security settings
-    objective: Enable and verify rulesets, required reviews/checks, code-owner review, secret scanning and push protection after the owner reviews the proposed policy.
+    objective: Configure and verify repository rulesets, required reviews and checks, Code Owner review, secret scanning and push protection with owner-controlled emergency bypass.
     requested_by: project_owner
     accountable_principal: alokkumar192008
-    primary_agent_id: null
+    primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: blocked
+    status: in_progress
     scope:
-      - Protect main against direct pushes, deletion and force pushes
-      - Require status checks and human code-owner review
-      - Verify secret scanning, Dependabot and security alerts
+      - Protect main against direct updates, deletion and force pushes through an active default-branch ruleset
+      - Require pull requests, one approval, Code Owner review, latest-push approval and conversation resolution
+      - Require the FitStep City validation status check
+      - Verify secret scanning, push protection, Dependency Graph and Dependabot security controls using available owner/API evidence
+      - Exercise the ruleset with a non-destructive test PR
     non_goals:
-      - Claiming settings are active before GitHub confirms them
-    branch_ids: []
+      - Claiming classic branch protection when only a repository ruleset is configured
+      - Performing destructive direct-push, deletion or force-push probes against main
+      - Claiming Administration security settings are API-verified when the connector cannot read those endpoints
+    branch_ids:
+      - BR-PARENT-FIT-004-VERIFY
     dependencies:
       - FIT-001
     acceptance:
-      - GitHub settings/API evidence recorded
-      - A test PR confirms expected rejection/approval behavior
+      - Active GitHub ruleset and exact rules are recorded from the GitHub API
+      - Main branch protection state is verified through the branches API
+      - A test PR demonstrates the required status-check behavior and configured review gate
+      - Owner-provided screenshots and any available GitHub API evidence for security features are recorded
+      - Remaining limitations are clearly documented
     evidence:
-      blocker: ChatGPT Codex Connector lacks Administration read/write; owner must configure GitHub rulesets and security controls directly.
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/22
+      ruleset_id: 31064892
+      ruleset_name: DOOM — Protect Main
+      ruleset_enforcement: active
+      ruleset_target: "~DEFAULT_BRANCH"
+      main_branch_api_protected: true
+      required_approvals: 1
+      code_owner_review_required: true
+      latest_push_approval_required: true
+      conversation_resolution_required: true
+      required_status_check: Validate maps, registries, links and branch accountability
+      deletion_blocked: true
+      force_push_blocked: true
+      bypass_actor: RepositoryRole Admin
+      bypass_mode: pull_request
+      bypass_verified_for_current_user: pull_requests_only
+      owner_screenshot_reported_security_features:
+        - Dependency Graph
+        - Dependabot alerts
+        - Dependabot security updates
+        - Malware alerts
+        - Secret Protection
+        - Secret scanning push protection
+      administration_api_limit: Connector cannot read repository Administration security endpoints; security feature switches are recorded from owner-provided screenshots, not API verification.
+      remaining: Non-destructive PR status-check test and review-gate observation; do not claim FIT-004 done yet.
     created_on: "2027-01-01"
+
   - id: FIT-005
     issue: 12
     title: Build cross-agent delegation and coordination operations
@@ -293,6 +326,57 @@ tasks:
       closeout_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/21
       closeout_pr_head_sha_at_open: 840115c3441ac1d0ba3b721629a712a3b148b627
       issue_closes_on_closeout_merge: true
+    created_on: "2027-01-02"
+
+  - id: FIT-006
+    issue: 23
+    title: Accessibility baseline for Home dashboard and primary actions
+    objective: Deliver the first governed Android implementation workflow by improving semantics, keyboard focus visibility and touch-target sizing in a bounded Home dashboard slice.
+    requested_by: project_owner
+    accountable_principal: alokkumar192008
+    primary_agent_id: AI-CHATGPT-001
+    repository: alokkumar192008/FitStep-Android-v4
+    status: in_progress
+    scope:
+      - Convert the Home Hydration, Running and Sleep action cards to semantic, named links
+      - Add visible keyboard focus indicators for primary buttons, navigation buttons, the new Home links and shared form controls
+      - Set compact buttons and shared form controls to a 44 CSS-pixel minimum height
+      - Add static regression tests for the markup and CSS accessibility contract
+      - Run Android build/JVM and API 35 emulator verification on the exact PR head where workflow routing permits
+      - Preserve the app's existing data and business logic
+    non_goals:
+      - Claiming whole-app WCAG conformance or physical TalkBack acceptance from static tests
+      - Modifying the Home Nutrition card or any Nutrition implementation, data, educational copy, assets or tests
+      - Modifying Anatomy Atlas implementation, educational content, models, assets or tests
+      - Changing Room schemas, persisted records, native bridge security, permissions or backend behavior
+      - Merging Android changes into Android main
+    branch_ids:
+      - BR-ANDROID-FIT-006-ACCESSIBILITY
+    dependencies:
+      - FIT-003
+      - FIT-005
+    acceptance:
+      - Three in-scope Home action cards are native named links and remain visually consistent
+      - Keyboard focus is visible on the scoped primary controls
+      - Compact buttons and shared form controls meet the 44px minimum-height baseline
+      - Static accessibility regression tests pass
+      - Android build/JVM and API 35 emulator tests pass on exact source, or workflow limitations are explicitly recorded
+      - Android PR targets work/expand-v4-source and Android main remains unchanged
+      - Parent task, branch, roadmap and handover records contain exact branch/PR/CI evidence
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/23
+      android_repository: alokkumar192008/FitStep-Android-v4
+      android_branch: ai/chatgpt/FIT-006-home-accessibility
+      android_base_ref: work/expand-v4-source
+      android_base_sha: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+      implementation_head_sha_at_handover: 8483509879d8ddbe155b448cb040b3d04f4543f6
+      implementation_files:
+        - android/app/src/main/assets/index.html
+        - android/app/src/main/assets/design/tokens.css
+        - android/app/src/test/java/com/fitstep/app/HomeAccessibilityBaselineTest.kt
+      ci_routing_finding: Android build workflow currently triggers pull_request only for main, while project policy requires PR base work/expand-v4-source; no workflow-dispatch action is available through the connected GitHub tools.
+      protected_feature_scope_check: Nutrition Home card unchanged; no Anatomy Atlas files or tests changed.
+      verification_status: static source inspection complete; Gradle and emulator runs pending
     created_on: "2027-01-02"
 
   - id: FIT-007
