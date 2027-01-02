@@ -18,7 +18,7 @@ PR #15 merged at d5400597c1b6fd0b5dc996c04952d105e75b8a71; closeout PR #16 merge
 
 ## FIT-008 — City-wide remaining-work execution — in progress
 
-Issue #27 is open. Separate task branches are registered in Parent and Android repositories. Work includes live ref/PR/check reconciliation, stale record correction, current-source architecture and feature-to-test mapping, provider-neutral onboarding, a repository-aware City branch audit, and CycloneDX preview-runtime dependency SBOM generation. The SBOM code and CI wiring are implemented on the Android task branch; exact PR-head build and SBOM evidence are pending. Parent status/map/health updates are in the Parent task branch. No PR will be merged by the worker.
+Issue #27 is open. Separate task branches are registered in Parent and Android repositories. Work includes live ref/PR/check reconciliation, stale record correction, current-source architecture and feature-to-test mapping, provider-neutral onboarding, a repository-aware City branch audit, and CycloneDX preview-runtime dependency SBOM generation. The SBOM code and CI wiring are implemented and validated on Android PR #5 head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7: 47 JVM tests, 15 API 35 instrumentation tests, layout/agent guards, CycloneDX JSON/XML and preview APK all passed. Artifact hashes and four-file checksum manifest were verified. PR #5 is still open and unmerged. Parent status/map/health updates are in the Parent task branch. No PR will be merged by the worker.
 
 ## Remaining work, ordered by dependency
 
@@ -27,7 +27,7 @@ Issue #27 is open. Separate task branches are registered in Parent and Android r
 1. Complete Parent current-status, roadmap, health, architecture/feature/repository maps, changelog, registry and handover reconciliation.
 2. Create the Android PR to work/expand-v4-source and the Parent PR to main. Run City checks, Android agent-team validation, JVM build/tests, API 35 emulator checks, preview APK packaging and SBOM validation on exact PR heads.
 3. Review the five open Dependabot PRs (#7–#11) for their actual patches and exact-head checks. Record disposition; owner performs merges.
-4. Refresh build/version/SBOM records only from successful exact-head CI artifacts, and leave any unavailable or expired artifact evidence explicitly unknown.
+4. The exact Android preview artifact and SBOM are now recorded in REGISTRY/BUILDS.yml from successful exact-head CI. After Android PR #5 is merged, run the build again on the resulting work/expand-v4-source merge head before treating it as the current dev-branch candidate.
 
 ### B. Product acceptance requiring a physical device or human execution
 
@@ -58,3 +58,9 @@ Issue #27 is open. Separate task branches are registered in Parent and Android r
 - Automated checks may report drift and create evidence; they must not silently mutate source, governance, or registries. Any automatic repair should be proposed as a PR under the same review rules.
 
 No remaining task is deferred merely because an AI provider is unavailable. Only work that actually needs the owner's device, an explicit legal/security/product decision, Android Administration changes or real external-provider participation stays gated.
+
+
+### FIT-008 final validation state
+
+- Android PR #5: all four workflow groups passed on exact head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7; 47 JVM tests and 15 API 35 instrumentation tests passed. Preview APK and 80-component CycloneDX 1.6 SBOM were uploaded and checksums verified (artifact #18451303715).
+- Parent PR #28: latest completed success before the latest handover/health/registry edits was run #53263649647 at head 0f523b1d68ea40abced49971018a0e67edf54890. Wait for a successful City validation on the final current Parent PR head before merging.
