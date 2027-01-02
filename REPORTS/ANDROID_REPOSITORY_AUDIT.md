@@ -314,7 +314,7 @@ The static inventory is not a runtime DOM/computed-style or TalkBack audit. No p
 - GitHub commit metadata attributes its inspected tip to repository owner Alok Kumar on 2026-12-27. The tip message is `Add CI build for FitStep Preview UI fixes`.
 - Compared with current `work/expand-v4-source` head `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`, it is diverged: 3 commits ahead and 160 behind. Its unique diff against that dev head comprises only `.github/workflows/fitstep-preview-ui-fix.yml`, `scripts/patch_fitstep_preview.py` and `scripts/test_patch_fitstep_preview.py`; the large historical project tree is inherited history, not part of the three-file unique diff.
 - The workflow patches files extracted from `FitStep_v4.zip` and builds a preview APK. The current development source has since evolved substantially; no current-device or exact-source acceptance was established for this historical branch.
-- It is registered in the Parent branch registry as `BR-ANDROID-PREVIEW-UI-FIX-LEGACY`, type `experiment`, status `blocked`, with owner disposition pending. It has not been merged, rebased, deleted, or automatically adopted. Owner decision required: retain, archive, or create a separately scoped revalidation task.
+- It is registered in the Parent branch registry as `BR-ANDROID-PREVIEW-UI-FIX-LEGACY`, type `experiment`, with `compliance_status: non_compliant` and `status: abandoned`. The status marks inactive legacy work only; its Git branch remains preserved and unchanged. It has not been merged, rebased, deleted, or archived. Owner decision required: retain, archive, or create a separately scoped revalidation task.
 
  
 ### Final exact consolidated Android CI closure — 2027-01-02
