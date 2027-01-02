@@ -499,48 +499,49 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/27
       parent_base_sha: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+      parent_branch: ai/chatgpt/FIT-008-city-completion
+      parent_pr: 28
+      parent_last_passed_pr_head_sha: d5ff6412938307893e597150008dbd1bdfd997e6
+      parent_last_passed_ci_run: 53276622285
+      android_repository: alokkumar192008/FitStep-Android-v4
       android_base_ref: work/expand-v4-source
       android_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
-      parent_branch: ai/chatgpt/FIT-008-city-completion
       android_branch: ai/chatgpt/FIT-008-android-audit
       android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
-      parent_pr: 28
-      last_passed_parent_pr_head_sha: 59ee7c0bad9e9ffd4902a393bd97c5e29cb1109a
-      last_passed_parent_ci_run: 53264617988
+      android_pr: 5
+      android_pr_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+      android_pr_latest_branch_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+      android_pr_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
       android_ui_pr: 6
       android_ui_pr_state: closed_superseded
       android_ui_changes_consolidated_into_android_pr: 5
       android_ui_branch: ai/chatgpt/FIT-008-ui-inventory
-      android_pr: 5
-      android_pr_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
-      android_pr_latest_branch_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
-      android_build_run: 53262448728
-      android_instrumentation_run: 53262448717
-      android_layout_run: 53276150685
-      android_agent_guard_run: 53276150731
-      android_preview_artifact_id: 18451303715
-      android_sbom_component_count: 80
-      android_jvm_tests: 47
-      android_jvm_failures: 0
-      android_api35_tests: 15
-      android_pr_merge_base_commit: a657bd3ab6115fc83e6256fca21a1d79d8346b1b
-      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
-      android_preview_artifact_id: 18457321776
       android_build_run: 53276150674
       android_instrumentation_run: 53276150669
+      android_instrumentation_status: in_progress_at_record
       android_layout_run: 53276150685
       android_agent_guard_run: 53276150731
+      android_preview_artifact_id: 18457321776
       android_preview_source_checkout_sha: bfe1ccb3190009cfb90545d75dbd8d1f08f1f985
-      android_archive_sha256: 58463f288b39ed1d1b41b5e4afbb2984d8bddd17d3c8bf86fc529ea81049dbb7
-      android_apk_sha256: 7d62ce70e408e7a1483d4642a9aa67345032a2928e98262b89899aa3ff567824
+      android_sbom_component_count: 80
       android_sbom_json_sha256: baccdd238f1dbdc8151266b66e8b618b156e7984ed49f864c9523b5e21adbf4e
       android_sbom_xml_sha256: 9310326f7b719568e0a574dea940de43f905d5e7ebe21ab1968e35a65a597738
+      android_archive_sha256: 58463f288b39ed1d1b41b5e4afbb2984d8bddd17d3c8bf86fc529ea81049dbb7
+      android_apk_sha256: 7d62ce70e408e7a1483d4642a9aa67345032a2928e98262b89899aa3ff567824
       android_sbom_provenance_sha256: ca904ddc4c21692d5b7b8a02d4b1e830f7ab4ac7f3207d4366201a42267ab02d
+      android_jvm_tests: 47
+      android_jvm_failures: 0
       android_ui_inventory_ids: 163
       android_ui_inventory_unique_ids: 163
       android_ui_inventory_duplicate_ids: 0
       android_ui_inline_event_attribute_count: 97
       android_ui_add_event_listener_count: 6
       android_ui_browser_storage_access_count: 4
-      android_pr6_state: closed_superseded
+      android_branch_count: 10
+      android_unprotected_branch_count: 10
+      android_legacy_preview_branch: feature/fitstep-preview-ui-fix
+      android_legacy_preview_branch_head: 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c
+      android_legacy_preview_branch_ahead_of_dev: 3
+      android_legacy_preview_branch_behind_dev: 160
+      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
     created_on: "2027-01-02"
