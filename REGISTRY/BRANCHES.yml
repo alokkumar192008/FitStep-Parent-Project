@@ -246,10 +246,10 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 24
+    status: in_review
     protection_status: ruleset_verified_2027-01-02
-    notes: Created from current Parent main after PR #21 merged. Ruleset ID 31064892 was live and active at branch creation; FIT-004 remains in progress pending a non-destructive test PR and final evidence reconciliation.
+    notes: Parent PR #24 is the non-destructive FIT-004 evidence PR and FIT-006 task-registration closeout. Ruleset ID 31064892 was live and active at branch creation; PR #24 remains open for owner review/merge.
   - id: BR-ANDROID-FIT-006-ACCESSIBILITY
     name: ai/chatgpt/FIT-006-home-accessibility
     branch_type: task
@@ -265,7 +265,7 @@ branches:
     parent_branch_id: null
     target_ref: work/expand-v4-source
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 4
+    status: in_review
     protection_status: unprotected_verified_2027-01-02
-    notes: Cross-repository task branch created from the exact Android development branch SHA. The Parent City registry owns the task and provenance record; the Android branch remains in the private source repository.
+    notes: Android PR #4 targets work/expand-v4-source and is linked to Parent FIT-006 issue #23. Exact branch base SHA 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; current implementation head 8483509879d8ddbe155b448cb040b3d04f4543f6. CI runs have started on that head.
