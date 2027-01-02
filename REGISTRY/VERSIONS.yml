@@ -7,7 +7,7 @@ records:
   - version: v1.0
     status: candidate
     candidate_branch: work/expand-v4-source
-    candidate_head: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+    candidate_head: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
     source_repository: alokkumar192008/FitStep-Android-v4
     pull_request: 3
     pull_request_url: https://github.com/alokkumar192008/FitStep-Android-v4/pull/3
@@ -17,4 +17,4 @@ records:
     next_major_trigger: v2.0
     successful_milestone: false
     user_facing_release: not_verified
-    notes: PR #3 is merged into the Android development branch (merge commit 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42) but not into main. The successful v1.0 preview artifact was rebuilt on exact merge head 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; build run #53197573626 and API35 instrumentation #53197573659 both passed. Candidate remains not a successful milestone until v2.0 exists and is accepted under the custom owner-defined X.Y rule.
+    notes: Current Android development candidate head is a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627 after subsequent governed integrations including PR #4 Home accessibility and PR #2 hybrid control-plane work; Android main remains 9544e555544b7562b557a9b0a875df9bf01b1e6d. The latest pre-FIT-008 exact build record is BUILD-ANDROID-V1-0-PREVIEW-20270102-03, built on older commit 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42 (run #53197573626; API35 #53197573659), so it does not prove the current development head. FIT-008 PR #5 builds from the updated development base plus SBOM pipeline changes; after owner merge, refresh this record to the resulting development head and corresponding preview artifact. v1.0 remains a candidate, not a successful milestone, until v2.0 exists and is accepted under the custom owner-defined X.Y rule.
