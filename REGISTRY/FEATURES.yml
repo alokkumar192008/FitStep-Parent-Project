@@ -251,3 +251,16 @@ features:
     test_paths: []
     owner: project_owner
     notes: Notification/boot entry points mapped. Reboot, background restriction and notification-delivery behavior require physical-device acceptance.
+  - id: FIT-FEAT-PROFILE
+    name: Profile, measurements and goals
+    protection: standard
+    inventory_status: in_progress
+    source_repository: alokkumar192008/FitStep-Android-v4
+    requirement_sources:
+      - FTDOC-046
+    code_paths:
+      - android/app/src/main/assets/index.html
+      - android/app/src/main/java/com/fitstep/app/core/database/SharedEntities.kt
+    test_paths: []
+    owner: project_owner
+    notes: Profile, measurement and goal surfaces share the embedded web presentation and canonical Room entities; no standalone profile module or dedicated profile regression-test file was located in the inspected source tree. This mapping is navigation only, not a claim of complete requirement acceptance.
