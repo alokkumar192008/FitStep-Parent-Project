@@ -1,9 +1,9 @@
 # Current project status
 
 **Snapshot:** 2027-01-02  
-**Parent main:** 9cf5769f616e0b1296d208273640d15776eb6214 — includes FIT-004 evidence closeout through PR #24; FIT-005 PR #21 and FIT-004 issue #22 are closed.  
+**Parent main:** 777a114e52d876149b3b015bb9578ec0f185ecd5 — includes FIT-004 closeout through PR #25; FIT-005 PR #21 and FIT-004 issue #22 are closed.  
 **Android main:** 9544e555544b7562b557a9b0a875df9bf01b1e6d — unchanged.  
-**Android development:** work/expand-v4-source at 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42.
+**Android development:** work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74.
 
 ## Completed and integrated
 
@@ -12,7 +12,8 @@
 - FIT-003 / PR #6 merged into FIT-002 at c0310bcd20e867f03f52b6f5e03c41865ea09899, then included through PR #4.
 - FIT-005 final closeout / PR #21 merged at f96532feb709ef6c3d2ffbb69f03ef2d9e672baf; issue #12 closed. The accepted worker is ChatGPT Manager under the owner-approved FIT-005-only same-provider exception. Copilot PR #17 remains rejected as a non-compliant worker attempt.
 - FIT-007 / PR #15 merged at d5400597c1b6fd0b5dc996c04952d105e75b8a71; issue #14 closed.
-- FIT-004 / PR #24 merged by owner at 9cf5769f616e0b1296d208273640d15776eb6214 using the configured Admin PR-only bypass. Post-merge City validation run #53223522151 passed. No AI self-approval or independent human review is claimed.
+- FIT-004 / PR #24 merged by owner at 9cf5769f616e0b1296d208273640d15776eb6214 using the configured Admin PR-only bypass; closeout PR #25 merged at 777a114e52d876149b3b015bb9578ec0f185ecd5. Post-merge City validation run #53223522151 passed. No AI self-approval or independent human review is claimed.
+- FIT-006 / Android PR #4 merged by owner into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74. Android main remains unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d.
 
 ## Security and governance
 
@@ -22,11 +23,11 @@
 - Owner-provided screenshots showed Dependency Graph, Dependabot alerts/security updates, malware alerts, Secret Protection and push protection enabled. The connected GitHub reader cannot access Administration security endpoints, so those feature switches are documented from screenshots, not API-verified.
 - FIT-004 is complete: non-destructive PR #24 merged, and post-merge City validation passed. No destructive branch-operation probes were performed.
 
-## Active work
+## Completed implementation work
 
-- FIT-006 / issue #23: active. Android branch ai/chatgpt/FIT-006-home-accessibility was created from the exact development base. The Home Hydration, Running and Sleep cards have been changed to semantic named links; keyboard focus styling, 44px compact-button/form-control sizing and static regression tests are added.
-- Android validation is correctly routed through the development-branch workflows: better-apk.yml run #53221522243 (JVM/build/preview APK), android-instrumentation.yml run #53221522242 (API 35 emulator), and repository layout run #53221522887 all passed on exact FIT-006 head 8483509879d8ddbe155b448cb040b3d04f4543f6. The separate android-build.yml workflow is main-only and is not the required development gate.
-- Android PR must target work/expand-v4-source; Android main stays unchanged. Nutrition Home card and all Anatomy Atlas/Nutrition implementation, data, tests and assets remain outside the change.
+- FIT-006 / issue #23: Android PR #4 merged into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74. Semantic named links, visible keyboard focus, 44px compact-button/form-control sizing and static regression tests are integrated. The Home Nutrition card and Anatomy Atlas/Nutrition implementation, data, tests and assets remain outside the change.
+- Exact PR-head Android validation passed: build/JVM and preview APK run #53221522243, API 35 instrumentation run #53221522242, and layout run #53221522887 on 8483509879d8ddbe155b448cb040b3d04f4543f6.
+- Android development branch now points to 71f11df76b6955a6438c0530157f6c660bd21a74. Android main remains unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d.
 
 ## Android candidate and remaining product gaps
 
@@ -38,5 +39,5 @@
 
 ## Next actions
 
-1. Complete FIT-006 implementation review and owner merge of Android PR #4 into work/expand-v4-source only.
-2. Record the Android merge SHA and final closeout evidence; never merge Android work into Android main as part of FIT-006.
+1. Complete Parent FIT-006 closeout record and close issue #23 after the closeout PR merges.
+2. Preserve limitations: this scoped accessibility baseline is not a whole-app WCAG audit or physical TalkBack acceptance.
