@@ -133,3 +133,19 @@ This follow-up supersedes the earlier nine-ref/no-open-Android-PR snapshot above
 - Review posture for this work: ChatGPT performed a disclosed technical self-review and is not an independent reviewer. A second AI-provider review is not treated as a routine gate for low-risk work. The owner remains responsible for required GitHub approval; no agent self-approval is claimed. High-impact governance, security, signing, licensing, release and protected-feature changes retain human review under Constitution law 10. No constitutional law or ruleset was changed.
 
 Physical OPPO A9 / Android 11 acceptance, genuine external-provider participation, production signing, Android branch protection, Room at-rest encryption design, Nutrition rights and backend/privacy decisions remain unperformed or owner-dependent.
+
+ 
+## FIT-008 follow-up observation — 2027-01-02 (UTC)
+
+This follow-up supersedes the earlier nine-ref/no-open-Android-PR snapshot above. That earlier table remains a historical observation from the start of FIT-008.
+
+- Android live refs: 10. All 10 currently report `protected=false`, including `main` and `work/expand-v4-source`. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`; development base remains `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`.
+- Android PRs #1–#4 are merged to the development branch. PR #5 is the sole open FIT-008 Android PR and targets `work/expand-v4-source`; current consolidated head at this observation is `0ec5372f5c430d05569fff28f12f0bb189b4577a`.
+- Android PR #6 is closed unmerged as superseded. Its static UI scanner, 163-ID inventory, tests, CI freshness check and module guide were copied into PR #5 to avoid overlapping edits to `docs/README.md`. Its original branch is retained in the Parent branch registry.
+- Static UI inventory on the inspected development-base UI sources: 163 actual HTML `id` attributes, 163 unique, zero duplicates; 97 inline event attributes; six `addEventListener` calls; four local-storage accesses. This is static analysis, not runtime accessibility/device certification.
+- PR #5 exact-head checks at `0ec5372f5c430d05569fff28f12f0bb189b4577a`: agent configuration/UI-inventory validation run #53276150731 passed; layout run #53276150685 passed; preview build run #53276150674 and API 35 instrumentation run #53276150669 were in progress at this observation. Do not reuse the earlier c603ec... success as proof for the consolidated head. Artifact #18451303715 belongs to that earlier head only.
+- Parent PR #28 prior exact-head run #53264617988 passed on `59ee7c0bad9e9ffd4902a393bd97c5e29cb1109a`. The Parent branch subsequently changed while updating task/branch records; the current head requires a fresh exact-head City validation.
+- Dependabot PRs #7–#11 remain open. Their branch heads are based on older Parent main and were 222 commits behind current Parent main at this observation. Earlier validations failed in the common initial schema/link step. PR #28 corrects the missing PR author/head environment; after PR #28 is integrated, refresh/rebase the bot PRs and run exact-head CI before any owner merge decision.
+- Review posture: ChatGPT performed a disclosed technical self-review and is not an independent reviewer. A second AI-provider review is not a routine gate for low-risk work under the owner's direction. The owner remains responsible for required GitHub approval; no agent self-approval is claimed. High-impact governance, security, signing, licensing, release and protected-feature changes retain human review under Constitution law 10. No law or ruleset was changed.
+
+Physical OPPO A9 / Android 11 acceptance, genuine external-provider participation, production signing, Android branch protection, Room at-rest encryption design, Nutrition rights and backend/privacy decisions remain unperformed or owner-dependent.
