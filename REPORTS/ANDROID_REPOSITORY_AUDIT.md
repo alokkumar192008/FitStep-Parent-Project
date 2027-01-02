@@ -306,3 +306,12 @@ Consolidated Android PR #5 current observed head: `0ec5372f5c430d05569fff28f12f0
 Earlier exact-head preview artifact #18451303715 and 80-component SBOM passed at head `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`; that is historical evidence and does not certify the consolidated `0ec537...` head. Rebuild and re-inspect the artifact from the consolidated head before recording current build evidence.
 
 The static inventory is not a runtime DOM/computed-style or TalkBack audit. No physical OPPO A9 / Android 11 acceptance has been performed. Android branches are not protected according to the branch API; this is an owner Administration decision, not silently altered by FIT-008.
+
+ 
+### Historical Android preview branch disposition — 2027-01-02
+
+- Live branch `feature/fitstep-preview-ui-fix` remains present at `7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c`; it is unprotected and has no associated open PR.
+- GitHub commit metadata attributes its inspected tip to repository owner Alok Kumar on 2026-12-27. The tip message is `Add CI build for FitStep Preview UI fixes`.
+- Compared with current `work/expand-v4-source` head `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`, it is diverged: 3 commits ahead and 160 behind. Its unique diff against that dev head comprises only `.github/workflows/fitstep-preview-ui-fix.yml`, `scripts/patch_fitstep_preview.py` and `scripts/test_patch_fitstep_preview.py`; the large historical project tree is inherited history, not part of the three-file unique diff.
+- The workflow patches files extracted from `FitStep_v4.zip` and builds a preview APK. The current development source has since evolved substantially; no current-device or exact-source acceptance was established for this historical branch.
+- It is registered in the Parent branch registry as `BR-ANDROID-PREVIEW-UI-FIX-LEGACY`, type `experiment`, status `blocked`, with owner disposition pending. It has not been merged, rebased, deleted, or automatically adopted. Owner decision required: retain, archive, or create a separately scoped revalidation task.
