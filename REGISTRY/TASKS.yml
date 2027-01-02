@@ -184,13 +184,13 @@ tasks:
       administration_api_limit: Connector cannot read repository Administration security endpoints; security feature switches are recorded from owner-provided screenshots, not API verification.
       test_pr_number: 24
       test_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/24
-      test_pr_head_sha: e4f79bbc52e5e565caad20d0ddf9f88c887ed31a
+      test_pr_head_sha: ceebf89fb8dc12b0006c5393e71f4d301e459ff3
       test_pr_status_check_initial_run: 53221491430
       test_pr_status_check_initial_result: success_on_initial_handover_head
-      test_pr_latest_verified_head: 874bafad4cf09d12017bacc25c0fa6a66aed8462
-      test_pr_latest_verified_run: 53221623756
+      test_pr_latest_verified_head: ceebf89fb8dc12b0006c5393e71f4d301e459ff3
+      test_pr_latest_verified_run: 53221783875
       test_pr_latest_verified_result: success
-      test_pr_review_gate_state: blocked_before_approval
+      test_pr_review_gate_state: owner_signoff_required; owner may inspect and merge under GOVERNANCE/REVIEW_AND_MERGE_POLICY.md
       test_pr_formal_review_count_at_check: 0
       remaining: Owner review and merge of PR #24; then confirm the resulting merge record. FIT-004 remains in_review until that action.
     created_on: "2027-01-01"
@@ -386,15 +386,15 @@ tasks:
         - android/app/src/main/assets/index.html
         - android/app/src/main/assets/design/tokens.css
         - android/app/src/test/java/com/fitstep/app/HomeAccessibilityBaselineTest.kt
-      ci_routing_finding: Branch-specific Build FitStep preview APK workflow (better-apk.yml) and FitStep Android instrumentation tests workflow both trigger pull_request for work/expand-v4-source; the separate android-build.yml workflow is main-only and not required for this development PR.
+      ci_routing_finding: Verified better-apk.yml and android-instrumentation.yml pull_request triggers for work/expand-v4-source; exact-head build/JVM, preview APK, API 35 emulator and layout runs all passed (53221522243, 53221522242, 53221522887). The separate android-build.yml is main-only and is not the required development gate.
       build_workflow_run: 53221522243
       instrumentation_workflow_run: 53221522242
       repository_layout_workflow_run: 53221522887
-      build_workflow_result: in_progress
-      instrumentation_workflow_result: in_progress
+      build_workflow_result: success
+      instrumentation_workflow_result: success
       repository_layout_workflow_result: success
       protected_feature_scope_check: Nutrition Home card unchanged; no Anatomy Atlas files or tests changed.
-      verification_status: build and emulator validation in progress
+      verification_status: exact-head build, JVM, API 35 emulator and layout checks passed
     created_on: "2027-01-02"
 
   - id: FIT-007
