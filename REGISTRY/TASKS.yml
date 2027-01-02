@@ -136,7 +136,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Parent-Project
-    status: in_progress
+    status: in_review
     scope:
       - Protect main against direct updates, deletion and force pushes through an active default-branch ruleset
       - Require pull requests, one approval, Code Owner review, latest-push approval and conversation resolution
@@ -185,9 +185,14 @@ tasks:
       test_pr_number: 24
       test_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/24
       test_pr_head_sha: e4f79bbc52e5e565caad20d0ddf9f88c887ed31a
-      test_pr_status_check_run: 53221491430
-      test_pr_status_check_result: success_on_pre_handover_correction_head
-      remaining: Re-run exact-head CI after the latest handover correction and record mergeability/review gate evidence; do not claim FIT-004 done yet.
+      test_pr_status_check_initial_run: 53221491430
+      test_pr_status_check_initial_result: success_on_initial_handover_head
+      test_pr_latest_verified_head: 874bafad4cf09d12017bacc25c0fa6a66aed8462
+      test_pr_latest_verified_run: 53221623756
+      test_pr_latest_verified_result: success
+      test_pr_review_gate_state: blocked_before_approval
+      test_pr_formal_review_count_at_check: 0
+      remaining: Owner review and merge of PR #24; then confirm the resulting merge record. FIT-004 remains in_review until that action.
     created_on: "2027-01-01"
 
   - id: FIT-005
