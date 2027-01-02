@@ -149,3 +149,20 @@ This follow-up supersedes the earlier nine-ref/no-open-Android-PR snapshot above
 - Review posture: ChatGPT performed a disclosed technical self-review and is not an independent reviewer. A second AI-provider review is not a routine gate for low-risk work under the owner's direction. The owner remains responsible for required GitHub approval; no agent self-approval is claimed. High-impact governance, security, signing, licensing, release and protected-feature changes retain human review under Constitution law 10. No law or ruleset was changed.
 
 Physical OPPO A9 / Android 11 acceptance, genuine external-provider participation, production signing, Android branch protection, Room at-rest encryption design, Nutrition rights and backend/privacy decisions remain unperformed or owner-dependent.
+
+ 
+### Dependabot compatibility review — FIT-008
+
+All five bot PR patches were inspected as isolated version changes. Their old PR checks failed in the shared initial City schema/link step, and their branch heads were 222 commits behind current Parent main at the last comparison. Therefore these are reviewed for scope/upstream compatibility, but **not approved for merge** until refreshed against the corrected Parent workflow and exact-head CI passes.
+
+| PR | Change | Review finding | Disposition |
+|---|---|---|---|
+| #7 | `actions/upload-artifact` v4 → v7 | v7 adds optional direct single-file uploads and moves internals to ESM; the City workflow uses the normal named/path artifact upload and does not set the direct-upload option. Re-run the upload step and inspect the audit artifact after refresh. | Refresh + CI required |
+| #8 | `actions/setup-python` v5 → v7 | v7 migrates internals to ESM without changing action inputs/outputs. v6 introduced Node 24, so runner compatibility must be confirmed by the hosted-runner check. | Refresh + CI required |
+| #9 | `actions/checkout` v4 → v7 | v7 adds safer defaults for fork checkout under `pull_request_target`/`workflow_run`; the current City workflow uses `pull_request`, `push`, schedule and manual dispatch, not those privileged triggers. Verify the full action run after refresh. | Refresh + CI required |
+| #10 | PyYAML 6.0.2 → 6.0.5 | Upstream 6.0.5 limits base-60 integer parsing to address CVE-2026-142207 and fixes merge-key regressions from 6.0.4. This is the highest-priority security update among the five. | Prioritise refresh + CI |
+| #11 | jsonschema 4.23.0 → 4.26.0 | 4.26.0 delays importing `urllib.request`; PyPI metadata requires Python >=3.10, while City CI configures Python 3.12. | Refresh + CI required |
+
+Upstream references: [checkout v7 notes](https://github.com/actions/checkout/blob/main/README.md#checkout-v7), [setup-python v7 notes](https://github.com/actions/setup-python#whats-new-in-v7), [upload-artifact v7.0.0 notes](https://github.com/actions/upload-artifact/releases/tag/v7.0.0), [PyYAML 6.0.5 release](https://github.com/yaml/pyyaml/releases/tag/6.0.5), [CVE-2026-142207 record](https://osv.dev/vulnerability/CVE-2026-142207), and [jsonschema 4.26.0 metadata](https://pypi.org/project/jsonschema/4.26.0/).
+
+Do not merge any of #7–#11 from their current stale refs. After Parent PR #28 is integrated, update/rebase them onto current main, run the full exact-head City checks, inspect workflow artifacts and then present the green PRs for owner disposition.
