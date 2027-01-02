@@ -507,6 +507,8 @@ tasks:
       parent_post_merge_city_run: 53278781982
       parent_post_merge_city_artifact: 18458660256
       post_merge_reconciliation_branch: ai/chatgpt/FIT-008-post-merge-reconciliation
+      post_merge_reconciliation_pr: 29
+      post_merge_reconciliation_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/29
       parent_branch: ai/chatgpt/FIT-008-city-completion
       parent_pr: 28
       parent_last_passed_pr_head_sha: d5ff6412938307893e597150008dbd1bdfd997e6
