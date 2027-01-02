@@ -45,12 +45,12 @@ Parent automation:
 |---|---|---|
 | Native application shell | Application composition, Android lifecycle and WebView host | android/app/src/main/java/com/fitstep/app/FitStepApplication.kt; MainActivity.kt |
 | Embedded presentation | HTML/CSS/JS screens packaged as APK assets; not a separate installable web app | android/app/src/main/assets/ |
-| Native bridge | AndroidX WebMessageListener with trusted origin and main-frame policy | modules/core/bridge/BridgeWebMessageRegistrar.kt; BridgeOriginPolicy.kt (exact repository package path recorded in private architecture inventory) |
-| Persistence | Room database, entities, DAOs and explicit migrations; repository access via FitStepApplication | modules/core/database/FitStepDatabase.kt; FitStepMigrations.kt |
+| Native bridge | AndroidX WebMessageListener with trusted origin and main-frame policy | core/bridge/BridgeWebMessageRegistrar.kt; BridgeOriginPolicy.kt (exact repository package path recorded in private architecture inventory) |
+| Persistence | Room database, entities, DAOs and explicit migrations; repository access via FitStepApplication | core/database/FitStepDatabase.kt; FitStepMigrations.kt |
 | Feature modules | Activity/steps, running/GPS, sleep, hydration, nutrition, anatomy, analytics, achievements, social, feedback and strength catalogue | android/app/src/main/java/com/fitstep/app/modules/ |
-| Platform integrations | Sensors, foreground services, WorkManager, notifications, permissions, biometrics, boot recovery | modules/*/service/ and modules/core/security/, core/sensors/ |
+| Platform integrations | Sensors, foreground services, WorkManager, notifications, permissions, biometrics, boot recovery | modules/*/service/ and core/security/, core/sensors/ |
 | Offline Atlas | Separate virtual host, local viewer bundle, Draco decoder and GLB models | anatomy-source/fitstep-anatomy/ plus app packaging workflow |
-| Backup and migration | Explicit backup tables, encrypted backup snapshots and legacy V26 import | modules/core/backup/; modules/core/migration/LegacyV26Migrator.kt |
+| Backup and migration | Explicit backup tables, encrypted backup snapshots and legacy V26 import | core/backup/; core/migration/LegacyV26Migrator.kt |
 | Quality | JVM unit tests, Android instrumentation, repository layout and preview APK pipeline | android/app/src/test/, android/app/src/androidTest/, .github/workflows/ |
 
 The exact current module/data-flow/feature test mapping and permission/bridge boundaries are maintained in the Android repository's docs/ARCHITECTURE_FEATURE_INVENTORY.md. Its baseline is pinned to the inspected development SHA, not to Parent main.
