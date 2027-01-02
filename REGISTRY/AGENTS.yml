@@ -8,15 +8,14 @@ agents:
     branch_short_name: chatgpt
     identity_status: self_declared
     accountability_principal: alokkumar192008
-    principal_basis: Repository owner and explicit requester for FIT-001 in this conversation
+    principal_basis: Repository owner and explicit requester for the current FitStep City programme
     github_actor: integration_mediated
     github_actor_verification: Inspect actual commit author/committer and audit events; do not infer from the agent name
     current_task_ids:
-      - FIT-004
-      - FIT-006
+      - FIT-008
     status: active
     first_registered: "2027-01-01"
-    notes: This entry identifies the declared assistant and accountable repository owner; it is not cryptographic model identity.
+    notes: This entry identifies the declared assistant and accountable repository owner; it is not cryptographic model identity. FIT-008 is the active cross-repository audit and safe-gap closure task as of 2027-01-02.
   - id: AI-COPILOT-001
     declared_name: GitHub Copilot
     provider: GitHub

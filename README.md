@@ -35,6 +35,6 @@ The Android repository is private. Do not copy its source tree into this reposit
 
 ## Current activation state
 
-This bootstrap is on a review branch. The root laws and registries become the authoritative operating system only after human review and merge. Repository rulesets/branch protection still require owner-side activation; CODEOWNERS and CI files alone do not switch those GitHub settings on.
+The governance foundation is integrated on Parent main through the owner-approved FIT-001 PR #2. The Constitution is adopted and in force. Parent main is protected by the active DOOM — Protect Main ruleset (ID 31064892), which requires PR review and City validation. The Android repository is separate and its branch-protection state is tracked independently; do not infer it from Parent settings.
 
 See [current status](ROADMAP/CURRENT_STATUS.md) and [known source-repository findings](DEVELOPMENT/BASELINE/APP_REPOSITORY_DISCOVERY.md).

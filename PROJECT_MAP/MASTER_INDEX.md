@@ -73,6 +73,12 @@ The central Library includes the [24-file external asset SHA-256 ledger](../LIBR
 - [Android repository audit](../REPORTS/ANDROID_REPOSITORY_AUDIT.md) — all branches/PRs, original FTDOC-046 provenance and page-group findings, protected feature source/test paths, v1.0 build provenance, merge evidence and outstanding acceptance gates.
 - [FIT-003 handover](../DEVELOPMENT/HANDOVERS/FIT-003.md) — exact resumption state and next verification route.
 
+## FIT-008 — current City reconciliation
+
+- [FIT-008 issue #27](https://github.com/alokkumar192008/FitStep-Parent-Project/issues/27) coordinates the current status, registry, branch, health, architecture and CI reconciliation.
+- [Android current architecture and feature inventory](https://github.com/alokkumar192008/FitStep-Android-v4/blob/work/expand-v4-source/docs/ARCHITECTURE_FEATURE_INVENTORY.md) is maintained in the private Android repository and pinned to the inspected source baseline.
+- Provider-neutral AI/human onboarding is documented in the Android repository at docs/agent-team/README.md; GitHub remains the durable control plane. Antigravity and /swarm are optional.
+
 ## Operating command
 
 “Read the FitStep rules, inspect the project, and start the assigned work in GitHub.”

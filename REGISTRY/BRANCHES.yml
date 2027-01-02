@@ -266,7 +266,10 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 25
-    status: in_review
+    merge_commit_sha: 777a114e52d876149b3b015bb9578ec0f185ecd5
+    merged_at: "2027-01-02T00:42:50Z"
+    observed_branch_head: ff664d83889ac13d1f563a96de924258fda43dee
+    status: merged
     protection_status: ruleset_verified_2027-01-02
     notes: Documentation-only FIT-004 closeout branch. Records owner merge of PR #24 at 9cf5769f616e0b1296d208273640d15776eb6214 and successful post-merge City validation run #53223522151. This branch's own PR #25 remains subject to normal City validation and owner merge; no self-approval is claimed.
   - id: BR-ANDROID-FIT-006-ACCESSIBILITY
@@ -303,7 +306,90 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: null
+    pull_request: 26
+    merge_commit_sha: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+    merged_at: "2027-01-02T00:45:39Z"
+    observed_branch_head: 51d5be26741a83c581ae5d7223740d4d247f5dfd
+    status: merged
+    protection_status: ruleset_verified_2027-01-02
+    notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged. FIT-006 Parent closeout PR #26 is merged; Parent issue #23 is closed.
+
+  - id: BR-PARENT-FIT-008
+    name: ai/chatgpt/FIT-008-city-completion
+    branch_type: task
+    purpose: Reconcile and complete safely executable FitStep City governance, documentation, automation and evidence work
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    base_ref: main
+    base_commit: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: 28
     status: in_review
     protection_status: ruleset_verified_2027-01-02
-    notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged.
+    notes: Parent task branch created from exact protected-main base. No direct main edits; owner review and merge required. Parent main PR #28 is open; no merge performed.
+  - id: BR-ANDROID-FIT-008
+    name: ai/chatgpt/FIT-008-android-audit
+    branch_type: task
+    purpose: Complete safe Android source architecture, dependency, requirement traceability and reproducible SBOM work
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
+    parent_branch_id: BR-PARENT-FIT-008
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: 5
+    status: in_review
+    protection_status: unprotected_verified_2027-01-02
+    observed_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+    notes: Consolidated Android PR #5 includes CycloneDX preview-runtime SBOM, provider-neutral onboarding, architecture/module and requirement navigation, plus the UI scanner, 163-ID baseline inventory, unit tests, freshness CI and module guide consolidated from the superseded PR #6. Current checks: agent guard #53276150731 and layout #53276150685 passed; preview build #53276150674 and API35 instrumentation #53276150669 were running at observation. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
+
+  - id: BR-ANDROID-FIT-008-UI
+    name: ai/chatgpt/FIT-008-ui-inventory
+    branch_type: task
+    purpose: Original implementation branch for static UI inventory and module guide; consolidated into the FIT-008 Android review PR
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
+    parent_branch_id: BR-PARENT-FIT-008
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: 6
+    status: closed
+    protection_status: unprotected_verified_2027-01-02
+    notes: PR #6 was closed unmerged as superseded after its scanner, inventory, tests, CI freshness checks and module guide were copied into Android PR #5 to avoid overlapping docs/README.md edits. Original branch retained for traceability; consolidated changes are revalidated on PR #5. Android main untouched.
+
+  - id: BR-ANDROID-PREVIEW-UI-FIX-LEGACY
+    name: feature/fitstep-preview-ui-fix
+    branch_type: experiment
+    purpose: Historical owner-authored preview UI patch workflow and source-transform experiment; owner disposition pending
+    created_on: "2026-12-27"
+    parent_task_id: null
+    task_id: null
+    agent_id: null
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: null
+    base_commit: null
+    parent_branch_id: null
+    target_ref: null
+    target_version: null
+    pull_request: null
+    status: abandoned
+    compliance_status: non_compliant
+    protection_status: unprotected_verified_2027-01-02
+    notes: Legacy branch predates current contributor/task branch naming rules. Abandoned denotes inactive historical work only; the Git branch is retained unchanged, not deleted or archived. Latest inspected branch commit 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c is attributed by GitHub commit metadata to repository owner Alok Kumar (2026-12-27) and adds a standalone workflow plus Python patch/test scripts that modify files extracted from FitStep_v4.zip. No associated PR was returned. Compared with current work/expand-v4-source head a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627, the branch is diverged (3 commits ahead, 160 behind); its unique current diff comprises only the workflow, patch script and its tests. It is not merged or adopted. Owner may later choose whether to retain, archive, or create a scoped follow-up after reviewing these files.

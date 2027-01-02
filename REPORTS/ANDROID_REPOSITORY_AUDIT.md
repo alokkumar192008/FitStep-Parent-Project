@@ -193,3 +193,139 @@ Both merge-head workflows completed successfully on the exact commit `48c6661b27
 - Android PR #2 remains draft/open and awaits independent verifier review.
 - The unclassified preview-fix branch and the temporary spec-extraction helper branch are preserved, not discarded.
 - Parent task/branch/build/feature registries and maps are reconciled in this FIT-003 PR. The task is `in_review`; PR #6 is open, non-draft and mergeable, with no reviews or inline threads yet.
+
+---
+
+## Current source and PR reconciliation — FIT-008 (2027-01-02)
+
+This addendum supersedes the earlier branch/PR state tables above where they describe FIT-003 as current. The earlier entries remain historical observations and are not deleted.
+
+### Live Android repository state at FIT-008 start
+
+- Android main: 9544e555544b7562b557a9b0a875df9bf01b1e6d; unchanged and not a merge target.
+- Development branch: work/expand-v4-source at a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627.
+- All four Android PRs are merged into the development branch:
+  - PR #1: d3a7f5fea2669b5a8a76584dd92195f0170a3b23.
+  - PR #2: 264b16123c86f57da474d92576b0a9443dc4638a.
+  - PR #3: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42.
+  - PR #4: 71f11df76b6955a6438c0530157f6c660bd21a74.
+- No open Android PRs were observed at the start of FIT-008. Nine live branches were listed in the Parent current-status and City-health reports. GitHub reports protected=false for all nine; this does not imply that all branches are intended release branches.
+- feature/fitstep-preview-ui-fix is still unclassified: no associated PR/task/principal was verified. Preserve it pending owner attribution. It is not automatically adopted into this task.
+
+### Current implementation navigation
+
+The Android branch's docs/ARCHITECTURE_FEATURE_INVENTORY.md now has a current-source addendum pinned to a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627. It maps:
+- Kotlin application shell and WebView entry points;
+- native bridge origin/main-frame security and the separate Atlas origin;
+- Room v3 database, 24 current entity classes, migrations 1→2 and 2→3, repository/DAO ownership and explicit backup boundary;
+- step/activity, running/GPS, sleep, hydration, Nutrition, Atlas, analytics, achievements, social, feedback, strength catalogue, backup, migration, app security and notifications;
+- regression test anchors and unresolved device/backend/license/security acceptance.
+
+The map is source navigation rather than a claim that every original requirement is complete. The detailed page-by-page FTDOC-046 audit and historical evidence above are retained. No Atlas/Nutrition implementation, assets, models or data were edited.
+
+### FIT-008 Android implementation (not yet accepted until exact-head CI)
+
+The task branch ai/chatgpt/FIT-008-android-audit contains:
+- CycloneDX Gradle plugin 3.6.1 at the Android Gradle root;
+- an application Direct SBOM for previewRuntimeClasspath only, failing on unresolved dependencies;
+- preview workflow SBOM generation, JSON validation, APK/SBOM SHA-256 and source/workflow provenance sidecar;
+- instructions in docs/SBOM.md describing output, reproducibility and scope limitations;
+- provider-neutral GitHub-based onboarding and portable leader/worker handoff, with Antigravity Remote Agents and /swarm explicitly optional;
+- project progress/current-source architecture/requirement audit addenda.
+
+The SBOM excludes tests/build tooling and separate Node/Atlas build-time tools; it is not a vulnerability report, complete build-environment inventory, signed SLSA attestation, device acceptance, release approval or a legal license decision. The exact FIT-008 PR-head workflow result is required before recording the SBOM as generated/verified.
+
+### Current open Android and owner gates
+
+- Android FIT-008 PR must target work/expand-v4-source; it must not target Android main.
+- Physical OPPO A9 / Android 11 acceptance, physical TalkBack and broader device matrix remain unperformed.
+- Android repository main/dev branch protection is not present in the observed branch API. This requires owner decision/Administration access and is not silently changed by FIT-008.
+- Production signing, Room at-rest encryption threat model/design, Nutrition rights/value verification, Social/Feedback backend consent/privacy and full release QA remain open.
+- A real external provider must accept and complete a bounded task before City may record cross-provider participation. Provider-specific sessions or simulations do not qualify.
+
+
+## FIT-008 exact Android preview verification — 2027-01-02
+
+The Android task branch was validated through PR #5 into `work/expand-v4-source`, not Android `main`.
+
+| Validation | Run | Exact PR head | Result |
+|---|---:|---|---|
+| Build, JVM, CycloneDX and preview APK | [#53262448728](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448728) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+| API 35 emulator instrumentation | [#53262448717](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448717) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed, 15/15 |
+| Repository layout | [#53262448721](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448721) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+| Agent-team configuration guard | [#53262448707](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448707) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+
+The downloaded artifact #18451303715 (38,653,845 bytes; archive SHA-256 `033b3d49e27d530f23e4f39dd3d68e91889bcf3aa7568f69ffdff83947c5bc99`) contains the preview APK, source package, test reports, CycloneDX JSON/XML, provenance sidecar and SHA-256 manifest. Recomputed APK/JSON/XML/provenance hashes match the four-file manifest. The APK is `FitStep_v1.0.apk` (15,717,038 bytes, SHA-256 `aa9e843aa143a43b8c95cd015973b868354f4f843ff76862bc51341d09d70b76`). The JSON inventory is CycloneDX 1.6 with 80 dependency components; XML includes 80 dependency components and the metadata/root component.
+
+SBOM outputs describe only `previewRuntimeClasspath`, not tests, Gradle/build tooling or separate Node/Atlas bundling inputs. CycloneDX's generated serial/timestamp remains part of the BOM; byte-for-byte reproducibility is not claimed. It is not a vulnerability scan or signed SLSA attestation.
+
+This exact-head CI evidence does not establish physical OPPO A9 / Android 11 acceptance. The v1.0 APK remains preview/debug-compatible, not production-signed, and not a successful milestone. After PR #5 is owner-merged into the development branch, rebuild and run the post-merge workflow on the resulting merge head before calling it the current development candidate.
+## FIT-008 follow-up live state — 2027-01-02 (UTC)
+
+The earlier FIT-008 start snapshot and c603ec... build evidence above are preserved as historical records. Follow-up GitHub reads found ten Android refs, with all ten reporting `protected=false`. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`; `work/expand-v4-source` remains at base `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627` while the FIT-008 PR is unmerged.
+
+Android PR #6 was closed unmerged as superseded. Its implementation was consolidated into PR #5 because both PRs modified `docs/README.md`. The PR #5 branch now includes:
+- `scripts/ui_inventory.py`, a standard-library deterministic source scanner;
+- `docs/UI_INVENTORY.json` with 163 actual HTML IDs, 163 unique IDs and zero duplicate IDs, plus static event/storage/accessibility marker counts;
+- `tests/test_ui_inventory.py`, including regression coverage for single/double quoted role attributes and false-positive `data-*` attributes;
+- CI unit-test and committed-inventory freshness checks;
+- `docs/MODULE_GUIDE.md` and merged documentation navigation.
+
+The PR #6 branch is retained for provenance and the Parent branch registry marks it closed. No Android application runtime source, Atlas/Nutrition assets or data, Room schema/migrations, backup/restore, signing or release state was changed by the scanner/module-guide package.
+
+Consolidated Android PR #5 current observed head: `0ec5372f5c430d05569fff28f12f0bb189b4577a`; base remains `work/expand-v4-source` at `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`. On this exact head:
+- Agent configuration guard/UI inventory test and freshness check: run #53276150731 — passed.
+- Repository layout: run #53276150685 — passed.
+- Preview APK/JVM/SBOM build: run #53276150674 — in progress at observation.
+- API 35 emulator instrumentation: run #53276150669 — in progress at observation.
+
+Earlier exact-head preview artifact #18451303715 and 80-component SBOM passed at head `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`; that is historical evidence and does not certify the consolidated `0ec537...` head. Rebuild and re-inspect the artifact from the consolidated head before recording current build evidence.
+
+The static inventory is not a runtime DOM/computed-style or TalkBack audit. No physical OPPO A9 / Android 11 acceptance has been performed. Android branches are not protected according to the branch API; this is an owner Administration decision, not silently altered by FIT-008.
+
+ 
+## FIT-008 follow-up live state — 2027-01-02 (UTC)
+
+The earlier FIT-008 start snapshot and c603ec... build evidence above are historical records. Follow-up GitHub reads found ten Android refs, with all ten reporting `protected=false`. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`; `work/expand-v4-source` remains at base `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627` while the FIT-008 PR is unmerged.
+
+Android PR #6 was closed unmerged as superseded. Its implementation was consolidated into PR #5 because both PRs modified `docs/README.md`. The PR #5 branch now includes:
+- `scripts/ui_inventory.py`, a standard-library deterministic source scanner;
+- `docs/UI_INVENTORY.json` with 163 actual HTML IDs, 163 unique IDs and zero duplicate IDs, plus static event/storage/accessibility marker counts;
+- `tests/test_ui_inventory.py`, including regression coverage for single/double quoted role attributes and false-positive `data-*` attributes;
+- CI unit-test and committed-inventory freshness checks;
+- `docs/MODULE_GUIDE.md` and merged documentation navigation.
+
+The PR #6 branch is retained for provenance and the Parent branch registry marks it closed. No Android application runtime source, Atlas/Nutrition assets or data, Room schema/migrations, backup/restore, signing or release state was changed by the scanner/module-guide package.
+
+Consolidated Android PR #5 current observed head: `0ec5372f5c430d05569fff28f12f0bb189b4577a`; base remains `work/expand-v4-source` at `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`. On this exact head:
+- Agent configuration guard/UI inventory test and freshness check: run #53276150731 — passed.
+- Repository layout: run #53276150685 — passed.
+- Preview APK/JVM/SBOM build: run #53276150674 — in progress at observation.
+- API 35 emulator instrumentation: run #53276150669 — in progress at observation.
+
+Earlier exact-head preview artifact #18451303715 and 80-component SBOM passed at head `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`; that is historical evidence and does not certify the consolidated `0ec537...` head. Rebuild and re-inspect the artifact from the consolidated head before recording current build evidence.
+
+The static inventory is not a runtime DOM/computed-style or TalkBack audit. No physical OPPO A9 / Android 11 acceptance has been performed. Android branches are not protected according to the branch API; this is an owner Administration decision, not silently altered by FIT-008.
+
+ 
+### Historical Android preview branch disposition — 2027-01-02
+
+- Live branch `feature/fitstep-preview-ui-fix` remains present at `7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c`; it is unprotected and has no associated open PR.
+- GitHub commit metadata attributes its inspected tip to repository owner Alok Kumar on 2026-12-27. The tip message is `Add CI build for FitStep Preview UI fixes`.
+- Compared with current `work/expand-v4-source` head `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`, it is diverged: 3 commits ahead and 160 behind. Its unique diff against that dev head comprises only `.github/workflows/fitstep-preview-ui-fix.yml`, `scripts/patch_fitstep_preview.py` and `scripts/test_patch_fitstep_preview.py`; the large historical project tree is inherited history, not part of the three-file unique diff.
+- The workflow patches files extracted from `FitStep_v4.zip` and builds a preview APK. The current development source has since evolved substantially; no current-device or exact-source acceptance was established for this historical branch.
+- It is registered in the Parent branch registry as `BR-ANDROID-PREVIEW-UI-FIX-LEGACY`, type `experiment`, with `compliance_status: non_compliant` and `status: abandoned`. The status marks inactive legacy work only; its Git branch remains preserved and unchanged. It has not been merged, rebased, deleted, or archived. Owner decision required: retain, archive, or create a separately scoped revalidation task.
+
+ 
+### Final exact consolidated Android CI closure — 2027-01-02
+
+Android PR #5 head `0ec5372f5c430d05569fff28f12f0bb189b4577a` has now passed all four required workflow groups:
+
+| Validation | Run | Result |
+|---|---:|---|
+| Build, JVM, CycloneDX, preview APK and provenance | [#53276150674](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150674) | PASS; 47 JVM tests, 0 failures |
+| API 35 emulator instrumentation | [#53276150669](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150669) | PASS; 15/15 tests |
+| Repository layout | [#53276150685](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150685) | PASS |
+| Agent configuration + UI inventory unit/freshness checks | [#53276150731](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150731) | PASS |
+
+The exact-head artifact #18457321776 and its checksum manifest were independently inspected. This closes the CI evidence gap for the consolidated PR head; it does not close physical OPPO A9 / Android 11 acceptance, TalkBack or full release acceptance.

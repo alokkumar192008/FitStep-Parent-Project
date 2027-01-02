@@ -212,3 +212,21 @@ Earlier successful runs #53213688575/#53213686344 (checkpoint `1b4be115...`), #5
 - ChatGPT Manager accepted as a distinct worker session for FIT-005 only under explicit owner approval. Same provider/model family as lead; no provider-diversity, cryptographic-identity or adversarial-independence claim.
 - Copilot PR #17 remains abandoned/non-compliant and rejected. No Android application source or protected Anatomy Atlas/Nutrition files were changed.
 - Final handover added at `DEVELOPMENT/HANDOVERS/FIT-005-CLOSEOUT-2027-01-02.md`; PR #21 is the closeout integration gate and carries `Closes #12`.
+
+## 2027-01-02 — FIT-008 City-wide backlog execution started
+
+- Created Parent issue #27 and separate registered branches: Parent ai/chatgpt/FIT-008-city-completion from main 5747b7cc9dc8b0bd3f0672a96164dad208cd9841; Android ai/chatgpt/FIT-008-android-audit from work/expand-v4-source a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627.
+- Live Parent check: 21 refs (16 accountable refs, five Dependabot refs); all accountable Parent refs are represented by the FIT-008 branch registry. Parent main is protected by active ruleset DOOM — Protect Main (31064892).
+- Live Android check: nine refs, four merged PRs, no open PRs; no Android ref currently reports protected=true. Android main 9544e555544b7562b557a9b0a875df9bf01b1e6d is unchanged.
+- Current City health was refreshed. Failed Parent push run #53259945671 showed a newly created FIT-008 branch not yet registered on main and an old cross-repository Android ref incorrectly treated as stale; current FIT-008 branch contains task registration and repository-aware branch-audit correction. Historical push run #53224913856 passed on the same baseline SHA.
+- Failed Dependabot PR-head artifacts showed the Dependabot head/author context was missing from the first validation step. FIT-008 adds those environment variables there; exact PR-head run will prove the repair.
+- Android task branch adds CycloneDX preview-runtime dependency SBOM generation and provenance metadata, documents current feature/architecture/test anchors, and makes provider-specific execution tools optional. Exact Android PR-head build/emulator/SBOM validation remains pending.
+- No PR is merged by this task. Owner/device/external-provider work is left gated only where it genuinely requires owner decision, physical hardware or an actual separate provider.
+
+ 
+## 2027-01-02 — FIT-008 Android PR consolidation
+
+- Follow-up GitHub inspection found ten Android refs and one open FIT-008 Android integration PR after consolidation.
+- Android PR #6 was closed unmerged as superseded; its scanner, inventory, tests, CI checks and module guide were copied into Android PR #5 to avoid overlapping documentation changes.
+- Consolidated PR #5 head at observation: `0ec5372f5c430d05569fff28f12f0bb189b4577a`. Agent guard/UI inventory freshness check #53276150731 and repository layout #53276150685 passed; preview build and API35 instrumentation were running.
+- Android main remained unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`. Parent main remained `5747b7cc9dc8b0bd3f0672a96164dad208cd9841`.

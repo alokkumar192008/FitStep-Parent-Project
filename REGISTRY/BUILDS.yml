@@ -125,3 +125,133 @@ builds:
     release_approval: not_recorded
     successful_milestone: false
     notes: Exact merge-head build from work/expand-v4-source after Android PR #3 merge. APK and source archive downloaded and inspected; this is a preview/debug-compatible build, not production-signed. Emulator CI is successful, but physical-device and owner acceptance remain open.
+
+  - id: BUILD-ANDROID-V1-0-PREVIEW-20270102-04
+    product: FitStep Android
+    product_version: v1.0
+    disposition: candidate_preview
+    repository: alokkumar192008/FitStep-Android-v4
+    source_ref: refs/pull/5/merge
+    source_commit: a657bd3ab6115fc83e6256fca21a1d79d8346b1b
+    source_commit_is_current_branch_head: false
+    latest_branch_head_at_audit: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
+    commits_after_build: 0
+    post_build_diff: "PR #5 synthetic merge ref; the task branch is not yet merged into work/expand-v4-source"
+    task_id: FIT-008
+    produced_by: "GitHub Actions Build FitStep preview APK; workflow actor is not asserted as a cryptographic agent identity"
+    workflow:
+      id: 53262448728
+      name: Build FitStep preview APK
+      conclusion: success
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448728
+      created_at: "2027-01-02T06:50:20Z"
+      updated_at: "2027-01-02T06:56:54Z"
+      attempt: 1
+    artifact:
+      name: FitStep_v1.0_Preview_FIT-008-final
+      id: 18451303715
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448728/artifacts/18451303715
+      archive_sha256: 033b3d49e27d530f23e4f39dd3d68e91889bcf3aa7568f69ffdff83947c5bc99
+      size_bytes: 38653845
+      expires_at: "2027-02-01T06:56:47Z"
+    apk:
+      filename: FitStep_v1.0.apk
+      size_bytes: 15717038
+      sha256: aa9e843aa143a43b8c95cd015973b868354f4f843ff76862bc51341d09d70b76
+    sbom:
+      format: CycloneDX
+      spec_version: "1.6"
+      component_count: 80
+      gradle_plugin: org.cyclonedx.bom
+      gradle_plugin_version: "3.6.1"
+      configuration_scope: previewRuntimeClasspath
+      json_path: android/app/build/reports/cyclonedx-direct/bom.json
+      json_sha256: 9123824f8270fd74f3a44d7df009ca2f1c1262a1ca6733db80e91bcd5b7517ff
+      xml_path: android/app/build/reports/cyclonedx-direct/bom.xml
+      xml_sha256: 76b21f6da14e87aeb64df3ea78b626e24bcc14dc98473fbf5bf9ca1095a67be4
+      provenance_path: FitStep_v1.0_SBOM-Provenance.json
+      provenance_sha256: 30224eb9d70cd50309438c6973fe968f84c0bbe9fd6eff9ffb2bfb87b2f0300c
+      checksum_manifest_path: FitStep_v1.0_SBOM.sha256
+      checksum_manifest_includes: apk; sbom_json; sbom_xml; provenance
+      byte_for_byte_reproducibility: not_claimed
+      limitations: "App-module preview runtime dependencies only; excludes tests, Gradle/build tooling and separate Node/Atlas build tools; not a vulnerability scan, signed SLSA attestation, full toolchain inventory or release approval."
+    tests:
+      apk_jvm_workflow: success
+      apk_jvm_test_count: 47
+      apk_jvm_failures: 0
+      repository_layout_workflow: success
+      repository_layout_run: 53262448721
+      agent_team_configuration_guard: success
+      agent_team_configuration_run: 53262448707
+      api35_instrumentation_workflow: success
+      api35_instrumentation_run: 53262448717
+      api35_instrumentation_test_count: 15
+      physical_device_acceptance: not_performed
+    release_approval: not_recorded
+    successful_milestone: false
+    notes: "Exact PR #5 validation for head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7. Workflow ran against refs/pull/5/merge at source checkout SHA a657bd3ab6115fc83e6256fca21a1d79d8346b1b. Final artifact archive, APK, SBOM JSON/XML, provenance and checksum manifest were downloaded or inspected; all four file hashes match the manifest. CycloneDX JSON contains 80 components; XML contains 80 dependency components plus the metadata root component. Preview/debug-compatible build only; not production-signed. OPPO A9 / Android 11 device acceptance remains not performed."
+
+  - id: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
+    product: FitStep Android
+    product_version: v1.0
+    disposition: candidate_preview
+    repository: alokkumar192008/FitStep-Android-v4
+    source_ref: refs/pull/5/merge
+    source_commit: bfe1ccb3190009cfb90545d75dbd8d1f08f1f985
+    source_commit_is_current_branch_head: false
+    latest_branch_head_at_audit: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+    commits_after_build: 0
+    post_build_diff: "Synthetic PR #5 merge checkout for consolidated task head; not yet merged into work/expand-v4-source"
+    task_id: FIT-008
+    produced_by: "GitHub Actions Build FitStep preview APK; workflow actor is not asserted as a cryptographic agent identity"
+    workflow:
+      id: 53276150674
+      name: Build FitStep preview APK
+      conclusion: success
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150674
+      created_at: "2027-01-02T09:06:20Z"
+      updated_at: "2027-01-02T09:10:59Z"
+      attempt: 1
+    artifact:
+      name: FitStep_v1.0_Preview
+      id: 18457321776
+      url: https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150674/artifacts/18457321776
+      archive_sha256: 58463f288b39ed1d1b41b5e4afbb2984d8bddd17d3c8bf86fc529ea81049dbb7
+      size_bytes: 38661040
+      expires_at: "2027-02-01T09:10:54Z"
+    apk:
+      filename: FitStep_v1.0.apk
+      size_bytes: 15717041
+      sha256: 7d62ce70e408e7a1483d4642a9aa67345032a2928e98262b89899aa3ff567824
+    sbom:
+      format: CycloneDX
+      spec_version: "1.6"
+      component_count: 80
+      gradle_plugin: org.cyclonedx.bom
+      gradle_plugin_version: "3.6.1"
+      configuration_scope: previewRuntimeClasspath
+      json_path: android/app/build/reports/cyclonedx-direct/bom.json
+      json_sha256: baccdd238f1dbdc8151266b66e8b618b156e7984ed49f864c9523b5e21adbf4e
+      xml_path: android/app/build/reports/cyclonedx-direct/bom.xml
+      xml_sha256: 9310326f7b719568e0a574dea940de43f905d5e7ebe21ab1968e35a65a597738
+      provenance_path: FitStep_v1.0_SBOM-Provenance.json
+      provenance_sha256: ca904ddc4c21692d5b7b8a02d4b1e830f7ab4ac7f3207d4366201a42267ab02d
+      checksum_manifest_path: FitStep_v1.0_SBOM.sha256
+      checksum_manifest_includes: apk; sbom_json; sbom_xml; provenance
+      byte_for_byte_reproducibility: not_claimed
+      limitations: "App-module preview runtime dependencies only; excludes tests, Gradle/build tooling and separate Node/Atlas build tools; not a vulnerability scan, signed SLSA attestation, full toolchain inventory or release approval."
+    tests:
+      apk_jvm_workflow: success
+      apk_jvm_test_count: 47
+      apk_jvm_failures: 0
+      repository_layout_workflow: success
+      repository_layout_run: 53276150685
+      agent_team_configuration_guard: success
+      agent_team_configuration_run: 53276150731
+      api35_instrumentation_workflow: success
+      api35_instrumentation_run: 53276150669
+      api35_instrumentation_test_count: 15
+      physical_device_acceptance: not_performed
+    release_approval: not_recorded
+    successful_milestone: false
+    notes: "Exact PR #5 consolidated-head build at 0ec5372f5c430d05569fff28f12f0bb189b4577a. Artifact archive, APK, CycloneDX JSON/XML and provenance SHA-256 values were re-computed; all four file values matched the checksum manifest. JSON contains 80 dependency components; XML includes the 80 components and its metadata/root component. API 35 emulator instrumentation run #53276150669 passed all 15 tests on the same exact PR head. Preview/debug-compatible only; not production-signed. Physical OPPO A9 / Android 11 acceptance remains not performed."

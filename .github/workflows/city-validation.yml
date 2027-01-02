@@ -39,6 +39,9 @@ jobs:
           python scripts/library_audit.py --write-sha256 --report library-integrity-generated.json
           python scripts/library_audit.py --require-sha256 --report library-integrity.json
       - name: Validate schemas, cross-references and Markdown links
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+          GITHUB_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: python scripts/city_audit.py --report city-health.json
       - name: Reconcile live GitHub branches
         env:
