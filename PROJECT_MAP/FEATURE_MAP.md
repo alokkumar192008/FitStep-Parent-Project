@@ -7,6 +7,8 @@ Paths below are relative to the Android repository unless otherwise stated.
 
 This map is a navigation and traceability index, not proof of complete product acceptance. The more detailed module/data-flow/test inventory is in the private Android repository at docs/ARCHITECTURE_FEATURE_INVENTORY.md. Feature requirements remain controlled by the original FTDOC-046 and the preserved Library source records.
 
+The machine-readable REGISTRY/FEATURES.yml currently indexes 17 feature areas against the inspected Android development source. All are intentionally marked inventory_status: in_progress until requirement-level acceptance is evidenced; an empty test_paths list means no dedicated named regression test was located, not that the feature has passed. The feature registry is a source-navigation aid and must not be used as a release acceptance claim.
+
 ## Feature areas
 
 | Area | Main source paths | Regression-test anchors | Status / acceptance |
