@@ -143,3 +143,14 @@ Previously successful checkpoints #53213688575/#53213686344, #53213441004/#53213
 - Preserved the rejected Copilot attempt as abandoned/non-compliant. Updated the Manager worker handover and task/branch/agent records for accepted/merged state.
 - Opened final closeout work on `ai/chatgpt/FIT-005-closeout`, based on exact main SHA `ed07aa0ddda727611b9e0583dc8691cd9100890a`. PR #21 is the owner merge gate and uses `Closes #12`; issue closure occurs only upon owner merge.
 - FIT-004 remains an owner-only security-activation blocker; FIT-006 follows FIT-005.
+
+## 2027-01-02 — FIT-008 City-wide completion programme (active, PRs pending)
+
+- Registered FIT-008 as Parent issue #27; created and registered separate Parent and Android task branches from exact Parent main and Android development base SHAs. No main branch was modified.
+- Reconciled FIT-004 PR #25 and FIT-006 PR #26 closeout branch records as merged; corrected Constitution adoption status metadata without changing its laws.
+- Replaced stale current-status and planned-work records with verified FIT-001–FIT-007 completion state, current Parent/Android refs, ruleset facts, open dependency PRs and genuine remaining owner/device/provider gates.
+- Refreshed Parent README activation wording, City health report, repository/architecture/feature maps and master index.
+- Identified two CI defects using failed workflow artifacts: FIT-008's new Parent task branch was not yet registered on main during an interim main push audit, and Dependabot PR identity variables were missing from the first audit step. Added repository-aware cross-repository branch reconciliation plus regression test and passed PR author/head environment into the initial audit step. Exact FIT-008 PR validation remains pending.
+- Reviewed Dependabot PR #7–#11 patches: action and Python dependency bumps are isolated; their prior validation runs failed on missing workflow PR identity context, not on changed runtime dependencies. Rerun after the FIT-008 workflow correction merges; owner decides merges.
+- On Android FIT-008 branch, added CycloneDX 3.6.1 preview runtime SBOM generation and artifact hash/provenance sidecar, corrected JSON newline output, added SBOM instructions and current-source architecture/feature/test traceability, and made Antigravity optional in provider-neutral contributor/AI onboarding.
+- Protected Atlas/Nutrition, Room schema, backup/restore, user data and Android main were not changed. No PRs have been merged by the FIT-008 worker. Physical-device acceptance, Android Administration protection, legal/licensing/signing and genuine external-provider participation remain owner-/external-dependent.
