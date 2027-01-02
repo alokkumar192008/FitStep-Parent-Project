@@ -1,62 +1,69 @@
 # Feature map and protection status
 
-This map identifies protected areas known from the project owner's instructions and links their exact current source/test locations. Paths are relative to the private Android repository `alokkumar192008/FitStep-Android-v4`, source head `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`.
+**Android source of truth:** private repository alokkumar192008/FitStep-Android-v4.  
+**Source baseline inspected:** work/expand-v4-source at a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627 (2027-01-02).  
+**Android main:** 9544e555544b7562b557a9b0a875df9bf01b1e6d.  
+Paths below are relative to the Android repository unless otherwise stated.
 
-| Feature ID | Area | Protection | Inventory status | Source of truth |
-|---|---|---|---|---|
-| FIT-FEAT-ATLAS | Anatomy Atlas | Protected: no silent removal, replacement or behavior regression | In progress; source/model/test locations mapped | Android repository and FTDOC-046 |
-| FIT-FEAT-NUTRITION | Nutrition | Protected: preserve existing nutrition data and functionality | In progress; source/data/test locations mapped | Android repository and FTDOC-046 |
+This map is a navigation and traceability index, not proof of complete product acceptance. The more detailed module/data-flow/test inventory is in the private Android repository at docs/ARCHITECTURE_FEATURE_INVENTORY.md. Feature requirements remain controlled by the original FTDOC-046 and the preserved Library source records.
 
-## Rules
+## Feature areas
 
-Before changing any feature, inspect its original requirements, implementation, data ownership, dependencies, UI, tests, known issues and prior decisions. The paths below are navigation records, not permission to modify protected areas.
+| Area | Main source paths | Regression-test anchors | Status / acceptance |
+|---|---|---|---|
+| Home / navigation / accessibility | android/app/src/main/assets/index.html; android/app/src/main/assets/design/tokens.css; android/app/src/main/java/com/fitstep/app/MainActivity.kt | HomeAccessibilityBaselineTest | Scoped Home accessibility baseline merged; no whole-app WCAG or physical TalkBack certification |
+| Profile / measurements / goals | android/app/src/main/java/com/fitstep/app/modules/profile/; android/app/src/main/java/com/fitstep/app/core/database/ | Profile and shared database tests | Room-backed; confirm requirements and test coverage before further changes |
+| Activity / step counter | android/app/src/main/java/com/fitstep/app/modules/activity/ | StepAndCalorieDeduplicationTest; DateTimeConventionsTest | Sensor continuity, OEM background behavior and device acceptance remain open |
+| Running / GPS | android/app/src/main/java/com/fitstep/app/modules/running/ | RunningGpsFilterAndGapTest; StaminaAndPaceTest | GPS gaps/filter logic tested; permissions/process death/battery/device acceptance remain open |
+| Sleep | android/app/src/main/java/com/fitstep/app/modules/sleep/ | SleepNapsAndInactivityTest | Inactivity estimator is an estimate; false-positive/battery acceptance remains open |
+| Hydration | android/app/src/main/java/com/fitstep/app/modules/hydration/ | HydrationGoalAndBridgeSecurityTest | Reminder timing/notification permissions require device validation |
+| Nutrition | android/app/src/main/java/com/fitstep/app/modules/nutrition/ | NutritionCatalogStructureTest; ProfileMealSuggestionTest | **Protected**. Seeded values are unverified estimates; data rights and source attribution require owner/legal decision |
+| Anatomy Atlas | anatomy-source/fitstep-anatomy/; android/app/src/main/java/com/fitstep/app/modules/anatomy/ | AnatomyAtlasFullscreenLayoutTest; AnatomyAtlasOfflinePackagingTest | **Protected**. Five maintained source files and two models were preserved through the v1.0 move; physical render acceptance remains open |
+| Analytics | android/app/src/main/java/com/fitstep/app/modules/analytics/ | AnalyticsAggregateTotalsTest | Derive from canonical repositories/DAOs; avoid duplicate persistent totals |
+| Achievements / challenges | android/app/src/main/java/com/fitstep/app/modules/achievements/ | Domain and repository tests | Existing code mapped; full original requirement acceptance remains in progress |
+| Social | android/app/src/main/java/com/fitstep/app/modules/social/ | SocialPrivacyAndChallengesTest | Local-first/local-only until backend, consent, privacy and owner decisions |
+| Feedback | android/app/src/main/java/com/fitstep/app/modules/feedback/ | Bridge/security and repository tests | Local-first/local-only; online service not asserted |
+| Strength catalogue | android/app/src/main/java/com/fitstep/app/modules/strength/domain/StrengthWorkoutCatalog.kt | StrengthWorkoutCatalogTest | Catalogue exists; full dedicated strength-plan feature remains a product gap |
+| Backup / restore | android/app/src/main/java/com/fitstep/app/core/backup/ | Backup/restore instrumentation and integrity tests | Explicit table allowlist and encrypted backup snapshots; live Room database encryption at rest is open |
+| Legacy migration | android/app/src/main/java/com/fitstep/app/core/migration/LegacyV26Migrator.kt | Migration instrumentation and preservation tests | Preserve IDs, timestamps, provenance and demo flags; recovery/device matrix still required |
+| App security / lock | android/app/src/main/java/com/fitstep/app/core/security/; Android manifest | App-lock and bridge security tests | PIN/biometric lock and bridge policy are mapped; threat-model and Room encryption work require separate approval |
+| Notifications / boot recovery | android/app/src/main/java/com/fitstep/app/ and modules/*/service/ | Service/notification instrumentation | Physical reboot, permission, process restart and OEM background behavior remain open |
 
-## FIT-003 — Anatomy Atlas exact inventory
+## Protected feature rules
 
-Maintained Atlas source:
-- `anatomy-source/fitstep-anatomy/ATTRIBUTION.md`
-- `anatomy-source/fitstep-anatomy/index.html`
-- `anatomy-source/fitstep-anatomy/viewer.js`
-- `anatomy-source/fitstep-anatomy/models/muscular.glb`
-- `anatomy-source/fitstep-anatomy/models/skeletal.glb`
+### Anatomy Atlas
 
-Android integration/configuration:
-- `android/app/src/main/java/com/fitstep/app/modules/anatomy/contracts/AnatomyAtlasConfig.kt`
-- The config identifies the app-intercepted offline URL `https://fitstep-atlas.local/assets/fitstep-anatomy/index.html`; it is not a public internet server.
-- The build workflow bundles the maintained viewer and both GLB model files into the APK. The v1.0 preview artifact was inspected and contains the viewer and both model assets.
+Maintained source:
+- anatomy-source/fitstep-anatomy/ATTRIBUTION.md
+- anatomy-source/fitstep-anatomy/index.html
+- anatomy-source/fitstep-anatomy/viewer.js
+- anatomy-source/fitstep-anatomy/models/muscular.glb
+- anatomy-source/fitstep-anatomy/models/skeletal.glb
 
-Regression tests:
-- `android/app/src/test/java/com/fitstep/app/AnatomyAtlasFullscreenLayoutTest.kt`
-- `android/app/src/test/java/com/fitstep/app/AnatomyAtlasOfflinePackagingTest.kt`
+Android config: android/app/src/main/java/com/fitstep/app/modules/anatomy/contracts/AnatomyAtlasConfig.kt. Regression tests: AnatomyAtlasFullscreenLayoutTest and AnatomyAtlasOfflinePackagingTest.
 
-Preservation evidence:
-- FIT-002 records the two protected model pointers as FTDOC-048 (muscular.glb) and FTDOC-049 (skeletal.glb), with exact private-source SHA-1/size/SHA-256.
-- The v1.0 reorganisation moved all five Atlas source files; all five original source blob IDs were identical at the new paths. Both model bytes remain unchanged.
-- Current configuration records one standard adult base model only. There is no male/female model selector; do not imply one exists or invent a variant.
-- Physical OPPO A9 / Android 11 acceptance remains unperformed for the current v1.0 candidate.
+FIT-003 records exact original model blob IDs/SHA-256 and confirms all five Atlas source blobs were preserved through the v1.0 layout move. There is one standard adult base model; no sex-specific variant selector is evidenced. Do not change models/viewer/dictionaries/fullscreen/offline packaging without exact requirement review and explicit authorization.
 
-## FIT-003 — Nutrition exact inventory
+### Nutrition
 
-Kotlin data and domain files:
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/IndianFoodCatalogSeed.kt`
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionDao.kt`
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionEntities.kt`
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/data/NutritionRepository.kt`
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/NutritionEngine.kt`
-- `android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/ProfileMealSuggestion.kt`
+Core paths:
+- android/app/src/main/java/com/fitstep/app/modules/nutrition/data/IndianFoodCatalogSeed.kt
+- NutritionDao.kt, NutritionEntities.kt, NutritionRepository.kt
+- android/app/src/main/java/com/fitstep/app/modules/nutrition/domain/NutritionEngine.kt
+- ProfileMealSuggestion.kt
 
-Regression tests:
-- `android/app/src/test/java/com/fitstep/app/NutritionCatalogStructureTest.kt`
-- `android/app/src/test/java/com/fitstep/app/ProfileMealSuggestionTest.kt`
+Regression tests: NutritionCatalogStructureTest and ProfileMealSuggestionTest.
 
-Preservation and data quality:
-- The v1.0 reorganisation moved all six Nutrition source files; all six original source blob IDs were identical at the new paths. No Nutrition content, data, tests or UI were changed in FIT-003.
-- The current seed catalogue values are marked unverified estimates. Do not present them as laboratory-verified nutrients.
-- FTDOC-008 records the IFCT 2017 copyright/licensing limitation; do not electronically reproduce that dataset in the app without written permission/licensing.
-- Keep feature inventory status `in_progress` until original requirements, full data lineage, tests and acceptance gaps are reviewed.
+FIT-003 confirms six Nutrition source files were preserved through the v1.0 layout move. Seed values are explicitly unverified estimates. Do not reproduce IFCT 2017 data without written rights/licensing; no Nutrition source/data/calculation changes are authorized in FIT-008.
 
-## FIT-002 source links and protection
+## Shared architecture boundaries
 
-- Anatomy Atlas requirement context: original master handoff (FTDOC-046), derived master specification implementation audit (FTDOC-008), architecture/feature inventory (FTDOC-007), and distinct source-attribution records (FTDOC-016 and FTDOC-045).
-- Nutrition requirement context: FTDOC-046, FTDOC-008, nutrition import format (FTDOC-022), and integration register (FTDOC-021).
-- FTDOC-008 is a derived interpretation, not the controlling source. Where it conflicts with FTDOC-046, preserve the discrepancy and escalate for owner decision.
+- Room database: FitStepDatabase.kt; schema version 3; explicit migrations 1→2 and 2→3. New entities require coordinated backup/restore treatment and tests.
+- Secure native bridge: AndroidX WebMessageListener; exact origin/main-frame allowlist in BridgeOriginPolicy.kt and BridgeWebMessageRegistrar.kt. Atlas runs on a separate origin, not trusted for native commands.
+- Application composition: FitStepApplication.kt; Activity/WebView host: MainActivity.kt.
+- Original requirements: Library FTDOC-046 controls; FTDOC-008 is a derived interpretation and cannot silently override it.
+- Build and app data remain private in FitStep-Android-v4; Parent Project stores source pointers, not copied private app code or binaries.
+
+## Open product-level acceptance
+
+Physical OPPO A9 / Android 11 validation, broader device/OS matrix, whole-app accessibility/TalkBack, production signing, database encryption at rest, Nutrition verification/licensing, online backend contracts and full release QA remain open. Emulator CI and source maps are not substitutes for these acceptance gates.
