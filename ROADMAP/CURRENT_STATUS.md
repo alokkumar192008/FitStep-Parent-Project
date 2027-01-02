@@ -21,7 +21,7 @@
 
 - Parent main is protected by active ruleset DOOM — Protect Main, ID 31064892. GitHub reports the branch protected. The ruleset requires PR merges, one approval, Code Owner review, latest-push approval, conversation resolution and the required City validation check; it prevents deletion/force-push. Admin bypass is PR-only.
 - The Parent branch API currently reports 21 refs: 16 accountable refs plus five Dependabot refs. All 16 accountable refs are registered; no unregistered or stale Parent refs were found in this snapshot.
-- Five Parent dependency PRs remain open: #7 upload-artifact, #8 setup-python, #9 checkout, #10 PyYAML and #11 jsonschema. These need patch/check review and owner merge; no merge is performed by FIT-008.
+- Five Parent dependency PRs remain open: #7 upload-artifact, #8 setup-python, #9 checkout, #10 PyYAML and #11 jsonschema. Their patches are isolated dependency bumps, but all five current validation attempts fail in the initial audit because the workflow omitted GITHUB_HEAD_REF/GITHUB_PR_AUTHOR from that step. FIT-008 adds those environment inputs; the owner should merge the correction, then the bot PRs must be revalidated before merge. No bot PR is merged by FIT-008.
 - Parent issue #27 is open for FIT-008. No other open Parent issues were observed.
 - Android currently has nine refs and no branch reports protected=true. Android main and work/expand-v4-source are both unprotected according to the branch API. The nine refs and their PR/task classifications are recorded in the current Android audit/health report.
 - Android PRs #1–#4 are merged; no open Android PRs were observed.
