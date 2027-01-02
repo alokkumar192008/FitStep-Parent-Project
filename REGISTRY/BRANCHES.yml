@@ -328,10 +328,10 @@ branches:
     parent_branch_id: null
     target_ref: main
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 28
+    status: in_review
     protection_status: ruleset_verified_2027-01-02
-    notes: Parent task branch created from exact protected-main base. No direct main edits; owner review and merge required.
+    notes: Parent task branch created from exact protected-main base. No direct main edits; owner review and merge required. Parent main PR #28 is open; no merge performed.
   - id: BR-ANDROID-FIT-008
     name: ai/chatgpt/FIT-008-android-audit
     branch_type: task
@@ -347,7 +347,7 @@ branches:
     parent_branch_id: BR-PARENT-FIT-008
     target_ref: work/expand-v4-source
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 5
+    status: in_review
     protection_status: unprotected_verified_2027-01-02
     notes: Cross-repository task branch created from exact Android development HEAD. Android main must remain untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; no app data, Atlas, Nutrition, Room schema or backup behavior changes are authorized.
