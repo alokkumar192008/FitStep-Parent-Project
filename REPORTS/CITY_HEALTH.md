@@ -1,58 +1,90 @@
-# City health report
+# City health report — FIT-008 current-state audit
 
-**Snapshot date:** 2027-01-02  
-**Status:** FIT-003 review PR #6 is open/non-draft/mergeable. Current reviewed head passed Parent City validation run #53199085279.
+**Observation date:** 2027-01-02 (UTC)  
+**Parent main:** 5747b7cc9dc8b0bd3f0672a96164dad208cd9841 (FIT-008 is a review branch; no changes are on main yet).  
+**Android main:** 9544e555544b7562b557a9b0a875df9bf01b1e6d (unchanged).  
+**Android development:** work/expand-v4-source at a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627 (FIT-008 base).  
+**FIT-008:** Parent issue #27; separate Parent and Android task branches.
 
-## Current live branch inventory
+## Health summary
 
-| Metric | Current result | What it proves |
+- Parent City governance foundation and FIT-001–FIT-007 closeouts are integrated.
+- Parent main is protected by active ruleset DOOM — Protect Main (ID 31064892).
+- The Parent live branch inventory contains 21 refs: 16 accountable refs plus five Dependabot automation refs. All 16 accountable refs were matched to Parent branch records at the time of this audit.
+- The Parent workflow's base-commit push run #53224913856 passed. A subsequent run #53259945671 failed only in live branch reconciliation because the newly created FIT-008 Parent task branch had not yet been registered on Parent main, and the FIT-006 Android task branch was incorrectly counted as a stale Parent branch. The other validation steps passed; the audit artifact recorded 158/158 Markdown links, six schemas, and build digest-format coverage 100%. FIT-008 registers its branch and adds repository-aware reconciliation. The exact FIT-008 PR-head run is the acceptance evidence for the correction; until it runs, this repair remains pending.
+- Android has nine branch refs and four merged PRs; no open Android PRs were observed. All nine refs currently report protected=false, including Android main and work/expand-v4-source. This is separate from Parent's verified ruleset.
+- Five Parent Dependabot PRs (#7–#11) remain open and need patch/check review. They are not part of the FIT-008 changes.
+- The weekly City validation schedule is already present. It reports drift and uploads an artifact; it does not silently repair governance records.
+
+## Parent Project branch and ruleset status
+
+| Check | Observed | Interpretation |
 |---|---:|---|
-| Registered Parent branches | 4/4 | Live Parent refs observed: main, FIT-001, FIT-002 and FIT-003; all are present in REGISTRY/BRANCHES.yml |
-| Android branches | 7 | All live Android refs are inventoried in REPORTS/ANDROID_REPOSITORY_AUDIT.md; includes one isolated spec-extraction helper |
-| Android protected branches | 0/7 | GitHub reports protected=false for each observed Android branch |
-| Parent protected branches | 0/4 | GitHub reports protected=false for each observed Parent branch |
+| Live Parent branches | 21 | Includes five Dependabot refs |
+| Accountable Parent branches | 16 | Excludes only Dependabot automation refs |
+| Accountable refs registered | 16/16 | No missing or stale Parent branch records in the FIT-008 audit calculation |
+| Main protected | true | GitHub branches API reports protected |
+| Ruleset | DOOM — Protect Main / 31064892 | Active |
+| Required PR approval | 1 | Plus Code Owner review and latest-push approval |
+| Conversation resolution | required | Confirmed by ruleset API |
+| Required check | FitStep City validation | Strict status check |
+| Force-push / deletion | blocked | Ruleset rules present |
+| Admin bypass | PR-only | No direct push bypass |
 
-## FIT-003 current-head validation
+Owner-provided screenshots also showed Dependency Graph, Dependabot alerts/security updates, malware alerts, Secret Protection and push protection enabled. The connected GitHub reader cannot inspect all Administration security endpoints, so those toggles remain screenshot-supported, not API-verified.
 
-[Parent City validation run #53199085279](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53199085279) passed on PR #6 head `f667574f6b37e587c2bf2b94c95cb2fb920b5404`.
+## Android repository status
 
-| Metric | Result | Interpretation |
-|---|---:|---|
-| Registry/schema integrity | 6/6 | All six structured registry files validated against schemas |
-| Markdown local links | 143/143 | All local Markdown links in the checked branch resolved |
-| City audit unit tests | 14/14 | All governance/Library audit tests passed |
-| Library manifest records | 49 | 45 exact Markdown snapshots + four private binary source pointers |
-| Source snapshots | 45/45 | CI recomputed SHA-256 from stored snapshot bytes (and checked source Git blob identity) |
-| Private binary pointers | 4 | Pointer digests/format are validated; private raw bytes are not in public Git |
-| External Library asset digest records | 24/24 | CI validates ledger entries and duplicate grouping; original external bytes are not in public Git |
-| Live Parent branch reconciliation | 4/4 | All live refs registered; no stale or unregistered branches |
-| External exact duplicate groups | 4 | Exact duplicates remain retained; no copies deleted |
+Nine live refs were observed:
 
-## Android v1.0 build integrity
+| Branch | Head SHA | Protected |
+|---|---|---:|
+| agent-team/bootstrap | 8b7afe6d203a1fc2812e6f2e058966056f241ef9 | false |
+| agent-team/hybrid-control-plane | c2dc0ee695773ce69072478ab2efd6805a0d48b2 | false |
+| ai/chatgpt/FIT-003-spec-review | f62a4f264e72808d7e0ef9f0e4c9f08b041cb962 | false |
+| ai/chatgpt/FIT-006-home-accessibility | 8483509879d8ddbe155b448cb040b3d04f4543f6 | false |
+| ai/chatgpt/FIT-008-android-audit | c4e681cd536138ed1089d2f9d89e1a334d31e227 | false |
+| chore/clean-repository-versioning | aa8c210a90d8ebfaf5b83f32f5772951807a15de | false |
+| feature/fitstep-preview-ui-fix | 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c | false |
+| main | 9544e555544b7562b557a9b0a875df9bf01b1e6d | false |
+| work/expand-v4-source | a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627 | false |
 
-- Candidate source commit: `aa8c210a90d8ebfaf5b83f32f5772951807a15de`.
-- Merged development head: `48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42`; Android main remains unchanged.
-- Merge-head Build run #53197573626 passed and generated artifact #18425545939.
-- APK: 15,716,860 bytes; SHA-256 `512b4f56e8a9067a706b5f660b2c13bfccc468b4f1cf2d8e956d6588f5324c76`.
-- Merge-head API35 run #53197573659 passed 15/15 emulator instrumentation tests.
-- v1.0 remains a preview candidate, not a production-signed release or successful feature milestone.
+Android PRs #1–#4 are merged into work/expand-v4-source; no open Android PRs were found. Android main has not been merged into or otherwise modified by FIT-008. The standalone feature/fitstep-preview-ui-fix branch has no verified PR/task association. It is preserved and requires owner attribution before it can be safely adopted or closed.
 
-## Interpretation rules
+## Parent pull requests awaiting disposition
 
-- Report numerator and denominator. Do not display 100% when the denominator is zero; use N/A.
-- A successful CI check does not mean the human governance review or GitHub branch protection is active.
-- Snapshot hashes are recomputed from bytes stored in Parent. Private-pointer and external Library hashes were calculated from original bytes during FIT-002; Parent CI validates ledger fields because it cannot access those private/external bytes.
-- A branch with unknown owner/task remains unclassified, not implicitly registered because its name exists.
-- Reviews and stale counts use UTC timestamps from GitHub where available.
+| PR | Change | State |
+|---|---|---|
+| #7 | actions/upload-artifact v4 → v7 | Open Dependabot PR |
+| #8 | actions/setup-python v5 → v7 | Open Dependabot PR |
+| #9 | actions/checkout v4 → v7 | Open Dependabot PR |
+| #10 | PyYAML 6.0.2 → 6.0.5 | Open Dependabot PR |
+| #11 | jsonschema 4.23.0 → 4.26.0 | Open Dependabot PR |
 
-## Current known risks and owner controls
+These five PRs must be reviewed against their complete patches and exact-head checks before the owner decides to merge them. Their presence is not evidence of a broken project.
 
-1. Parent repo is public. The owner still owns the public-disclosure decision for its 45 historical source snapshots.
-2. No repository license has been selected. Do not describe this repository as open source until the owner decides and records it.
-3. Parent and Android branches are currently unprotected; FIT-004 tracks owner-controlled ruleset activation.
-4. GitHub secret-scanning and push-protection settings could not be verified with the current integration permissions.
-5. Android physical-device acceptance is not evidenced for the v1.0 candidate.
-6. Nutrition values are unverified; IFCT source use is blocked on licensing/permission.
-7. Anatomy Atlas has one packaged standard adult base model; no alternative variants are evidenced.
-8. Formal accessibility, Room database encryption at rest, production signing, supported-device matrix and full release QA remain open.
-9. AI names are self-declared; GitHub actor/signature evidence must remain separate.
+## Build, release and product acceptance
+
+- Android v1.0 remains a preview/debug-compatible candidate, not a production-signed release or successful feature milestone.
+- Historical API 35 emulator CI is tied to the source SHA tested by each run; it does not prove physical OPPO A9 / Android 11 acceptance.
+- FIT-006 is a scoped Home accessibility baseline, not a whole-app WCAG audit or physical TalkBack certification.
+- Room database encryption at rest remains open. Encrypted backup snapshots do not encrypt the live Room database.
+- Nutrition values are unverified estimates; source rights, attribution and IFCT reuse/licensing remain unresolved.
+- Social/Feedback are local-first/local-only until backend, consent, privacy and ownership decisions are made.
+- Production signing, release approval, supported-device matrix, full release QA and a successful version milestone remain open.
+- FIT-008 adds a CycloneDX preview-runtime dependency SBOM and provenance sidecar. Generation and exact artifact hashes are not marked verified until the Android FIT-008 PR-head CI succeeds.
+
+## Current automation and limitations
+
+- .github/workflows/city-validation.yml already runs weekly and on pushes/PRs, validates registries/schemas/links, reconciles live branches and uploads machine-readable reports.
+- Scheduled health reporting is therefore implemented. Automatic mutation or “repair” is not; that would undermine the non-silent-mutation law and should remain PR-based.
+- GitHub API cannot reveal uncommitted workstation-only files. Owner-side local state remains unknown until separately inspected.
+- This report is a point-in-time snapshot. The current CI run, branch inventory and PR state should be rechecked before merge.
+
+## Priority residual work
+
+1. Pass exact-head Parent and Android FIT-008 CI; reconcile the latest Health artifact.
+2. Finish review of Parent Dependabot PRs #7–#11; owner decides their merge.
+3. Complete physical OPPO A9 / Android 11 test matrix and broader accessibility/device QA.
+4. Obtain owner decisions for Android branch protection, project license, organization/team ownership, production signing, database encryption design, Nutrition data rights and online backend activation.
+5. Run a genuine cross-provider task only when an external provider actually participates. Provider-specific runtimes remain optional.
