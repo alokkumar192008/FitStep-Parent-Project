@@ -464,7 +464,7 @@ tasks:
       - Correct factual drift in current status, planned/completed roadmaps, constitution status metadata, health report, maps, changelog and handovers without amending constitutional laws.
       - Complete current-head Android architecture, module/dependency/data-flow, offline/network, security-boundary and feature-to-code/test inventories.
       - Reconcile original requirements to current source/tests without modifying protected Anatomy Atlas or Nutrition behavior, data or assets.
-      - Add reproducible CycloneDX SBOM generation and validation with exact source/provenance records.
+      - Add CycloneDX SBOM generation and validation with exact source, artifact hashes and workflow-run provenance; record timestamp/serial-number limitations.
       - Improve deterministic City health/drift checks and platform-neutral onboarding/adapter guidance without depending on one AI runtime.
       - Review existing Dependabot PRs for scope, status checks and compatibility without merging.
       - Prepare dependency-ordered residual tasks for physical-device acceptance, owner decisions, licensing, signing, security design and genuine external-provider participation.
@@ -491,7 +491,7 @@ tasks:
       - Stale records are corrected with exact SHAs, workflow IDs and observation dates.
       - Architecture and feature maps cover the exact Android development head and identify unknowns rather than guessing.
       - Requirement-to-code/test traceability is complete for inspected requirement groups or explicitly marks unresolved source decisions.
-      - CycloneDX SBOM is generated reproducibly and its scope/provenance limitations are documented.
+      - CycloneDX preview runtime SBOM is generated, non-empty and valid in exact-head CI; artifact hashes and source/run provenance are recorded, with output reproducibility limitations disclosed.
       - Deterministic City audit and relevant Android CI pass on exact PR heads.
       - All safe work is delivered in reviewable PRs; no merge is performed by the agent.
       - Remaining owner/device/external-provider-dependent work has exact prerequisites, steps, evidence requirements and responsible decision-maker.
@@ -503,4 +503,9 @@ tasks:
       parent_branch: ai/chatgpt/FIT-008-city-completion
       android_branch: ai/chatgpt/FIT-008-android-audit
       android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
+      parent_pr: 28
+      parent_pr_head_sha: a8285106a1f49c8cea55efdeee5de87056b2638b
+      android_pr: 5
+      android_pr_head_sha: 28361078c66fca8a7be184b568583e0579919e1d
+      android_pr_latest_branch_sha: a274a3e506959bf3ea09c61821bac56d304eed4d
     created_on: "2027-01-02"
