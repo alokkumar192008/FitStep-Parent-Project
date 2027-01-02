@@ -376,7 +376,7 @@ branches:
   - id: BR-ANDROID-PREVIEW-UI-FIX-LEGACY
     name: feature/fitstep-preview-ui-fix
     branch_type: experiment
-    purpose: Historical owner-authored preview UI patch workflow and source-transform experiment; awaiting owner disposition
+    purpose: Historical owner-authored preview UI patch workflow and source-transform experiment; owner disposition pending
     created_on: "2026-12-27"
     parent_task_id: null
     task_id: null
@@ -389,6 +389,7 @@ branches:
     target_ref: null
     target_version: null
     pull_request: null
-    status: blocked
+    status: abandoned
+    compliance_status: non_compliant
     protection_status: unprotected_verified_2027-01-02
-    notes: Latest inspected branch commit 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c is attributed by GitHub commit metadata to repository owner Alok Kumar (2026-12-27) and adds a standalone workflow plus Python patch/test scripts that modify files extracted from FitStep_v4.zip. No associated PR was returned. Compared with current work/expand-v4-source head a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627, the branch is diverged (3 commits ahead, 160 behind); its unique current diff comprises only the workflow, patch script and its tests. It is not merged or adopted. Preserve unchanged until owner decides whether to archive, retain or reopen as a scoped follow-up.
+    notes: Legacy branch predates current contributor/task branch naming rules. Abandoned denotes inactive historical work only; the Git branch is retained unchanged, not deleted or archived. Latest inspected branch commit 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c is attributed by GitHub commit metadata to repository owner Alok Kumar (2026-12-27) and adds a standalone workflow plus Python patch/test scripts that modify files extracted from FitStep_v4.zip. No associated PR was returned. Compared with current work/expand-v4-source head a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627, the branch is diverged (3 commits ahead, 160 behind); its unique current diff comprises only the workflow, patch script and its tests. It is not merged or adopted. Owner may later choose whether to retain, archive, or create a scoped follow-up after reviewing these files.
