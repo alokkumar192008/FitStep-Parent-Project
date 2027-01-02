@@ -285,6 +285,25 @@ branches:
     target_ref: work/expand-v4-source
     target_version: null
     pull_request: 4
-    status: in_review
+    status: merged
     protection_status: unprotected_verified_2027-01-02
-    notes: Android PR #4 targets work/expand-v4-source and is linked to Parent FIT-006 issue #23. Exact branch base SHA 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; implementation head 8483509879d8ddbe155b448cb040b3d04f4543f6. Build/JVM and preview APK run #53221522243, API 35 instrumentation run #53221522242, and layout run #53221522887 all passed on the exact head.
+    notes: Owner merged Android PR #4 into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74. Exact PR-head build/JVM and preview APK run #53221522243, API 35 instrumentation run #53221522242, and layout run #53221522887 passed on 8483509879d8ddbe155b448cb040b3d04f4543f6. Android main remained unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d.
+  - id: BR-PARENT-FIT-006-CLOSEOUT
+    name: ai/chatgpt/FIT-006-closeout
+    branch_type: task
+    purpose: Record owner merge of Android FIT-006 accessibility PR and close out governance evidence
+    created_on: "2027-01-02"
+    parent_task_id: FIT-006
+    task_id: FIT-006
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Parent-Project
+    base_ref: main
+    base_commit: 777a114e52d876149b3b015bb9578ec0f185ecd5
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: in_review
+    protection_status: ruleset_verified_2027-01-02
+    notes: Documentation-only closeout branch records owner merge of Android PR #4 at 71f11df76b6955a6438c0530157f6c660bd21a74 into work/expand-v4-source; Android main remained unchanged.
