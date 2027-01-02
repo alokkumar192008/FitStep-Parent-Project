@@ -377,7 +377,6 @@ branches:
     pull_request: 29
     status: in_review
     protection_status: ruleset_verified_2027-01-02
-    observed_head_sha: e254a18daba864cd1bb226a1f23a572924d74144
     notes: Follow-up PR #29 records the owner merges of Parent PR #28 and Android PR #5, post-merge Android preview/emulator validation, refreshed Dependabot checks and remaining acceptance gates. Documentation/registry-only scope; no app source or constitutional law changes.
 
   - id: BR-ANDROID-FIT-008-UI
