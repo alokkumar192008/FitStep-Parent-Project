@@ -54,7 +54,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Upload city audit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fitstep-city-audit-${{ github.run_id }}
           path: |
