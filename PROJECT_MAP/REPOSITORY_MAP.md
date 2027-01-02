@@ -51,6 +51,6 @@ Cross-repository tasks must state which repository owns each file and which comm
 ## FIT-008 post-merge observation — 2027-01-02 (UTC)
 
 - Parent PR #28 is merged at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; Parent main push City validation #53278781982 passed.
-- Android PR #5 is merged at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source`. The post-merge preview build #53278826494 passed on that exact commit and produced inspected APK/SBOM/provenance files. Android merge-commit instrumentation #53278826607 was still running at this observation. Android main remains unchanged.
+- Android PR #5 is merged at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source`. The post-merge preview build #53278826494 passed on that exact commit and produced inspected APK/SBOM/provenance files. Android merge-commit instrumentation #53278826607 passed all 15 API 35 tests. Android main remains unchanged.
 - Parent PRs #7–#11 are the remaining open dependency updates. All five refreshed exact-head City validation runs passed; none is auto-approved or merged.
 - FitStep City FIT-008 remains in progress because device, legal, security, signing, branch-protection, backend/privacy and genuine external-provider acceptance tasks remain open.
