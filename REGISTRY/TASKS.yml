@@ -524,5 +524,23 @@ tasks:
       android_jvm_failures: 0
       android_api35_tests: 15
       android_pr_merge_base_commit: a657bd3ab6115fc83e6256fca21a1d79d8346b1b
-      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-04
+      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
+      android_preview_artifact_id: 18457321776
+      android_build_run: 53276150674
+      android_instrumentation_run: 53276150669
+      android_layout_run: 53276150685
+      android_agent_guard_run: 53276150731
+      android_preview_source_checkout_sha: bfe1ccb3190009cfb90545d75dbd8d1f08f1f985
+      android_archive_sha256: 58463f288b39ed1d1b41b5e4afbb2984d8bddd17d3c8bf86fc529ea81049dbb7
+      android_apk_sha256: 7d62ce70e408e7a1483d4642a9aa67345032a2928e98262b89899aa3ff567824
+      android_sbom_json_sha256: baccdd238f1dbdc8151266b66e8b618b156e7984ed49f864c9523b5e21adbf4e
+      android_sbom_xml_sha256: 9310326f7b719568e0a574dea940de43f905d5e7ebe21ab1968e35a65a597738
+      android_sbom_provenance_sha256: ca904ddc4c21692d5b7b8a02d4b1e830f7ab4ac7f3207d4366201a42267ab02d
+      android_ui_inventory_ids: 163
+      android_ui_inventory_unique_ids: 163
+      android_ui_inventory_duplicate_ids: 0
+      android_ui_inline_event_attribute_count: 97
+      android_ui_add_event_listener_count: 6
+      android_ui_browser_storage_access_count: 4
+      android_pr6_state: closed_superseded
     created_on: "2027-01-02"
