@@ -464,7 +464,7 @@ tasks:
       - Correct factual drift in current status, planned/completed roadmaps, constitution status metadata, health report, maps, changelog and handovers without amending constitutional laws.
       - Complete current-head Android architecture, module/dependency/data-flow, offline/network, security-boundary and feature-to-code/test inventories.
       - Reconcile original requirements to current source/tests without modifying protected Anatomy Atlas or Nutrition behavior, data or assets.
-      - Add CycloneDX SBOM generation and validation with exact source, artifact hashes and workflow-run provenance; record timestamp/serial-number limitations.
+      - Add CycloneDX preview-runtime SBOM generation/validation, final APK + SBOM hash manifest, and source/run provenance; record timestamp/serial-number limitations.
       - Improve deterministic City health/drift checks and platform-neutral onboarding/adapter guidance without depending on one AI runtime.
       - Review existing Dependabot PRs for scope, status checks and compatibility without merging.
       - Prepare dependency-ordered residual tasks for physical-device acceptance, owner decisions, licensing, signing, security design and genuine external-provider participation.
@@ -504,8 +504,20 @@ tasks:
       android_branch: ai/chatgpt/FIT-008-android-audit
       android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
       parent_pr: 28
-      parent_pr_head_sha: a8285106a1f49c8cea55efdeee5de87056b2638b
+      last_passed_parent_pr_head_sha: 1c38dba831ce87ccffdf7438ab45460489af0474
+      last_passed_parent_ci_run: 53262877222
       android_pr: 5
-      android_pr_head_sha: 28361078c66fca8a7be184b568583e0579919e1d
-      android_pr_latest_branch_sha: a274a3e506959bf3ea09c61821bac56d304eed4d
+      android_pr_head_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
+      android_pr_latest_branch_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
+      android_build_run: 53262448728
+      android_instrumentation_run: 53262448717
+      android_layout_run: 53262448721
+      android_agent_guard_run: 53262448707
+      android_preview_artifact_id: 18451303715
+      android_sbom_component_count: 80
+      android_jvm_tests: 47
+      android_jvm_failures: 0
+      android_api35_tests: 15
+      android_pr_merge_base_commit: a657bd3ab6115fc83e6256fca21a1d79d8346b1b
+      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-04
     created_on: "2027-01-02"
