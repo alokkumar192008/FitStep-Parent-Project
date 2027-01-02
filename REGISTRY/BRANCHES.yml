@@ -357,7 +357,7 @@ branches:
     protection_status: unprotected_verified_2027-01-02
     observed_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
     observed_merge_head_sha: 474e58f5fdd738c5438bc00f44175773677f2d69
-    notes: Owner merged Android PR #5 into work/expand-v4-source at 474e58f5fdd738c5438bc00f44175773677f2d69; it did not target Android main. Post-merge preview build/JVM/SBOM run #53278826494 passed and its artifact #18458616197 was inspected; 47 JVM tests passed, CycloneDX 1.6 has 80 previewRuntimeClasspath components and APK/SBOM/provenance hashes match the manifest. Post-merge API 35 instrumentation run #53278826607 was still running at latest observation. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
+    notes: Owner merged Android PR #5 into work/expand-v4-source at 474e58f5fdd738c5438bc00f44175773677f2d69; it did not target Android main. Post-merge preview build/JVM/SBOM run #53278826494 passed and its artifact #18458616197 was inspected; 47 JVM tests passed, CycloneDX 1.6 has 80 previewRuntimeClasspath components and APK/SBOM/provenance hashes match the manifest. Post-merge API 35 instrumentation run #53278826607 passed all 15 tests; agent-team guard #53278826593 also passed. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
 
   - id: BR-PARENT-FIT-008-POSTMERGE
     name: ai/chatgpt/FIT-008-post-merge-reconciliation
