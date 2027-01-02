@@ -88,3 +88,22 @@ Patch inspection shows the five changes are isolated bumps of actions/upload-art
 3. Complete physical OPPO A9 / Android 11 test matrix and broader accessibility/device QA.
 4. Obtain owner decisions for Android branch protection, project license, organization/team ownership, production signing, database encryption design, Nutrition data rights and online backend activation.
 5. Run a genuine cross-provider task only when an external provider actually participates. Provider-specific runtimes remain optional.
+
+
+## FIT-008 latest exact-head validation — 2027-01-02
+
+Parent PR #28 head: `bf6f18b322d7bd9361113818073ad1e3b9bacc12`  
+Parent PR validation: run [#53261780045](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53261780045) — **passed**. Parent main remains at the baseline SHA until owner merge.
+
+Verified by the passing run:
+- 21 live Parent branch refs: 16 accountable and five Dependabot automation refs.
+- 16/16 accountable branches registered; no stale or unregistered refs.
+- Two cross-repository branch pointers correctly excluded from Parent stale-ref accounting.
+- 159/159 local Markdown links pass.
+- Six registry/schema files validated.
+- Three build records, with 100% build digest-format coverage.
+- City health audit reported no errors.
+- 32/32 Python unit tests passed.
+- Library integrity: 45 source snapshots rehashed and Git blob IDs checked; all 45 verified. The 49-row Library manifest includes 24 external asset digest records, all 24 validated. Four duplicate groups are exact-duplicate records preserved in the manifest, not validation failures.
+
+This is repository/automation validation only. It does not prove physical Android-device acceptance, legal rights/attribution, production release, or genuine external-provider participation. Android PR #5 checks and SBOM artifact inspection remain separately pending.
