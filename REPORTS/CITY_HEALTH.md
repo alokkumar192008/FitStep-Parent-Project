@@ -211,3 +211,16 @@ No submitted PR reviews were present for #7–#11 at the time of this observatio
 - The retained legacy Android branch `feature/fitstep-preview-ui-fix` remains owner-authored, unmerged and preserved. Compared with current Android development at `474e58f5fdd738c5438bc00f44175773677f2d69`, it is 3 commits ahead and 193 behind. Its unique files are an older preview-only workflow, a Python patch script, and tests that modify the navigation/Atlas presentation inside an extracted `FitStep_v4.zip`; they do not update current app source. Keep it separate pending owner disposition; do not merge/delete/archive automatically.
 - Android branches remain reported as unprotected by the GitHub branch API. Enabling branch protection is an owner administration decision and has not been changed.
 - Physical OPPO A9 / Android 11 acceptance, production signing/release approval, project licensing and Nutrition data rights, Room at-rest encryption design, backend/privacy contracts, and a genuine external-provider exercise remain open. No physical-device or cross-provider evidence is claimed.
+
+
+## Final FIT-008 post-merge reconciliation PR validation — 2027-01-02 (UTC)
+
+Parent follow-up PR #29 final current head `488354266ac8f7c25aa0685b0be82479be5393eb` passed both push validation [#53280197821](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53280197821) and exact pull-request validation [#53280203018](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53280203018). The PR validation artifact #18459170516 was downloaded and its ZIP SHA-256 recomputed: `18ad5a1931b95e5bc85e40d3cf4ea62fe7e4fd33246e245bda02fc5bb46f80e6`, matching GitHub artifact metadata.
+
+Final exact-head metrics:
+- City status passed; zero audit errors.
+- 22 live Parent refs: 17 accountable/task refs, 5 verified Dependabot automation refs; 17/17 accountable refs registered; no stale or unregistered refs.
+- Six registry files validated; six build records validated; build digest format coverage 100%.
+- 159/159 local Markdown links passed.
+- Library integrity: all 45/45 snapshots rehashed and source Git blob SHAs verified; 24/24 external asset SHA-256 records validated; four private pointer records validated.
+- PR #29 changes only governance/docs/registry/build-evidence files; it does not modify constitutional laws or Android application source.
