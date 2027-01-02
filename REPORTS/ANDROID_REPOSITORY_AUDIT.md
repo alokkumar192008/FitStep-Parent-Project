@@ -315,3 +315,17 @@ The static inventory is not a runtime DOM/computed-style or TalkBack audit. No p
 - Compared with current `work/expand-v4-source` head `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`, it is diverged: 3 commits ahead and 160 behind. Its unique diff against that dev head comprises only `.github/workflows/fitstep-preview-ui-fix.yml`, `scripts/patch_fitstep_preview.py` and `scripts/test_patch_fitstep_preview.py`; the large historical project tree is inherited history, not part of the three-file unique diff.
 - The workflow patches files extracted from `FitStep_v4.zip` and builds a preview APK. The current development source has since evolved substantially; no current-device or exact-source acceptance was established for this historical branch.
 - It is registered in the Parent branch registry as `BR-ANDROID-PREVIEW-UI-FIX-LEGACY`, type `experiment`, status `blocked`, with owner disposition pending. It has not been merged, rebased, deleted, or automatically adopted. Owner decision required: retain, archive, or create a separately scoped revalidation task.
+
+ 
+### Final exact consolidated Android CI closure — 2027-01-02
+
+Android PR #5 head `0ec5372f5c430d05569fff28f12f0bb189b4577a` has now passed all four required workflow groups:
+
+| Validation | Run | Result |
+|---|---:|---|
+| Build, JVM, CycloneDX, preview APK and provenance | [#53276150674](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150674) | PASS; 47 JVM tests, 0 failures |
+| API 35 emulator instrumentation | [#53276150669](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150669) | PASS; 15/15 tests |
+| Repository layout | [#53276150685](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150685) | PASS |
+| Agent configuration + UI inventory unit/freshness checks | [#53276150731](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53276150731) | PASS |
+
+The exact-head artifact #18457321776 and its checksum manifest were independently inspected. This closes the CI evidence gap for the consolidated PR head; it does not close physical OPPO A9 / Android 11 acceptance, TalkBack or full release acceptance.
