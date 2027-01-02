@@ -242,3 +242,21 @@ The SBOM excludes tests/build tooling and separate Node/Atlas build-time tools; 
 - Android repository main/dev branch protection is not present in the observed branch API. This requires owner decision/Administration access and is not silently changed by FIT-008.
 - Production signing, Room at-rest encryption threat model/design, Nutrition rights/value verification, Social/Feedback backend consent/privacy and full release QA remain open.
 - A real external provider must accept and complete a bounded task before City may record cross-provider participation. Provider-specific sessions or simulations do not qualify.
+
+
+## FIT-008 exact Android preview verification — 2027-01-02
+
+The Android task branch was validated through PR #5 into `work/expand-v4-source`, not Android `main`.
+
+| Validation | Run | Exact PR head | Result |
+|---|---:|---|---|
+| Build, JVM, CycloneDX and preview APK | [#53262448728](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448728) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+| API 35 emulator instrumentation | [#53262448717](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448717) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed, 15/15 |
+| Repository layout | [#53262448721](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448721) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+| Agent-team configuration guard | [#53262448707](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53262448707) | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | Passed |
+
+The downloaded artifact #18451303715 (38,653,845 bytes; archive SHA-256 `033b3d49e27d530f23e4f39dd3d68e91889bcf3aa7568f69ffdff83947c5bc99`) contains the preview APK, source package, test reports, CycloneDX JSON/XML, provenance sidecar and SHA-256 manifest. Recomputed APK/JSON/XML/provenance hashes match the four-file manifest. The APK is `FitStep_v1.0.apk` (15,717,038 bytes, SHA-256 `aa9e843aa143a43b8c95cd015973b868354f4f843ff76862bc51341d09d70b76`). The JSON inventory is CycloneDX 1.6 with 80 dependency components; XML includes 80 dependency components and the metadata/root component.
+
+SBOM outputs describe only `previewRuntimeClasspath`, not tests, Gradle/build tooling or separate Node/Atlas bundling inputs. CycloneDX's generated serial/timestamp remains part of the BOM; byte-for-byte reproducibility is not claimed. It is not a vulnerability scan or signed SLSA attestation.
+
+This exact-head CI evidence does not establish physical OPPO A9 / Android 11 acceptance. The v1.0 APK remains preview/debug-compatible, not production-signed, and not a successful milestone. After PR #5 is owner-merged into the development branch, rebuild and run the post-merge workflow on the resulting merge head before calling it the current development candidate.
