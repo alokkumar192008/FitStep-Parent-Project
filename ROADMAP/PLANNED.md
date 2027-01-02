@@ -10,7 +10,7 @@ Final evidence closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2
 
 ## FIT-006 — First governed development workflow — in progress
 
-Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android CI currently triggers automatic PR builds only for base main; workflow routing must be corrected or the branch-specific workflow manually dispatched before FIT-006 can be accepted with CI evidence.
+Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source; both have started on the exact feature head.
 
 ## FIT-007 — Dependabot PR validation fix — completed
 
