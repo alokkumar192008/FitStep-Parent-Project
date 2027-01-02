@@ -374,9 +374,12 @@ tasks:
         - android/app/src/main/assets/index.html
         - android/app/src/main/assets/design/tokens.css
         - android/app/src/test/java/com/fitstep/app/HomeAccessibilityBaselineTest.kt
-      ci_routing_finding: Android build workflow currently triggers pull_request only for main, while project policy requires PR base work/expand-v4-source; no workflow-dispatch action is available through the connected GitHub tools.
+      ci_routing_finding: Branch-specific Build FitStep preview APK workflow (better-apk.yml) and FitStep Android instrumentation tests workflow both trigger pull_request for work/expand-v4-source; the separate android-build.yml workflow is main-only and not required for this development PR.
+      build_workflow_run: 53221522243
+      instrumentation_workflow_run: 53221522242
+      repository_layout_workflow_run: 53221522887
       protected_feature_scope_check: Nutrition Home card unchanged; no Anatomy Atlas files or tests changed.
-      verification_status: static source inspection complete; Gradle and emulator runs pending
+      verification_status: three exact-head GitHub Actions runs started; results pending
     created_on: "2027-01-02"
 
   - id: FIT-007
