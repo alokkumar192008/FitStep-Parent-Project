@@ -81,3 +81,18 @@ FIT-008 is actively reconciling Parent status/maps/registries/health and Android
 - Android has 10 branch refs; all currently report unprotected. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`. The development base remains `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`.
 - The five Dependabot PRs are open but stale against Parent main; all are 222 commits behind at the last comparison and their prior CI failed at the common initial validation step. Revalidate after PR #28 is merged.
 - Routine second AI review is not a default gate for low-risk changes under the owner's FIT-008 direction. ChatGPT's self-review is disclosed and not described as independent or as an approval; owner review remains, with Constitution law 10 unchanged.
+
+ 
+## FIT-008 final consolidated Android CI state — 2027-01-02 (UTC)
+
+Android PR #5 is the sole open FIT-008 Android integration PR, targeting `work/expand-v4-source` (not Android main). It contains the CycloneDX preview SBOM, provider-neutral documentation, architecture/module guide and consolidated deterministic UI inventory.
+
+Exact PR head `0ec5372f5c430d05569fff28f12f0bb189b4577a` passed:
+- Build/JVM/SBOM/APK/provenance run #53276150674 (47 JVM tests, zero failures).
+- API 35 emulator run #53276150669 (15/15 instrumentation tests).
+- Repository layout run #53276150685.
+- Agent configuration and UI inventory/freshness run #53276150731.
+
+The resulting preview artifact is #18457321776; its checksum manifest was checked against the APK, CycloneDX JSON/XML and provenance file. The app runtime SBOM is scoped to `previewRuntimeClasspath` only. Physical OPPO A9 / Android 11 validation, production signing and release acceptance remain open.
+
+Android PR #6 is closed unmerged as superseded; all its scanner, inventory, tests, CI checks and module guide contents are now included in PR #5. The old `feature/fitstep-preview-ui-fix` branch is registered as a blocked historical experiment awaiting owner disposition (3 commits ahead / 160 behind current dev, no PR).
