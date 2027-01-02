@@ -478,6 +478,7 @@ tasks:
     branch_ids:
       - BR-PARENT-FIT-008
       - BR-ANDROID-FIT-008
+      - BR-ANDROID-FIT-008-UI
     dependencies:
       - FIT-001
       - FIT-002
@@ -506,6 +507,8 @@ tasks:
       parent_pr: 28
       last_passed_parent_pr_head_sha: 1c38dba831ce87ccffdf7438ab45460489af0474
       last_passed_parent_ci_run: 53262877222
+      android_ui_pr: 6
+      android_ui_branch: ai/chatgpt/FIT-008-ui-inventory
       android_pr: 5
       android_pr_head_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
       android_pr_latest_branch_sha: c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7
