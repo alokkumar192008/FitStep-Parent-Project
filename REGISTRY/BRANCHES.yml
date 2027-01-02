@@ -395,10 +395,12 @@ branches:
     target_ref: work/expand-v4-source
     target_version: null
     pull_request: 7
-    status: in_review
+    status: merged
+    merged_at: "2027-01-02T10:34:20Z"
+    merge_commit_sha: 403420ff8a71e2dbb904973a70d5eb5e4a20efaf
     protection_status: unprotected_verified_2027-01-02
     observed_head_sha: 6efac0d12d763d603e90b13864fced4e043d4571
-    notes: Documentation-only Android follow-up PR #7; updates coordinator checkpoint, progress ledger, active register and physical-device acceptance plan with the exact post-merge artifact/source. Agent/configuration/UI inventory guard #53280447308 and layout #53280447304 passed on this exact head. No Android runtime source changed; Android main untouched.
+    notes: Documentation-only Android follow-up PR #7 merged by owner into work/expand-v4-source. Agent/configuration/UI inventory guard #53280447308 and layout #53280447304 passed on exact PR head. Android main untouched; no Android runtime source changed.
 
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory
