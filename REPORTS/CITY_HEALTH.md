@@ -11,9 +11,9 @@
 - Parent City governance foundation and FIT-001–FIT-007 closeouts are integrated.
 - Parent main is protected by active ruleset DOOM — Protect Main (ID 31064892).
 - The Parent live branch inventory contains 21 refs: 16 accountable refs plus five Dependabot automation refs. All 16 accountable refs were matched to Parent branch records at the time of this audit.
-- The Parent workflow's base-commit push run #53224913856 passed. A subsequent run #53259945671 failed only in live branch reconciliation because the newly created FIT-008 Parent task branch had not yet been registered on Parent main, and the FIT-006 Android task branch was incorrectly counted as a stale Parent branch. The other validation steps passed; the audit artifact recorded 158/158 Markdown links, six schemas, and build digest-format coverage 100%. FIT-008 registers its branch and adds repository-aware reconciliation. The exact FIT-008 PR-head run is the acceptance evidence for the correction; until it runs, this repair remains pending.
+- The Parent workflow's base-commit push run #53224913856 passed. A subsequent run #53259945671 failed only in live branch reconciliation because the newly created FIT-008 Parent task branch had not yet been registered on Parent main, and the FIT-006 Android task branch was incorrectly counted as a stale Parent branch. The other validation steps passed; the audit artifact recorded 158/158 Markdown links, six schemas, and build digest-format coverage 100%. FIT-008 registers its branch and adds repository-aware reconciliation. FIT-008 Parent PR #28 validation passed on successive exact heads; latest completed success before this status refresh was run #53263649647 at head 0f523b1d68ea40abced49971018a0e67edf54890. A further run is queued after the final build/hand over registry updates.
 - Android has nine branch refs and four merged PRs; no open Android PRs were observed. All nine refs currently report protected=false, including Android main and work/expand-v4-source. This is separate from Parent's verified ruleset.
-- Five Parent Dependabot PRs (#7–#11) remain open and need patch/check review. They are not part of the FIT-008 changes.
+- Five Parent Dependabot PRs (#7–#11) remain open and unmerged. Their patches are isolated action/Python dependency updates. The prior failures were caused by missing early workflow author/head context; FIT-008 corrects this in the initial audit step. Re-run them after the Parent correction is merged.
 - The weekly City validation schedule is already present. It reports drift and uploads an artifact; it does not silently repair governance records.
 
 ## Parent Project branch and ruleset status
@@ -43,7 +43,7 @@ Nine live refs were observed:
 | agent-team/hybrid-control-plane | c2dc0ee695773ce69072478ab2efd6805a0d48b2 | false |
 | ai/chatgpt/FIT-003-spec-review | f62a4f264e72808d7e0ef9f0e4c9f08b041cb962 | false |
 | ai/chatgpt/FIT-006-home-accessibility | 8483509879d8ddbe155b448cb040b3d04f4543f6 | false |
-| ai/chatgpt/FIT-008-android-audit | c4e681cd536138ed1089d2f9d89e1a334d31e227 | false |
+| ai/chatgpt/FIT-008-android-audit | c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7 | false |
 | chore/clean-repository-versioning | aa8c210a90d8ebfaf5b83f32f5772951807a15de | false |
 | feature/fitstep-preview-ui-fix | 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c | false |
 | main | 9544e555544b7562b557a9b0a875df9bf01b1e6d | false |
@@ -72,7 +72,7 @@ Patch inspection shows the five changes are isolated bumps of actions/upload-art
 - Nutrition values are unverified estimates; source rights, attribution and IFCT reuse/licensing remain unresolved.
 - Social/Feedback are local-first/local-only until backend, consent, privacy and ownership decisions are made.
 - Production signing, release approval, supported-device matrix, full release QA and a successful version milestone remain open.
-- FIT-008 adds a CycloneDX preview-runtime dependency SBOM and provenance sidecar. Generation and exact artifact hashes are not marked verified until the Android FIT-008 PR-head CI succeeds.
+- FIT-008 Android PR #5 exact-head checks passed at c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7: build/JVM/SBOM/APK run #53262448728 (47 JVM tests, zero failures), API 35 instrumentation run #53262448717 (15/15 tests), layout run #53262448721 and agent guard #53262448707. The uploaded artifact #18451303715 includes APK, CycloneDX 1.6 JSON/XML (80 dependency components), provenance and four-file checksum manifest; all file hashes were recomputed and matched. This is a preview build, not a production release or physical device acceptance.
 
 ## Current automation and limitations
 
@@ -107,3 +107,15 @@ Verified by the passing run:
 - Library integrity: 45 source snapshots rehashed and Git blob IDs checked; all 45 verified. The 49-row Library manifest includes 24 external asset digest records, all 24 validated. Four duplicate groups are exact-duplicate records preserved in the manifest, not validation failures.
 
 This is repository/automation validation only. It does not prove physical Android-device acceptance, legal rights/attribution, production release, or genuine external-provider participation. Android PR #5 checks and SBOM artifact inspection remain separately pending.
+
+
+## FIT-008 final Android evidence
+
+- PR #5 is open and targets Android `work/expand-v4-source`, not Android `main`. Exact head: `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`.
+- Build + JVM + CycloneDX + preview APK run #53262448728 passed: 47 JVM tests, 0 failures; preview APK assembled; SBOM JSON/XML validated; source/run provenance and checksum manifest created.
+- API 35 instrumentation run #53262448717 passed all 15 tests.
+- Layout #53262448721 and agent configuration guard #53262448707 passed.
+- Artifact #18451303715: SHA-256 `033b3d49e27d530f23e4f39dd3d68e91889bcf3aa7568f69ffdff83947c5bc99`; APK SHA-256 `aa9e843aa143a43b8c95cd015973b868354f4f843ff76862bc51341d09d70b76`; CycloneDX JSON SHA-256 `9123824f8270fd74f3a44d7df009ca2f1c1262a1ca6733db80e91bcd5b7517ff`; XML SHA-256 `76b21f6da14e87aeb64df3ea78b626e24bcc14dc98473fbf5bf9ca1095a67be4`. The provenance and SHA-256 manifest were also verified.
+- SBOM covers only `previewRuntimeClasspath`; it is not a vulnerability scan, full toolchain inventory, signed provenance or byte-for-byte reproducible output. Android v1.0 remains a preview/debug-compatible candidate.
+- No physical OPPO A9 / Android 11 test has been run. The 15-case device plan is prepared at `docs/PHYSICAL_DEVICE_ACCEPTANCE.md`.
+- Cross-provider drill is prepared but not run; no separate AI provider has participated in this FIT-008 task.
