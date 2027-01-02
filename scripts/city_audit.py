@@ -251,11 +251,17 @@ def validate_live_branches(loaded):
     # The Parent registry may also hold cross-repository branch pointers. They
     # remain useful project records, but must not be counted as stale refs in
     # the repository whose live branch API is being queried.
-    current_rows = [
-        row for row in rows
-        if not current_repository
-        or row.get("repository", registry_repository) == current_repository
-    ]
+    current_rows = []
+    for row in rows:
+        if not current_repository:
+            current_rows.append(row)
+            continue
+        # Rows without an explicit repository field belong to the registry's
+        # home repository (the current repository by default). Cross-repository
+        # pointers must opt in with their own repository field.
+        row_repository = row.get("repository") or registry_repository or current_repository
+        if row_repository == current_repository:
+            current_rows.append(row)
     registered = {row.get("name") for row in current_rows}
     automated = {name for name in actual if name.startswith(AUTOMATED_BRANCH_PREFIXES)}
     accountable = actual - automated
