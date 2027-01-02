@@ -350,7 +350,8 @@ branches:
     pull_request: 5
     status: in_review
     protection_status: unprotected_verified_2027-01-02
-    notes: Cross-repository task branch created from exact Android development HEAD. Android main must remain untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; no app data, Atlas, Nutrition, Room schema or backup behavior changes are authorized.
+    observed_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+    notes: Consolidated Android PR #5 includes CycloneDX preview-runtime SBOM, provider-neutral onboarding, architecture/module and requirement navigation, plus the UI scanner, 163-ID baseline inventory, unit tests, freshness CI and module guide consolidated from the superseded PR #6. Current checks: agent guard #53276150731 and layout #53276150685 passed; preview build #53276150674 and API35 instrumentation #53276150669 were running at observation. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
 
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory
