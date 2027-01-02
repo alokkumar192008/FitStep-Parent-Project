@@ -222,3 +222,11 @@ Earlier successful runs #53213688575/#53213686344 (checkpoint `1b4be115...`), #5
 - Failed Dependabot PR-head artifacts showed the Dependabot head/author context was missing from the first validation step. FIT-008 adds those environment variables there; exact PR-head run will prove the repair.
 - Android task branch adds CycloneDX preview-runtime dependency SBOM generation and provenance metadata, documents current feature/architecture/test anchors, and makes provider-specific execution tools optional. Exact Android PR-head build/emulator/SBOM validation remains pending.
 - No PR is merged by this task. Owner/device/external-provider work is left gated only where it genuinely requires owner decision, physical hardware or an actual separate provider.
+
+ 
+## 2027-01-02 — FIT-008 Android PR consolidation
+
+- Follow-up GitHub inspection found ten Android refs and one open FIT-008 Android integration PR after consolidation.
+- Android PR #6 was closed unmerged as superseded; its scanner, inventory, tests, CI checks and module guide were copied into Android PR #5 to avoid overlapping documentation changes.
+- Consolidated PR #5 head at observation: `0ec5372f5c430d05569fff28f12f0bb189b4577a`. Agent guard/UI inventory freshness check #53276150731 and repository layout #53276150685 passed; preview build and API35 instrumentation were running.
+- Android main remained unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`. Parent main remained `5747b7cc9dc8b0bd3f0672a96164dad208cd9841`.
