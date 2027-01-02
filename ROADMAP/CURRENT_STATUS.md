@@ -23,7 +23,7 @@
 
 ## Active work
 
-- FIT-004 / issue #22: active ruleset and security evidence recorded; test PR and remaining evidence checks pending.
+- FIT-004 / issue #22: active ruleset and security evidence recorded. Parent PR #24 is open; its latest recorded exact-head City validation (run #53221623756 on head 874bafad4cf09d12017bacc25c0fa6a66aed8462) passed. GitHub reports the PR mergeable but blocked pending required approval; no formal review has been submitted.
 - FIT-006 / issue #23: active. Android branch ai/chatgpt/FIT-006-home-accessibility was created from the exact development base. The Home Hydration, Running and Sleep cards have been changed to semantic named links; keyboard focus styling, 44px compact-button/form-control sizing and static regression tests are added.
 - Android validation is correctly routed through the development-branch workflows: better-apk.yml runs JVM/build/preview APK checks and android-instrumentation.yml runs API 35 emulator checks for PRs targeting work/expand-v4-source. The separate android-build.yml workflow is main-only, but is not the required development gate. Both required workflows and the repository layout check are running on exact FIT-006 head 8483509879d8ddbe155b448cb040b3d04f4543f6.
 - Android PR must target work/expand-v4-source; Android main stays unchanged. Nutrition Home card and all Anatomy Atlas/Nutrition implementation, data, tests and assets remain outside the change.
