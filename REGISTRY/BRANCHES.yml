@@ -355,7 +355,7 @@ branches:
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory
     branch_type: task
-    purpose: Add deterministic embedded UI inventory and consolidated Android module contributor guide
+    purpose: Original implementation branch for static UI inventory and module guide; consolidated into the FIT-008 Android review PR
     created_on: "2027-01-02"
     parent_task_id: FIT-008
     task_id: FIT-008
@@ -368,6 +368,6 @@ branches:
     target_ref: work/expand-v4-source
     target_version: null
     pull_request: 6
-    status: in_review
+    status: closed
     protection_status: unprotected_verified_2027-01-02
-    notes: Android PR #6 adds static UI inventory + CI freshness check and a consolidated module guide; no app runtime behavior changed, Android main untouched.
+    notes: PR #6 was closed unmerged as superseded after its scanner, inventory, tests, CI freshness checks and module guide were copied into Android PR #5 to avoid overlapping docs/README.md edits. Original branch retained for traceability; consolidated changes are revalidated on PR #5. Android main untouched.
