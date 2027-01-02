@@ -479,6 +479,8 @@ tasks:
       - BR-PARENT-FIT-008
       - BR-ANDROID-FIT-008
       - BR-ANDROID-FIT-008-UI
+      - BR-PARENT-FIT-008-POSTMERGE
+      - BR-ANDROID-FIT-008-POSTMERGE
     dependencies:
       - FIT-001
       - FIT-002
@@ -499,6 +501,37 @@ tasks:
     evidence:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/27
       parent_base_sha: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+      parent_current_main_sha: 9afbba7b7f32a2b66cb8059cc407878503e0f210
+      parent_pr_state: merged
+      parent_pr_merge_commit_sha: 9afbba7b7f32a2b66cb8059cc407878503e0f210
+      parent_pr_merged_at: "2027-01-02T09:31:19Z"
+      parent_post_merge_city_run: 53278781982
+      parent_post_merge_city_artifact: 18458660256
+      post_merge_reconciliation_branch: ai/chatgpt/FIT-008-post-merge-reconciliation
+      post_merge_reconciliation_pr: 29
+      post_merge_reconciliation_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/29
+      android_postmerge_checkpoint_branch: ai/chatgpt/FIT-008-android-postmerge-checkpoint
+      android_postmerge_checkpoint_pr: 7
+      android_postmerge_checkpoint_head_sha: 6efac0d12d763d603e90b13864fced4e043d4571
+      android_postmerge_checkpoint_config_guard_run: 53280447308
+      android_postmerge_checkpoint_layout_run: 53280447304
+      android_postmerge_checkpoint_artifact_for_device: 18458616197
+      android_postmerge_checkpoint_status: merged
+      android_postmerge_checkpoint_merged_at: "2027-01-02T10:34:20Z"
+      android_postmerge_checkpoint_merge_commit: 403420ff8a71e2dbb904973a70d5eb5e4a20efaf
+      post_merge_reconciliation_preceding_validated_head_sha: ae8bf2bd818c40df84945190ffe6789fd4909a70
+      post_merge_reconciliation_push_run: 53280537271
+      post_merge_reconciliation_pr_validation_run: 53280543171
+      post_merge_reconciliation_artifact_id: 18458646509
+      post_merge_reconciliation_artifact_sha256: 60bcf523e4951e4279a003bc26ae78c6e444f3794dfd9eca415fa84cd587f73f
+      parent_live_branch_count: 22
+      parent_accountable_branches: 17
+      parent_accountable_branch_registration: 17
+      parent_dependabot_branches: 5
+      parent_local_links_checked: 159
+      parent_local_links_passed: 159
+      parent_library_snapshots_rehashed: 45
+      parent_external_asset_digests_validated: 24
       parent_branch: ai/chatgpt/FIT-008-city-completion
       parent_pr: 28
       parent_last_passed_pr_head_sha: d5ff6412938307893e597150008dbd1bdfd997e6
@@ -506,10 +539,29 @@ tasks:
       android_repository: alokkumar192008/FitStep-Android-v4
       android_base_ref: work/expand-v4-source
       android_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
+      android_current_development_sha: 474e58f5fdd738c5438bc00f44175773677f2d69
       android_branch: ai/chatgpt/FIT-008-android-audit
       android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
       android_pr: 5
       android_pr_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
+      android_pr_state: merged
+      android_pr_merge_commit_sha: 474e58f5fdd738c5438bc00f44175773677f2d69
+      android_pr_merged_at: "2027-01-02T09:31:45Z"
+      android_post_merge_build_run: 53278826494
+      android_post_merge_build_artifact: 18458616197
+      android_post_merge_build_artifact_sha256: f1c5e73526b12d19d2f7af934bf271e22de122f50e89a8fe6537aa0f50433f05
+      android_post_merge_apk_sha256: 37f5e644d2882da402dc51debc47b169177f4ae448015231b669f646b61b04ad
+      android_post_merge_sbom_json_sha256: 00abcff712ed080c35d23af9b3c82d3ef8f23ef457079ce1be7483b45558cf3e
+      android_post_merge_sbom_xml_sha256: 9c7851c0067cf7bd3da4ce878db5939f91e773a6ecefa31c604d7d2e4f05a0cc
+      android_post_merge_provenance_sha256: 8ac9cdaec4a0f0abf5c1ad4187a1e215f6595cfc7dcb0b8e3fc398b5dcb83b62
+      android_post_merge_instrumentation_tests: 15
+      android_post_merge_agent_guard_run: 53278826593
+      android_post_merge_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-06
+      android_post_merge_build_jvm_tests: 47
+      android_post_merge_build_jvm_failures: 0
+      android_post_merge_instrumentation_run: 53278826607
+      android_post_merge_instrumentation_status: success
+      android_post_merge_instrumentation_test_count: 15
       android_pr_latest_branch_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
       android_pr_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
       android_ui_pr: 6
@@ -544,6 +596,38 @@ tasks:
       android_legacy_preview_branch: feature/fitstep-preview-ui-fix
       android_legacy_preview_branch_head: 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c
       android_legacy_preview_branch_ahead_of_dev: 3
-      android_legacy_preview_branch_behind_dev: 160
-      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
+      android_legacy_preview_branch_behind_dev: 193
+      dependabot_prs:
+        - number: 7
+          head_sha: 3a2301436aa116c50b218127145faf944565294a
+          city_validation_run: 53279014241
+          artifact_id: 18456974900
+          artifact_sha256: 6320352976f0eb88bf97b8496366ad34569d8c113332c78ee00b84e7476fdb0a
+          status: open_validated_owner_review_required
+        - number: 8
+          head_sha: 6a5a64553d86ecc8e2ecec93c37a6d7a8f88f889
+          city_validation_run: 53279015733
+          artifact_id: 18457738110
+          artifact_sha256: ecde8512caea500a84c698bb767c837270a553f2c858053d0a5ee6044c7aa992
+          status: open_validated_owner_review_required
+        - number: 9
+          head_sha: 8881ecb15a7a20c8d6d1be3d79a4e935c87375cd
+          city_validation_run: 53278982602
+          artifact_id: 18457183706
+          artifact_sha256: 379d747c77117674adecd57e27040454bd54ddca5898faa561669507a82aa0c2
+          status: open_validated_owner_review_required
+        - number: 10
+          head_sha: 947b75eca69a552309292eca5e823f2ae327a6b2
+          city_validation_run: 53279106338
+          artifact_id: 18457269343
+          artifact_sha256: 8ac2ac49c285074bd7c2dc9da34102de31c12102cd80eecb2e13185acf015559
+          status: open_validated_owner_review_required
+        - number: 11
+          head_sha: b448ee35905270ce3f00bab1ffa2949340375905
+          city_validation_run: 53279343234
+          artifact_id: 18458435900
+          artifact_sha256: 7b6a9d9383ee439017b7f2939865df6330053915cfad5d8b1eb5037cbd753d73
+          status: open_validated_owner_review_required
+      dependabot_validation_metrics: zero_audit_errors; 6 registries; 5 build records; 159/159 local links; no stale or unregistered Parent refs
+      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-06
     created_on: "2027-01-02"

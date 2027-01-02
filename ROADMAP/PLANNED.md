@@ -80,3 +80,14 @@ No remaining task is deferred merely because an AI provider is unavailable. Only
 - Consolidated Android PR #5 head `0ec5372f5c430d05569fff28f12f0bb189b4577a`: agent guard/UI inventory #53276150731 and layout #53276150685 passed; build/SBOM/APK #53276150674 and API35 instrumentation #53276150669 were still running at observation.
 - The older 80-component SBOM artifact #18451303715 belongs to PR #5 head c603ec... and must not be treated as the output from the consolidated head. Reinspect the new artifact after the current build completes.
 - No merge has been performed. Android main and Parent main remain untouched by FIT-008.
+
+
+## FIT-008 post-merge checkpoint — 2027-01-02 (UTC)
+
+The two integration PRs are now merged: Parent #28 at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; Android #5 at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source` only. Android `main` remains unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
+
+Parent post-merge City run #53278781982 passed. Android post-merge build/JVM/SBOM/APK run #53278826494 passed with 47 JVM tests, zero failures, and an inspected 80-component CycloneDX 1.6 SBOM; artifact #18458616197 file hashes matched the manifest. The separate Android post-merge API 35 emulator run #53278826607 passed all 15 tests on the exact merge commit.
+
+Dependabot PRs #7–#11 have each been rebased onto current Parent main, passed their own exact-head City validation runs (#53279014241, #53279015733, #53278982602, #53279106338, #53279343234), and had their audit-artifact ZIP digests checked. They remain open and require owner review/approval; no bot PR was merged.
+
+FIT-008 remains in progress. The remaining work is no longer the two integration merges; it is physical OPPO A9 / Android 11 acceptance, Android branch-protection and legacy-branch owner decisions, project licensing and Nutrition rights, signing/release approval, Room at-rest encryption design, backend/privacy decisions, and a genuine external-provider drill. These gates cannot be represented as complete through documentation or hosted CI alone.

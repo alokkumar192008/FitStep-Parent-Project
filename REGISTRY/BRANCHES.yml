@@ -329,9 +329,12 @@ branches:
     target_ref: main
     target_version: null
     pull_request: 28
-    status: in_review
+    merge_commit_sha: 9afbba7b7f32a2b66cb8059cc407878503e0f210
+    merged_at: "2027-01-02T09:31:19Z"
+    observed_branch_head: de6a934294835a95444764d87f2348864a4f1b1a
+    status: merged
     protection_status: ruleset_verified_2027-01-02
-    notes: Parent task branch created from exact protected-main base. No direct main edits; owner review and merge required. Parent main PR #28 is open; no merge performed.
+    notes: Parent PR #28 was merged by the owner into protected main at 9afbba7b7f32a2b66cb8059cc407878503e0f210. Post-merge Parent City push validation run #53278781982 passed on the exact merge commit; task branch remains as historical provenance.
   - id: BR-ANDROID-FIT-008
     name: ai/chatgpt/FIT-008-android-audit
     branch_type: task
@@ -348,10 +351,56 @@ branches:
     target_ref: work/expand-v4-source
     target_version: null
     pull_request: 5
-    status: in_review
+    merge_commit_sha: 474e58f5fdd738c5438bc00f44175773677f2d69
+    merged_at: "2027-01-02T09:31:45Z"
+    status: merged
     protection_status: unprotected_verified_2027-01-02
     observed_head_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
-    notes: Consolidated Android PR #5 includes CycloneDX preview-runtime SBOM, provider-neutral onboarding, architecture/module and requirement navigation, plus the UI scanner, 163-ID baseline inventory, unit tests, freshness CI and module guide consolidated from the superseded PR #6. Current checks: agent guard #53276150731 and layout #53276150685 passed; preview build #53276150674 and API35 instrumentation #53276150669 were running at observation. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
+    observed_merge_head_sha: 474e58f5fdd738c5438bc00f44175773677f2d69
+    notes: Owner merged Android PR #5 into work/expand-v4-source at 474e58f5fdd738c5438bc00f44175773677f2d69; it did not target Android main. Post-merge preview build/JVM/SBOM run #53278826494 passed and its artifact #18458616197 was inspected; 47 JVM tests passed, CycloneDX 1.6 has 80 previewRuntimeClasspath components and APK/SBOM/provenance hashes match the manifest. Post-merge API 35 instrumentation run #53278826607 passed all 15 tests; agent-team guard #53278826593 also passed. Android main remains untouched at 9544e555544b7562b557a9b0a875df9bf01b1e6d; protected Atlas/Nutrition, Room schemas and backup/restore were not modified.
+
+  - id: BR-PARENT-FIT-008-POSTMERGE
+    name: ai/chatgpt/FIT-008-post-merge-reconciliation
+    branch_type: task
+    purpose: Reconcile Parent and Android FIT-008 merge outcomes, refreshed dependency validations and remaining acceptance gates
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Parent-Project
+    base_ref: main
+    base_commit: 9afbba7b7f32a2b66cb8059cc407878503e0f210
+    parent_branch_id: BR-PARENT-FIT-008
+    target_ref: main
+    target_version: null
+    pull_request: 29
+    status: in_review
+    protection_status: ruleset_verified_2027-01-02
+    notes: Follow-up PR #29 records the owner merges of Parent PR #28 and Android PR #5, post-merge Android preview/emulator validation, refreshed Dependabot checks and remaining acceptance gates. Documentation/registry-only scope; no app source or constitutional law changes.
+
+  - id: BR-ANDROID-FIT-008-POSTMERGE
+    name: ai/chatgpt/FIT-008-android-postmerge-checkpoint
+    branch_type: task
+    purpose: Refresh Android-side post-merge checkpoint, exact build/emulator evidence and physical-device candidate instructions
+    created_on: "2027-01-02"
+    parent_task_id: FIT-008
+    task_id: FIT-008
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: 474e58f5fdd738c5438bc00f44175773677f2d69
+    parent_branch_id: BR-PARENT-FIT-008-POSTMERGE
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: 7
+    status: merged
+    merged_at: "2027-01-02T10:34:20Z"
+    merge_commit_sha: 403420ff8a71e2dbb904973a70d5eb5e4a20efaf
+    protection_status: unprotected_verified_2027-01-02
+    observed_head_sha: 6efac0d12d763d603e90b13864fced4e043d4571
+    notes: Documentation-only Android follow-up PR #7 merged by owner into work/expand-v4-source. Agent/configuration/UI inventory guard #53280447308 and layout #53280447304 passed on exact PR head. Android main untouched; no Android runtime source changed.
 
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory

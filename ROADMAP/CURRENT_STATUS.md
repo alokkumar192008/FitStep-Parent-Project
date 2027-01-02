@@ -1,10 +1,10 @@
 # Current project status
 
 **Snapshot date:** 2027-01-02 (UTC observation)  
-**Parent main at this audit baseline:** 5747b7cc9dc8b0bd3f0672a96164dad208cd9841. This is the base for the FIT-008 status-reconciliation PR; the PR itself is not yet integrated.  
-**Android main:** 9544e555544b7562b557a9b0a875df9bf01b1e6d — unchanged and not the development target.  
-**Android development:** work/expand-v4-source at a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627.  
-**Current active task:** FIT-008, Parent issue #27, with separate Parent and Android task branches.
+**Parent main:** `9afbba7b7f32a2b66cb8059cc407878503e0f210` — owner merged Parent PR #28.  
+**Android main:** `9544e555544b7562b557a9b0a875df9bf01b1e6d` — unchanged and not the development target.  
+**Android development:** `work/expand-v4-source` at `474e58f5fdd738c5438bc00f44175773677f2d69` — owner merged Android PR #5 here only.  
+**Current active task:** FIT-008, Parent issue #27; integration PRs #28 and #5 are merged, while owner/device/external acceptance tasks remain open.
 
 ## Completed governance and coordination milestones
 
@@ -96,3 +96,15 @@ Exact PR head `0ec5372f5c430d05569fff28f12f0bb189b4577a` passed:
 The resulting preview artifact is #18457321776; its checksum manifest was checked against the APK, CycloneDX JSON/XML and provenance file. The app runtime SBOM is scoped to `previewRuntimeClasspath` only. Physical OPPO A9 / Android 11 validation, production signing and release acceptance remain open.
 
 Android PR #6 is closed unmerged as superseded; all its scanner, inventory, tests, CI checks and module guide contents are now included in PR #5. The old `feature/fitstep-preview-ui-fix` branch is registered as preserved non-compliant historical work (abandoned/inactive status, not deleted) because it predates task/worker branch naming rules; it is 3 commits ahead / 160 behind current dev and has no PR. Owner disposition remains pending.
+
+
+## FIT-008 post-merge status — 2027-01-02 (UTC)
+
+This observation supersedes prior sections that describe PR #28 or PR #5 as open/unmerged or report pre-merge development refs as current.
+
+- Parent PR #28 merged into protected Parent `main` at `9afbba7b7f32a2b66cb8059cc407878503e0f210`. Post-merge City validation [#53278781982](https://github.com/alokkumar192008/FitStep-Parent-Project/actions/runs/53278781982) passed on that exact commit.
+- Android PR #5 merged into `work/expand-v4-source` at `474e58f5fdd738c5438bc00f44175773677f2d69`. Android `main` remains unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
+- Post-merge Android build/JVM/SBOM/APK workflow [#53278826494](https://github.com/alokkumar192008/FitStep-Android-v4/actions/runs/53278826494) passed on the exact dev merge commit. It reports 47 JVM tests, zero failures, an APK and CycloneDX 1.6 SBOM with 80 preview-runtime dependency components. Artifact #18458616197's ZIP digest, APK, SBOM JSON/XML and provenance hashes were recomputed; all embedded file hashes matched the checksum manifest. Post-merge API 35 instrumentation run #53278826607 passed all 15 tests on the exact merge commit.
+- Parent Dependabot PRs #7–#11 have all been refreshed onto Parent main `9afbba7...`. Their exact-head City validation runs #53279014241, #53279015733, #53278982602, #53279106338 and #53279343234 all passed; audit artifacts were downloaded and inspected, with archive digests matching GitHub metadata. The PRs remain open/unmerged and require owner review/approval.
+- FIT-008 remains `in_progress` and issue #27 stays open. Remaining gates: physical OPPO A9 / Android 11 acceptance; Android branch-protection decision; disposition of the retained legacy preview branch; licensing and Nutrition source rights; production signing and release approval; Room database at-rest encryption design; backend/privacy decisions; and genuine external-provider participation.
+- The legacy `feature/fitstep-preview-ui-fix` is preserved and not adopted: compared with current development it is 3 commits ahead and 193 behind, and its unique changes only patch the older extracted V4 archive. No merge/deletion/archive action has been taken.

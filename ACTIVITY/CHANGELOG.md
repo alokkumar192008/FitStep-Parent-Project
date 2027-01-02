@@ -162,3 +162,13 @@ Previously successful checkpoints #53213688575/#53213686344, #53213441004/#53213
 - PR #5 consolidated head at observation: `0ec5372f5c430d05569fff28f12f0bb189b4577a`; agent guard/UI inventory check #53276150731 and layout #53276150685 passed. Build #53276150674 and API35 instrumentation #53276150669 were running.
 - Parent branch registry records the original UI branch as closed/superseded while retaining its history. No app runtime behavior or Atlas/Nutrition, Room, backup, user data, signing or release state changed.
 - The owner directed that a second AI review is not a routine gate for low-risk work. ChatGPT technical self-review is disclosed, not independent or an approval; human review requirements for high-impact work remain in force.
+
+
+## 2027-01-02 — FIT-008 owner merges and post-merge evidence
+
+
+- Parent PR #28 merged into protected Parent `main` at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; post-merge City validation #53278781982 passed.
+- Android PR #5 merged into `work/expand-v4-source` at `474e58f5fdd738c5438bc00f44175773677f2d69`; Android `main` remained unchanged.
+- Post-merge Android build/JVM/SBOM/APK workflow #53278826494 passed on the exact merge commit. Its 47-test JVM report, 80-component CycloneDX 1.6 SBOM, APK, provenance and checksum manifest were inspected; all manifest file hashes matched.
+- Parent Dependabot PRs #7–#11 were refreshed to Parent main and all five exact-head City validation runs passed. Audit artifacts were downloaded and archive digests matched GitHub metadata. The PRs remain open pending human review/approval.
+- Updated branch/task registries, City health, current status, repository map and FIT-008 handover to record actual merge commits and latest checks. FIT-008 remains in progress; device, legal, security, signing, backend/privacy and external-provider acceptance are not claimed complete.
