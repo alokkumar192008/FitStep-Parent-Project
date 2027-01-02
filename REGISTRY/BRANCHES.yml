@@ -374,10 +374,11 @@ branches:
     parent_branch_id: BR-PARENT-FIT-008
     target_ref: main
     target_version: null
-    pull_request: null
-    status: active
+    pull_request: 29
+    status: in_review
     protection_status: ruleset_verified_2027-01-02
-    notes: Follow-up task branch created after owner merged Parent PR #28 and Android PR #5. Scope is documentation/registry reconciliation only; no app source or constitutional law changes. Owner merge remains required for this follow-up PR.
+    observed_head_sha: e254a18daba864cd1bb226a1f23a572924d74144
+    notes: Follow-up PR #29 records the owner merges of Parent PR #28 and Android PR #5, post-merge Android preview/emulator validation, refreshed Dependabot checks and remaining acceptance gates. Documentation/registry-only scope; no app source or constitutional law changes.
 
   - id: BR-ANDROID-FIT-008-UI
     name: ai/chatgpt/FIT-008-ui-inventory
