@@ -17,20 +17,20 @@ Cross-repository tasks must state which repository owns each file and which comm
 
 ### Parent Project (public)
 
-- Default branch: main at 5747b7cc9dc8b0bd3f0672a96164dad208cd9841 (FIT-008 PR has not been merged).
+- Default branch: main at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; FIT-008 Parent PR #28 is merged.
 - Main protection: active ruleset DOOM — Protect Main (ID 31064892); branch API reports protected=true. Rules require PR, one approval, Code Owner review, approval of latest push, conversation resolution, City validation and block deletion/force-push; Admin bypass is PR-only.
-- Live branches: 21 refs. This includes 16 accountable branches and five Dependabot branches. All 16 accountable refs are represented by Parent registry entries in FIT-008; five Dependabot branches are exempt from the manual contributor registry.
-- FIT-008 Parent task branch: ai/chatgpt/FIT-008-city-completion, created from the main SHA above. It carries the new task/branch registry, status, CI and health corrections and targets main.
+- Live branches: 22 refs at this observation, comprising 17 accountable/task branches and five Dependabot automation branches. The newly created post-merge status-reconciliation branch is registered in `REGISTRY/BRANCHES.yml`; exact-head validation for its PR will verify the complete inventory.
+- FIT-008 Parent task branch `ai/chatgpt/FIT-008-city-completion` was merged by the owner in PR #28 at `9afbba7b7f32a2b66cb8059cc407878503e0f210`. A follow-up branch `ai/chatgpt/FIT-008-post-merge-reconciliation` records the post-merge state.
 - Parent PRs #2, #4, #6, #13, #15, #16, #17, #18, #19, #20, #21, #24, #25 and #26 are closed/merged. PR #17 is preserved as a historical non-compliant Copilot attempt, not a valid cross-provider contribution.
-- Open Parent dependency PRs: #7 upload-artifact v7, #8 setup-python v7, #9 checkout v7, #10 PyYAML 6.0.5 and #11 jsonschema 4.26.0. Their patches are isolated to GitHub Actions action refs or pinned Python dependencies. Their current validation attempts fail because the PR author/head context is not passed into the initial audit step; FIT-008 corrects workflow env wiring. The owner should merge FIT-008 before expecting those PRs to rerun against corrected workflow code.
+- Open Parent dependency PRs: #7 upload-artifact v7, #8 setup-python v7, #9 checkout v7, #10 PyYAML 6.0.5 and #11 jsonschema 4.26.0. All five have been rebased onto current Parent `main` and passed their own exact-head City validation; their downloaded audit artifacts and archive digests were inspected. The PRs remain unmerged and require owner review/approval.
 
 ### Android application (private)
 
 - Default branch main: 9544e555544b7562b557a9b0a875df9bf01b1e6d; not modified by FIT-008.
-- Development branch work/expand-v4-source: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627 at the start of FIT-008; this is the approved integration base and target.
+- Development branch `work/expand-v4-source`: `474e58f5fdd738c5438bc00f44175773677f2d69`; owner merged Android PR #5 here only.
 - Android task branch ai/chatgpt/FIT-008-android-audit was created from that exact development SHA; it contains SBOM tooling and current architecture/onboarding documentation.
-- Android branch API currently reports protected=false for all nine refs, including main and work/expand-v4-source. Parent ruleset does not protect Android. This is a separate owner-side governance decision.
-- Android PRs #1, #2, #3 and #4 are closed/merged into work/expand-v4-source. No open Android PRs were observed.
+- Android branch API currently reports `protected=false` for all 10 refs, including `main` and `work/expand-v4-source`. Parent ruleset does not protect Android. This is a separate owner-side governance decision.
+- Android PRs #1–#5 are merged into `work/expand-v4-source`; PR #6 is closed unmerged as superseded by #5. No open Android PRs were observed. Android `main` remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
 - Remaining refs include agent-team/bootstrap, agent-team/hybrid-control-plane, ai/chatgpt/FIT-003-spec-review, ai/chatgpt/FIT-006-home-accessibility, chore/clean-repository-versioning and feature/fitstep-preview-ui-fix. The standalone feature branch has no verified task/PR attribution and must be preserved pending owner attribution.
 
 ### Historical integration facts
@@ -46,3 +46,11 @@ Cross-repository tasks must state which repository owns each file and which comm
 - The exact Android branch/PR inventory, source history, PDF provenance, protected-feature file paths, preserved tree identities, CI/build evidence and remaining product gates live in [Android repository audit](../REPORTS/ANDROID_REPOSITORY_AUDIT.md).
 - The current audit task and continuation instructions live in [FIT-003 handover](../DEVELOPMENT/HANDOVERS/FIT-003.md).
 - The Parent branch registry tracks Parent-repository branches only. Do not add Android branch names to `REGISTRY/BRANCHES.yml`; they belong in the cross-repository audit and repository map.
+
+
+## FIT-008 post-merge observation — 2027-01-02 (UTC)
+
+- Parent PR #28 is merged at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; Parent main push City validation #53278781982 passed.
+- Android PR #5 is merged at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source`. The post-merge preview build #53278826494 passed on that exact commit and produced inspected APK/SBOM/provenance files. Android merge-commit instrumentation #53278826607 was still running at this observation. Android main remains unchanged.
+- Parent PRs #7–#11 are the remaining open dependency updates. All five refreshed exact-head City validation runs passed; none is auto-approved or merged.
+- FitStep City FIT-008 remains in progress because device, legal, security, signing, branch-protection, backend/privacy and genuine external-provider acceptance tasks remain open.
