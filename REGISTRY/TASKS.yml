@@ -518,7 +518,9 @@ tasks:
       android_ui_branch: ai/chatgpt/FIT-008-ui-inventory
       android_build_run: 53276150674
       android_instrumentation_run: 53276150669
-      android_instrumentation_status: in_progress_at_record
+      android_instrumentation_status: success
+      android_api35_test_count: 15
+      android_physical_device_acceptance: not_performed
       android_layout_run: 53276150685
       android_agent_guard_run: 53276150731
       android_preview_artifact_id: 18457321776
