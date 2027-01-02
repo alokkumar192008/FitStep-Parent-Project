@@ -1,6 +1,6 @@
 # FitStep City Constitution
 
-**Status:** Proposed for owner review on FIT-001. Upon merge to the designated default branch, this is the highest project-specific authority below applicable law and GitHub platform controls.
+**Status:** Adopted and in force on Parent Project main following the owner-approved merge of FIT-001 PR #2 at c39625cd05572109d7a048cd31c970ea39a5ce74. It is the highest project-specific authority below applicable law, GitHub platform controls and owner-level security decisions.
 
 ## Preamble
 
