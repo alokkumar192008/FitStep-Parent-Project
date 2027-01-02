@@ -529,10 +529,14 @@ tasks:
       android_post_merge_sbom_json_sha256: 00abcff712ed080c35d23af9b3c82d3ef8f23ef457079ce1be7483b45558cf3e
       android_post_merge_sbom_xml_sha256: 9c7851c0067cf7bd3da4ce878db5939f91e773a6ecefa31c604d7d2e4f05a0cc
       android_post_merge_provenance_sha256: 8ac9cdaec4a0f0abf5c1ad4187a1e215f6595cfc7dcb0b8e3fc398b5dcb83b62
+      android_post_merge_instrumentation_tests: 15
+      android_post_merge_agent_guard_run: 53278826593
+      android_post_merge_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-06
       android_post_merge_build_jvm_tests: 47
       android_post_merge_build_jvm_failures: 0
       android_post_merge_instrumentation_run: 53278826607
-      android_post_merge_instrumentation_status: running_at_observation
+      android_post_merge_instrumentation_status: success
+      android_post_merge_instrumentation_test_count: 15
       android_pr_latest_branch_sha: 0ec5372f5c430d05569fff28f12f0bb189b4577a
       android_pr_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
       android_ui_pr: 6
@@ -600,5 +604,5 @@ tasks:
           artifact_sha256: 7b6a9d9383ee439017b7f2939865df6330053915cfad5d8b1eb5037cbd753d73
           status: open_validated_owner_review_required
       dependabot_validation_metrics: zero_audit_errors; 6 registries; 5 build records; 159/159 local links; no stale or unregistered Parent refs
-      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-05
+      latest_parent_build_registry_record: BUILD-ANDROID-V1-0-PREVIEW-20270102-06
     created_on: "2027-01-02"
