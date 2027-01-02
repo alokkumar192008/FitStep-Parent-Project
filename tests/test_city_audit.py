@@ -8,6 +8,15 @@ from scripts.city_audit import check_markdown_links, validate_branch_names, vali
 
 class CityAuditTests(unittest.TestCase):
 
+    def test_unqualified_registry_rows_default_to_current_repository(self):
+        loaded = {"BRANCHES.yml": {"branches": [{"name": "main"}, {"name": "ai/task"}]}}
+        with patch.dict("os.environ", {"GITHUB_REPOSITORY": "owner/repository"}):
+            with patch("scripts.city_audit.fetch_live_branches", return_value=["main", "ai/task"]):
+                errors, metrics = validate_live_branches(loaded)
+        self.assertEqual(errors, [])
+        self.assertEqual(metrics["registered_live_branch_count"], 2)
+        self.assertEqual(metrics["cross_repository_registry_branch_count"], 0)
+
     def test_cross_repository_branch_records_are_not_reported_stale(self):
         loaded = {"BRANCHES.yml": {"repository": "alokkumar192008/FitStep-Parent-Project", "branches": [
             {"name": "main"},
