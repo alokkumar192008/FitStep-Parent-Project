@@ -193,3 +193,52 @@ Both merge-head workflows completed successfully on the exact commit `48c6661b27
 - Android PR #2 remains draft/open and awaits independent verifier review.
 - The unclassified preview-fix branch and the temporary spec-extraction helper branch are preserved, not discarded.
 - Parent task/branch/build/feature registries and maps are reconciled in this FIT-003 PR. The task is `in_review`; PR #6 is open, non-draft and mergeable, with no reviews or inline threads yet.
+
+---
+
+## Current source and PR reconciliation — FIT-008 (2027-01-02)
+
+This addendum supersedes the earlier branch/PR state tables above where they describe FIT-003 as current. The earlier entries remain historical observations and are not deleted.
+
+### Live Android repository state at FIT-008 start
+
+- Android main: 9544e555544b7562b557a9b0a875df9bf01b1e6d; unchanged and not a merge target.
+- Development branch: work/expand-v4-source at a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627.
+- All four Android PRs are merged into the development branch:
+  - PR #1: d3a7f5fea2669b5a8a76584dd92195f0170a3b23.
+  - PR #2: 264b16123c86f57da474d92576b0a9443dc4638a.
+  - PR #3: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42.
+  - PR #4: 71f11df76b6955a6438c0530157f6c660bd21a74.
+- No open Android PRs were observed at the start of FIT-008. Nine live branches were listed in the Parent current-status and City-health reports. GitHub reports protected=false for all nine; this does not imply that all branches are intended release branches.
+- feature/fitstep-preview-ui-fix is still unclassified: no associated PR/task/principal was verified. Preserve it pending owner attribution. It is not automatically adopted into this task.
+
+### Current implementation navigation
+
+The Android branch's docs/ARCHITECTURE_FEATURE_INVENTORY.md now has a current-source addendum pinned to a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627. It maps:
+- Kotlin application shell and WebView entry points;
+- native bridge origin/main-frame security and the separate Atlas origin;
+- Room v3 database, 24 current entity classes, migrations 1→2 and 2→3, repository/DAO ownership and explicit backup boundary;
+- step/activity, running/GPS, sleep, hydration, Nutrition, Atlas, analytics, achievements, social, feedback, strength catalogue, backup, migration, app security and notifications;
+- regression test anchors and unresolved device/backend/license/security acceptance.
+
+The map is source navigation rather than a claim that every original requirement is complete. The detailed page-by-page FTDOC-046 audit and historical evidence above are retained. No Atlas/Nutrition implementation, assets, models or data were edited.
+
+### FIT-008 Android implementation (not yet accepted until exact-head CI)
+
+The task branch ai/chatgpt/FIT-008-android-audit contains:
+- CycloneDX Gradle plugin 3.6.1 at the Android Gradle root;
+- an application Direct SBOM for previewRuntimeClasspath only, failing on unresolved dependencies;
+- preview workflow SBOM generation, JSON validation, APK/SBOM SHA-256 and source/workflow provenance sidecar;
+- instructions in docs/SBOM.md describing output, reproducibility and scope limitations;
+- provider-neutral GitHub-based onboarding and portable leader/worker handoff, with Antigravity Remote Agents and /swarm explicitly optional;
+- project progress/current-source architecture/requirement audit addenda.
+
+The SBOM excludes tests/build tooling and separate Node/Atlas build-time tools; it is not a vulnerability report, complete build-environment inventory, signed SLSA attestation, device acceptance, release approval or a legal license decision. The exact FIT-008 PR-head workflow result is required before recording the SBOM as generated/verified.
+
+### Current open Android and owner gates
+
+- Android FIT-008 PR must target work/expand-v4-source; it must not target Android main.
+- Physical OPPO A9 / Android 11 acceptance, physical TalkBack and broader device matrix remain unperformed.
+- Android repository main/dev branch protection is not present in the observed branch API. This requires owner decision/Administration access and is not silently changed by FIT-008.
+- Production signing, Room at-rest encryption threat model/design, Nutrition rights/value verification, Social/Feedback backend consent/privacy and full release QA remain open.
+- A real external provider must accept and complete a bounded task before City may record cross-provider participation. Provider-specific sessions or simulations do not qualify.
