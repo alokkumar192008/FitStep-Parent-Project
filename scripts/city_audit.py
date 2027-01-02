@@ -244,7 +244,19 @@ def fetch_live_branches():
 
 def validate_live_branches(loaded):
     actual = set(fetch_live_branches())
-    registered = {row.get("name") for row in loaded.get("BRANCHES.yml", {}).get("branches", [])}
+    registry = loaded.get("BRANCHES.yml", {})
+    current_repository = os.environ.get("GITHUB_REPOSITORY")
+    registry_repository = registry.get("repository")
+    rows = registry.get("branches", [])
+    # The Parent registry may also hold cross-repository branch pointers. They
+    # remain useful project records, but must not be counted as stale refs in
+    # the repository whose live branch API is being queried.
+    current_rows = [
+        row for row in rows
+        if not current_repository
+        or row.get("repository", registry_repository) == current_repository
+    ]
+    registered = {row.get("name") for row in current_rows}
     automated = {name for name in actual if name.startswith(AUTOMATED_BRANCH_PREFIXES)}
     accountable = actual - automated
     missing = sorted(accountable - registered)
@@ -259,6 +271,7 @@ def validate_live_branches(loaded):
         "automated_live_branches": sorted(automated),
         "unregistered_live_branches": missing,
         "stale_registry_branches": stale,
+        "cross_repository_registry_branch_count": len(rows) - len(current_rows),
     }
     return errors, metrics
 
