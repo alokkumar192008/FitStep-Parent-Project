@@ -64,3 +64,10 @@ No remaining task is deferred merely because an AI provider is unavailable. Only
 
 - Android PR #5: all four workflow groups passed on exact head c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7; 47 JVM tests and 15 API 35 instrumentation tests passed. Preview APK and 80-component CycloneDX 1.6 SBOM were uploaded and checksums verified (artifact #18451303715).
 - Parent PR #28: latest completed success before the latest handover/health/registry edits was run #53263649647 at head 0f523b1d68ea40abced49971018a0e67edf54890. Wait for a successful City validation on the final current Parent PR head before merging.
+### FIT-008 latest follow-up review state — 2027-01-02 (UTC)
+
+- Parent PR #28 currently points to `d08886f06904abdd68a9993bf78bdf6ee72a8543`; the latest successful exact-head Parent run #53264617988 covered earlier head `59ee7c0bad9e9ffd4902a393bd97c5e29cb1109a`. Re-run City validation on the current head.
+- Android PR #5 is now the sole Android FIT-008 review PR. PR #6 was closed unmerged after its module guide, UI scanner, baseline inventory, tests and CI freshness check were copied into PR #5.
+- Consolidated Android PR #5 head `0ec5372f5c430d05569fff28f12f0bb189b4577a`: agent guard/UI inventory #53276150731 and layout #53276150685 passed; build/SBOM/APK #53276150674 and API35 instrumentation #53276150669 were still running at observation.
+- The older 80-component SBOM artifact #18451303715 belongs to PR #5 head c603ec... and must not be treated as the output from the consolidated head. Reinspect the new artifact after the current build completes.
+- No merge has been performed. Android main and Parent main remain untouched by FIT-008.
