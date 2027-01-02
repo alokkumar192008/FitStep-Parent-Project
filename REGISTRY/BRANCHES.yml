@@ -268,4 +268,4 @@ branches:
     pull_request: 4
     status: in_review
     protection_status: unprotected_verified_2027-01-02
-    notes: Android PR #4 targets work/expand-v4-source and is linked to Parent FIT-006 issue #23. Exact branch base SHA 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; current implementation head 8483509879d8ddbe155b448cb040b3d04f4543f6. CI runs have started on that head.
+    notes: Android PR #4 targets work/expand-v4-source and is linked to Parent FIT-006 issue #23. Exact branch base SHA 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42; implementation head 8483509879d8ddbe155b448cb040b3d04f4543f6. Build/JVM and preview APK run #53221522243, API 35 instrumentation run #53221522242, and layout run #53221522887 all passed on the exact head.
