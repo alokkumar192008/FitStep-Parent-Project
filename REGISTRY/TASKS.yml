@@ -449,3 +449,58 @@ tasks:
       unit_tests_passed: 20
       local_markdown_links_passed: 145
     created_on: "2027-01-02"
+
+  - id: FIT-008
+    issue: 27
+    title: Complete the FitStep City backlog and cross-repository evidence reconciliation
+    objective: Complete all safe independent work remaining across FitStep City and FitStep Android in dependency order; reconcile live state, correct factual drift, complete current-source architecture and requirement traceability, improve repeatable health/SBOM tooling, and prepare owner/device/external-provider dependent work with exact next actions.
+    requested_by: alokkumar192008
+    accountable_principal: alokkumar192008
+    primary_agent_id: AI-CHATGPT-001
+    repository: alokkumar192008/FitStep-Parent-Project
+    status: in_progress
+    scope:
+      - Reconcile live Parent and Android refs, pull requests, issues, workflows, checks, task/branch/agent/build/version registries and stale closeout records.
+      - Correct factual drift in current status, planned/completed roadmaps, constitution status metadata, health report, maps, changelog and handovers without amending constitutional laws.
+      - Complete current-head Android architecture, module/dependency/data-flow, offline/network, security-boundary and feature-to-code/test inventories.
+      - Reconcile original requirements to current source/tests without modifying protected Anatomy Atlas or Nutrition behavior, data or assets.
+      - Add reproducible CycloneDX SBOM generation and validation with exact source/provenance records.
+      - Improve deterministic City health/drift checks and platform-neutral onboarding/adapter guidance without depending on one AI runtime.
+      - Review existing Dependabot PRs for scope, status checks and compatibility without merging.
+      - Prepare dependency-ordered residual tasks for physical-device acceptance, owner decisions, licensing, signing, security design and genuine external-provider participation.
+    non_goals:
+      - Merging any PR or changing Parent Project visibility.
+      - Updating Android main or changing Android release state.
+      - Weakening any GitHub ruleset, required status check, secret-scanning or push-protection control.
+      - Silently amending constitutional laws or making license, organization ownership, signing-key or high-impact security decisions.
+      - Changing Anatomy Atlas or Nutrition implementation/data/assets, Room schemas/migrations, backup/restore behavior, user records or app security implementation without a separately reviewed design and migration plan.
+      - Claiming physical-device acceptance, production signing or genuine cross-provider participation without observed evidence.
+    branch_ids:
+      - BR-PARENT-FIT-008
+      - BR-ANDROID-FIT-008
+    dependencies:
+      - FIT-001
+      - FIT-002
+      - FIT-003
+      - FIT-004
+      - FIT-005
+      - FIT-006
+      - FIT-007
+    acceptance:
+      - Exact live refs, PRs, checks and known owner-side evidence limitations are reconciled against the registries.
+      - Stale records are corrected with exact SHAs, workflow IDs and observation dates.
+      - Architecture and feature maps cover the exact Android development head and identify unknowns rather than guessing.
+      - Requirement-to-code/test traceability is complete for inspected requirement groups or explicitly marks unresolved source decisions.
+      - CycloneDX SBOM is generated reproducibly and its scope/provenance limitations are documented.
+      - Deterministic City audit and relevant Android CI pass on exact PR heads.
+      - All safe work is delivered in reviewable PRs; no merge is performed by the agent.
+      - Remaining owner/device/external-provider-dependent work has exact prerequisites, steps, evidence requirements and responsible decision-maker.
+    evidence:
+      issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/27
+      parent_base_sha: 5747b7cc9dc8b0bd3f0672a96164dad208cd9841
+      android_base_ref: work/expand-v4-source
+      android_base_sha: a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627
+      parent_branch: ai/chatgpt/FIT-008-city-completion
+      android_branch: ai/chatgpt/FIT-008-android-audit
+      android_main_preserved: 9544e555544b7562b557a9b0a875df9bf01b1e6d
+    created_on: "2027-01-02"
