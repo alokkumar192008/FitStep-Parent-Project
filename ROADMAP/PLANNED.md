@@ -2,7 +2,7 @@
 
 ## FIT-004 — GitHub enforcement activation — in progress
 
-The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 demonstrates the required City validation check (run #53221623756 passed on head 874bafad4cf09d12017bacc25c0fa6a66aed8462). GitHub reports the PR mergeable but blocked pending required approval; FIT-004 is in review for owner action.
+The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 demonstrates the required City validation check (run #53221783875 passed on exact head ceebf89fb8dc12b0006c5393e71f4d301e459ff3). No formal reviews or unresolved review threads are recorded. The documented owner-sign-off route applies when GitHub prevents self-approval; FIT-004 awaits owner inspection and merge.
 
 ## FIT-005 — Multi-agent coordination fire drill — completed
 
@@ -10,7 +10,7 @@ Final evidence closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2
 
 ## FIT-006 — First governed development workflow — in progress
 
-Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source; both have started on the exact feature head.
+Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source. Exact-head build/JVM and preview APK run #53221522243, API 35 emulator run #53221522242, and layout run #53221522887 all passed.
 
 ## FIT-007 — Dependabot PR validation fix — completed
 
