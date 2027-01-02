@@ -8,9 +8,9 @@ The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting t
 
 Final evidence closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2d9e672baf; issue #12 closed. The accepted ChatGPT Manager worker session is counted under the owner-approved FIT-005-only same-provider exception. The platform-generated Copilot branch/PR remains historical non-compliant evidence and is not accepted as the worker contribution.
 
-## FIT-006 — First governed development workflow — in progress
+## FIT-006 — First governed development workflow — completed
 
-Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source. Exact-head build/JVM and preview APK run #53221522243, API 35 emulator run #53221522242, and layout run #53221522887 all passed.
+Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source. Exact-head build/JVM and preview APK run #53221522243, API 35 emulator run #53221522242, and layout run #53221522887 all passed. Owner merged Android PR #4 into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74; Android main remained unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d. Issue #23 will be closed after Parent closeout records merge.
 
 ## FIT-007 — Dependabot PR validation fix — completed
 
