@@ -182,7 +182,12 @@ tasks:
         - Secret Protection
         - Secret scanning push protection
       administration_api_limit: Connector cannot read repository Administration security endpoints; security feature switches are recorded from owner-provided screenshots, not API verification.
-      remaining: Non-destructive PR status-check test and review-gate observation; do not claim FIT-004 done yet.
+      test_pr_number: 24
+      test_pr_url: https://github.com/alokkumar192008/FitStep-Parent-Project/pull/24
+      test_pr_head_sha: e4f79bbc52e5e565caad20d0ddf9f88c887ed31a
+      test_pr_status_check_run: 53221491430
+      test_pr_status_check_result: success_on_pre_handover_correction_head
+      remaining: Re-run exact-head CI after the latest handover correction and record mergeability/review gate evidence; do not claim FIT-004 done yet.
     created_on: "2027-01-01"
 
   - id: FIT-005
@@ -367,6 +372,8 @@ tasks:
       issue_url: https://github.com/alokkumar192008/FitStep-Parent-Project/issues/23
       android_repository: alokkumar192008/FitStep-Android-v4
       android_branch: ai/chatgpt/FIT-006-home-accessibility
+      android_pull_request_number: 4
+      android_pull_request_url: https://github.com/alokkumar192008/FitStep-Android-v4/pull/4
       android_base_ref: work/expand-v4-source
       android_base_sha: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
       implementation_head_sha_at_handover: 8483509879d8ddbe155b448cb040b3d04f4543f6
@@ -378,8 +385,11 @@ tasks:
       build_workflow_run: 53221522243
       instrumentation_workflow_run: 53221522242
       repository_layout_workflow_run: 53221522887
+      build_workflow_result: in_progress
+      instrumentation_workflow_result: in_progress
+      repository_layout_workflow_result: success
       protected_feature_scope_check: Nutrition Home card unchanged; no Anatomy Atlas files or tests changed.
-      verification_status: three exact-head GitHub Actions runs started; results pending
+      verification_status: build and emulator validation in progress
     created_on: "2027-01-02"
 
   - id: FIT-007
