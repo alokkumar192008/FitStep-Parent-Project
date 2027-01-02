@@ -248,9 +248,10 @@ builds:
       repository_layout_run: 53276150685
       agent_team_configuration_guard: success
       agent_team_configuration_run: 53276150731
-      api35_instrumentation_workflow: in_progress
+      api35_instrumentation_workflow: success
       api35_instrumentation_run: 53276150669
+      api35_instrumentation_test_count: 15
       physical_device_acceptance: not_performed
     release_approval: not_recorded
     successful_milestone: false
-    notes: "Exact PR #5 consolidated-head build at 0ec5372f5c430d05569fff28f12f0bb189b4577a. Artifact archive, APK, CycloneDX JSON/XML and provenance SHA-256 values were re-computed; all four file values matched the checksum manifest. JSON contains 80 dependency components; XML includes the 80 components and its metadata/root component. API 35 instrumentation was still in progress when this record was created. Preview/debug-compatible only; not production-signed. Physical OPPO A9 / Android 11 acceptance remains not performed."
+    notes: "Exact PR #5 consolidated-head build at 0ec5372f5c430d05569fff28f12f0bb189b4577a. Artifact archive, APK, CycloneDX JSON/XML and provenance SHA-256 values were re-computed; all four file values matched the checksum manifest. JSON contains 80 dependency components; XML includes the 80 components and its metadata/root component. API 35 emulator instrumentation run #53276150669 passed all 15 tests on the same exact PR head. Preview/debug-compatible only; not production-signed. Physical OPPO A9 / Android 11 acceptance remains not performed."
