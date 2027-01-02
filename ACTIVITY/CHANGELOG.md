@@ -154,3 +154,11 @@ Previously successful checkpoints #53213688575/#53213686344, #53213441004/#53213
 - Reviewed Dependabot PR #7–#11 patches: action and Python dependency bumps are isolated; their prior validation runs failed on missing workflow PR identity context, not on changed runtime dependencies. Rerun after the FIT-008 workflow correction merges; owner decides merges.
 - On Android FIT-008 branch, added CycloneDX 3.6.1 preview runtime SBOM generation and artifact hash/provenance sidecar, corrected JSON newline output, added SBOM instructions and current-source architecture/feature/test traceability, and made Antigravity optional in provider-neutral contributor/AI onboarding.
 - Protected Atlas/Nutrition, Room schema, backup/restore, user data and Android main were not changed. No PRs have been merged by the FIT-008 worker. Physical-device acceptance, Android Administration protection, legal/licensing/signing and genuine external-provider participation remain owner-/external-dependent.
+
+ 
+## 2027-01-02 — FIT-008 Android UI inventory consolidation
+
+- Android PR #6 was closed unmerged as superseded after its deterministic UI scanner, 163-ID baseline inventory, tests, CI freshness checks and module guide were copied into Android PR #5. The change avoids overlapping `docs/README.md` edits and leaves one Android FIT-008 review PR.
+- PR #5 consolidated head at observation: `0ec5372f5c430d05569fff28f12f0bb189b4577a`; agent guard/UI inventory check #53276150731 and layout #53276150685 passed. Build #53276150674 and API35 instrumentation #53276150669 were running.
+- Parent branch registry records the original UI branch as closed/superseded while retaining its history. No app runtime behavior or Atlas/Nutrition, Room, backup, user data, signing or release state changed.
+- The owner directed that a second AI review is not a routine gate for low-risk work. ChatGPT technical self-review is disclosed, not independent or an approval; human review requirements for high-impact work remain in force.
