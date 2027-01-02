@@ -351,7 +351,7 @@ tasks:
     accountable_principal: alokkumar192008
     primary_agent_id: AI-CHATGPT-001
     repository: alokkumar192008/FitStep-Android-v4
-    status: in_progress
+    status: done
     scope:
       - Convert the Home Hydration, Running and Sleep action cards to semantic, named links
       - Add visible keyboard focus indicators for primary buttons, navigation buttons, the new Home links and shared form controls
@@ -367,6 +367,7 @@ tasks:
       - Merging Android changes into Android main
     branch_ids:
       - BR-ANDROID-FIT-006-ACCESSIBILITY
+      - BR-PARENT-FIT-006-CLOSEOUT
     dependencies:
       - FIT-003
       - FIT-005
@@ -399,7 +400,12 @@ tasks:
       instrumentation_workflow_result: success
       repository_layout_workflow_result: success
       protected_feature_scope_check: Nutrition Home card unchanged; no Anatomy Atlas files or tests changed.
-      verification_status: exact-head build, JVM, API 35 emulator and layout checks passed
+      verification_status: exact-head build, JVM, API 35 emulator and layout checks passed; owner merged PR #4 into work/expand-v4-source
+      merge_commit_sha: 71f11df76b6955a6438c0530157f6c660bd21a74
+      merged_into: work/expand-v4-source
+      android_development_branch_head_after_merge: 71f11df76b6955a6438c0530157f6c660bd21a74
+      android_main_sha_verified_unchanged: 9544e555544b7562b557a9b0a875df9bf01b1e6d
+      owner_merge_confirmation: GitHub reports PR #4 merged at 2027-01-02T00:43:17Z; merge commit recorded.
     created_on: "2027-01-02"
 
   - id: FIT-007
