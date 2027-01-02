@@ -1,27 +1,60 @@
-# Planned work
+# Planned and remaining work
 
-## FIT-004 — GitHub enforcement activation — completed
+## FIT-004 — Parent GitHub enforcement — completed
 
-The owner created active ruleset DOOM — Protect Main (ID 31064892) targeting the default branch. API evidence confirms one approval, Code Owner review, approval of the latest push, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. The branches API now reports main protected. Owner screenshots showed the requested Dependabot and secret-protection switches enabled; the connected reader cannot access Administration security endpoints, so those switches are not described as API-verified. Non-destructive PR #24 was merged by the owner at 9cf5769f616e0b1296d208273640d15776eb6214 using the configured Admin PR-only bypass. Post-merge City validation run #53223522151 passed. No AI self-approval or independent human review is claimed. Administration security switches remain screenshot-supported, not API-verified.
+Parent ruleset DOOM — Protect Main (ID 31064892) is active and targets the default branch. GitHub API evidence confirms PR-required merging, one required approval, Code Owner review, latest-push approval, conversation resolution, required FitStep City validation, deletion prevention, force-push prevention and Admin PR-only bypass. Parent main reports protected=true. PR #24 merged at 9cf5769f616e0b1296d208273640d15776eb6214; closeout PR #25 merged at 777a114e52d876149b3b015bb9578ec0f185ecd5; issue #22 closed. Post-merge City validation run #53223522151 passed. Owner screenshots show several GitHub security settings enabled, but the current reader cannot verify Administration security endpoints; retain that evidence limitation.
 
-## FIT-005 — Multi-agent coordination fire drill — completed
+## FIT-005 — Multi-agent governance fire drill — completed with bounded exception
 
-Final evidence closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2d9e672baf; issue #12 closed. The accepted ChatGPT Manager worker session is counted under the owner-approved FIT-005-only same-provider exception. The platform-generated Copilot branch/PR remains historical non-compliant evidence and is not accepted as the worker contribution.
+Final closeout merged through PR #21 at f96532feb709ef6c3d2ffbb69f03ef2d9e672baf; issue #12 closed. ChatGPT Manager was accepted under the owner-approved FIT-005-only same-provider exception. The Copilot PR #17/branch remains historical non-compliant worker evidence and does not count as external-provider diversity. Cross-provider participation remains unproven.
 
-## FIT-006 — First governed development workflow — completed
+## FIT-006 — First governed Android accessibility delivery — completed
 
-Issue #23. The first scoped delivery is the Home accessibility baseline: semantic named links for Hydration, Running and Sleep cards; visible keyboard focus; 44px minimum heights for compact buttons and shared form controls; static regression tests. Nutrition and Anatomy Atlas remain protected and untouched. Android PR must target work/expand-v4-source, not Android main. Android validation is correctly routed through better-apk.yml and android-instrumentation.yml for PRs targeting work/expand-v4-source. Exact-head build/JVM and preview APK run #53221522243, API 35 emulator run #53221522242, and layout run #53221522887 all passed. Owner merged Android PR #4 into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74; Android main remained unchanged at 9544e555544b7562b557a9b0a875df9bf01b1e6d. Issue #23 will be closed after Parent closeout records merge.
+Android PR #4 merged into work/expand-v4-source at 71f11df76b6955a6438c0530157f6c660bd21a74. Parent PR #26 merged at 5747b7cc9dc8b0bd3f0672a96164dad208cd9841; issue #23 closed. Scope was Home semantic links, visible keyboard focus, 44dp compact control sizing and static regression checks. Exact-head build/JVM #53221522243, API 35 emulator #53221522242 and layout #53221522887 passed. These checks do not constitute whole-app WCAG or physical TalkBack certification. Nutrition and Atlas were preserved.
 
-## FIT-007 — Dependabot PR validation fix — completed
+## FIT-007 — Dependabot branch validation fix — completed
 
-Merged via PR #15. The exemption requires both a configured dependabot/ head prefix and verified PR author dependabot[bot]; human/AI branches still require registry entries. Exact PR-head CI run #53203650055 passed 20/20 tests and 145/145 local links.
+PR #15 merged at d5400597c1b6fd0b5dc996c04952d105e75b8a71; closeout PR #16 merged; issue #14 closed. The bot exemption requires both a dependabot/ branch prefix and a verified dependabot[bot] PR author. Human/AI branches still require registered accountability.
 
-## Quality and maintenance backlog
+## FIT-008 — City-wide remaining-work execution — in progress
 
-- Complete app architecture, dependency and data-flow maps.
-- Complete feature catalogue and feature-to-code/test traceability.
-- Generate a CycloneDX SBOM from the Android Gradle build and release artifact.
-- Reconcile cross-repository branch/build history and local-only unknowns.
-- Add scheduled city-health reporting and drift repair workflows.
-- Validate provider adapters as new AI tools are adopted.
-- Complete the formal license and organization/team ownership decisions.
+Issue #27 is open. Separate task branches are registered in Parent and Android repositories. Work includes live ref/PR/check reconciliation, stale record correction, current-source architecture and feature-to-test mapping, provider-neutral onboarding, a repository-aware City branch audit, and CycloneDX preview-runtime dependency SBOM generation. The SBOM code and CI wiring are implemented on the Android task branch; exact PR-head build and SBOM evidence are pending. Parent status/map/health updates are in the Parent task branch. No PR will be merged by the worker.
+
+## Remaining work, ordered by dependency
+
+### A. Finish and verify the current repository programme
+
+1. Complete Parent current-status, roadmap, health, architecture/feature/repository maps, changelog, registry and handover reconciliation.
+2. Create the Android PR to work/expand-v4-source and the Parent PR to main. Run City checks, Android agent-team validation, JVM build/tests, API 35 emulator checks, preview APK packaging and SBOM validation on exact PR heads.
+3. Review the five open Dependabot PRs (#7–#11) for their actual patches and exact-head checks. Record disposition; owner performs merges.
+4. Refresh build/version/SBOM records only from successful exact-head CI artifacts, and leave any unavailable or expired artifact evidence explicitly unknown.
+
+### B. Product acceptance requiring a physical device or human execution
+
+- Test install/upgrade, permissions, sensors, activity tracking, running GPS, sleep inactivity, hydration reminders, boot recovery, notifications, app lock, backup/restore and offline Atlas behaviour on the owner's OPPO A9 / Android 11.
+- Complete broader supported-device / Android-version coverage and physical TalkBack/accessibility review.
+- Confirm release installation, performance, thermal/battery behaviour and recovery after process death. Emulator CI does not substitute for these.
+
+### C. Owner decisions and protected design work
+
+- Decide whether and how to enable Android repository main protection and required checks. Parent ruleset evidence does not apply to Android.
+- Choose the FitStep legal licence and confirm rights/attribution for third-party nutrition and Atlas dependencies; no license is selected by this task.
+- Decide organization/team ownership and contributor access model.
+- Approve production signing ownership, key custody and release process. Do not create keys or change release status without approval.
+- Commission a Room database at-rest encryption threat model and migration/backup compatibility design. Implement only after explicit design and data recovery plan approval.
+- Decide whether to activate online Social/Feedback, including backend, consent, privacy, hosting, data retention and account deletion.
+- Resolve Nutrition data source and verification; catalogue estimates remain labelled as estimates.
+- Any Atlas variant, new anatomy model or protected feature change requires original requirement tracing and an explicit separate authorization.
+
+### D. Genuine multi-provider validation
+
+- The portable City workflow is GitHub-first and provider-neutral. A human, local tooling or any authorized AI provider can perform tasks against the same records.
+- A genuine cross-provider test is only possible when a different provider actually accepts and completes an assigned task. Simulations or a different session from the same provider do not count.
+- Antigravity Remote Agents and /swarm are optional conveniences, not dependencies for City operation.
+
+### E. Automation and drift monitoring
+
+- Scheduled City validation already exists in .github/workflows/city-validation.yml (weekly schedule) and uploads audit evidence. FIT-008 improves its branch-accounting accuracy.
+- Automated checks may report drift and create evidence; they must not silently mutate source, governance, or registries. Any automatic repair should be proposed as a PR under the same review rules.
+
+No remaining task is deferred merely because an AI provider is unavailable. Only work that actually needs the owner's device, an explicit legal/security/product decision, Android Administration changes or real external-provider participation stays gated.
