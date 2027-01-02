@@ -372,3 +372,23 @@ branches:
     status: closed
     protection_status: unprotected_verified_2027-01-02
     notes: PR #6 was closed unmerged as superseded after its scanner, inventory, tests, CI freshness checks and module guide were copied into Android PR #5 to avoid overlapping docs/README.md edits. Original branch retained for traceability; consolidated changes are revalidated on PR #5. Android main untouched.
+
+  - id: BR-ANDROID-PREVIEW-UI-FIX-LEGACY
+    name: feature/fitstep-preview-ui-fix
+    branch_type: experiment
+    purpose: Historical owner-authored preview UI patch workflow and source-transform experiment; awaiting owner disposition
+    created_on: "2026-12-27"
+    parent_task_id: null
+    task_id: null
+    agent_id: null
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: null
+    base_commit: null
+    parent_branch_id: null
+    target_ref: null
+    target_version: null
+    pull_request: null
+    status: blocked
+    protection_status: unprotected_verified_2027-01-02
+    notes: Latest inspected branch commit 7645b43aecc4e4a427ea2c5c2aeb5aa80f41472c is attributed by GitHub commit metadata to repository owner Alok Kumar (2026-12-27) and adds a standalone workflow plus Python patch/test scripts that modify files extracted from FitStep_v4.zip. No associated PR was returned. Compared with current work/expand-v4-source head a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627, the branch is diverged (3 commits ahead, 160 behind); its unique current diff comprises only the workflow, patch script and its tests. It is not merged or adopted. Preserve unchanged until owner decides whether to archive, retain or reopen as a scoped follow-up.
