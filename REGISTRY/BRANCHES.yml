@@ -17,8 +17,8 @@ branches:
     target_version: null
     pull_request: null
     status: active
-    protection_status: unprotected_verified_2027-01-02
-    notes: GitHub branches API reports protected=false and repository rulesets collection is empty; owner must configure and verify protection.
+    protection_status: ruleset_verified_2027-01-02
+    notes: GitHub branches API reports protected=true after repository ruleset DOOM — Protect Main (ID 31064892) was activated on 2027-01-02. The legacy classic-protection subresource still reports disabled; protection is enforced through the active ruleset.
   - id: BR-PARENT-FIT-001
     name: ai/chatgpt/FIT-001-city-foundation
     branch_type: task
@@ -230,3 +230,42 @@ branches:
     compliance_status: compliant
     protection_status: unprotected_verified_2027-01-02
     notes: Final evidence-review and closeout PR #21, opened against main from exact base SHA ed07aa0ddda727611b9e0583dc8691cd9100890a. On PR merge this branch records FIT-005 acceptance and closes issue #12.
+
+  - id: BR-PARENT-FIT-004-VERIFY
+    name: ai/chatgpt/FIT-004-ruleset-verification
+    branch_type: task
+    purpose: Record and test owner-configured Parent Project repository ruleset and security settings
+    created_on: "2027-01-02"
+    parent_task_id: null
+    task_id: FIT-004
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Parent-Project
+    base_ref: main
+    base_commit: f96532feb709ef6c3d2ffbb69f03ef2d9e672baf
+    parent_branch_id: null
+    target_ref: main
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: ruleset_verified_2027-01-02
+    notes: Created from current Parent main after PR #21 merged. Ruleset ID 31064892 was live and active at branch creation; FIT-004 remains in progress pending a non-destructive test PR and final evidence reconciliation.
+  - id: BR-ANDROID-FIT-006-ACCESSIBILITY
+    name: ai/chatgpt/FIT-006-home-accessibility
+    branch_type: task
+    purpose: Implement the bounded Home dashboard accessibility baseline
+    created_on: "2027-01-02"
+    parent_task_id: FIT-005
+    task_id: FIT-006
+    agent_id: AI-CHATGPT-001
+    accountable_principal: alokkumar192008
+    repository: alokkumar192008/FitStep-Android-v4
+    base_ref: work/expand-v4-source
+    base_commit: 48c6661b27bd5fc381f0ddf998dd9bcd9bb9da42
+    parent_branch_id: null
+    target_ref: work/expand-v4-source
+    target_version: null
+    pull_request: null
+    status: active
+    protection_status: unprotected_verified_2027-01-02
+    notes: Cross-repository task branch created from the exact Android development branch SHA. The Parent City registry owns the task and provenance record; the Android branch remains in the private source repository.
