@@ -86,7 +86,7 @@ No remaining task is deferred merely because an AI provider is unavailable. Only
 
 The two integration PRs are now merged: Parent #28 at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; Android #5 at `474e58f5fdd738c5438bc00f44175773677f2d69` into `work/expand-v4-source` only. Android `main` remains unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
 
-Parent post-merge City run #53278781982 passed. Android post-merge build/JVM/SBOM/APK run #53278826494 passed with 47 JVM tests, zero failures, and an inspected 80-component CycloneDX 1.6 SBOM; artifact #18458616197 file hashes matched the manifest. The separate Android post-merge API 35 emulator run #53278826607 was still running at this observation.
+Parent post-merge City run #53278781982 passed. Android post-merge build/JVM/SBOM/APK run #53278826494 passed with 47 JVM tests, zero failures, and an inspected 80-component CycloneDX 1.6 SBOM; artifact #18458616197 file hashes matched the manifest. The separate Android post-merge API 35 emulator run #53278826607 passed all 15 tests on the exact merge commit.
 
 Dependabot PRs #7–#11 have each been rebased onto current Parent main, passed their own exact-head City validation runs (#53279014241, #53279015733, #53278982602, #53279106338, #53279343234), and had their audit-artifact ZIP digests checked. They remain open and require owner review/approval; no bot PR was merged.
 
