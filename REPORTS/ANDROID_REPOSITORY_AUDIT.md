@@ -282,3 +282,27 @@ Consolidated Android PR #5 current observed head: `0ec5372f5c430d05569fff28f12f0
 Earlier exact-head preview artifact #18451303715 and 80-component SBOM passed at head `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`; that is historical evidence and does not certify the consolidated `0ec537...` head. Rebuild and re-inspect the artifact from the consolidated head before recording current build evidence.
 
 The static inventory is not a runtime DOM/computed-style or TalkBack audit. No physical OPPO A9 / Android 11 acceptance has been performed. Android branches are not protected according to the branch API; this is an owner Administration decision, not silently altered by FIT-008.
+
+ 
+## FIT-008 follow-up live state — 2027-01-02 (UTC)
+
+The earlier FIT-008 start snapshot and c603ec... build evidence above are historical records. Follow-up GitHub reads found ten Android refs, with all ten reporting `protected=false`. Android main remains `9544e555544b7562b557a9b0a875df9bf01b1e6d`; `work/expand-v4-source` remains at base `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627` while the FIT-008 PR is unmerged.
+
+Android PR #6 was closed unmerged as superseded. Its implementation was consolidated into PR #5 because both PRs modified `docs/README.md`. The PR #5 branch now includes:
+- `scripts/ui_inventory.py`, a standard-library deterministic source scanner;
+- `docs/UI_INVENTORY.json` with 163 actual HTML IDs, 163 unique IDs and zero duplicate IDs, plus static event/storage/accessibility marker counts;
+- `tests/test_ui_inventory.py`, including regression coverage for single/double quoted role attributes and false-positive `data-*` attributes;
+- CI unit-test and committed-inventory freshness checks;
+- `docs/MODULE_GUIDE.md` and merged documentation navigation.
+
+The PR #6 branch is retained for provenance and the Parent branch registry marks it closed. No Android application runtime source, Atlas/Nutrition assets or data, Room schema/migrations, backup/restore, signing or release state was changed by the scanner/module-guide package.
+
+Consolidated Android PR #5 current observed head: `0ec5372f5c430d05569fff28f12f0bb189b4577a`; base remains `work/expand-v4-source` at `a05353a6baeae36bbe9ba0ffd66a1bebd2dcc627`. On this exact head:
+- Agent configuration guard/UI inventory test and freshness check: run #53276150731 — passed.
+- Repository layout: run #53276150685 — passed.
+- Preview APK/JVM/SBOM build: run #53276150674 — in progress at observation.
+- API 35 emulator instrumentation: run #53276150669 — in progress at observation.
+
+Earlier exact-head preview artifact #18451303715 and 80-component SBOM passed at head `c603ec20de9da58e4b70aaa542e5d1f8f3cf3bf7`; that is historical evidence and does not certify the consolidated `0ec537...` head. Rebuild and re-inspect the artifact from the consolidated head before recording current build evidence.
+
+The static inventory is not a runtime DOM/computed-style or TalkBack audit. No physical OPPO A9 / Android 11 acceptance has been performed. Android branches are not protected according to the branch API; this is an owner Administration decision, not silently altered by FIT-008.
