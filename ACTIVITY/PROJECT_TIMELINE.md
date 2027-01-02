@@ -230,3 +230,14 @@ Earlier successful runs #53213688575/#53213686344 (checkpoint `1b4be115...`), #5
 - Android PR #6 was closed unmerged as superseded; its scanner, inventory, tests, CI checks and module guide were copied into Android PR #5 to avoid overlapping documentation changes.
 - Consolidated PR #5 head at observation: `0ec5372f5c430d05569fff28f12f0bb189b4577a`. Agent guard/UI inventory freshness check #53276150731 and repository layout #53276150685 passed; preview build and API35 instrumentation were running.
 - Android main remained unchanged at `9544e555544b7562b557a9b0a875df9bf01b1e6d`. Parent main remained `5747b7cc9dc8b0bd3f0672a96164dad208cd9841`.
+
+
+## 2027-01-02 — FIT-008 integration merges and post-merge validation
+
+
+- Owner merged Parent PR #28 into `main` at `9afbba7b7f32a2b66cb8059cc407878503e0f210`; post-merge City push run #53278781982 passed on that exact SHA.
+- Owner merged Android PR #5 into `work/expand-v4-source` at `474e58f5fdd738c5438bc00f44175773677f2d69`; Android `main` remains at `9544e555544b7562b557a9b0a875df9bf01b1e6d`.
+- Android post-merge build/JVM/SBOM/APK run #53278826494 passed; artifact #18458616197 and its embedded APK/SBOM/provenance hashes were inspected and the archive/file hashes matched.
+- Post-merge Android API 35 emulator run #53278826607 was still running at this observation. Do not infer physical OPPO A9 / Android 11 acceptance from hosted emulator CI.
+- Dependabot PRs #7–#11 were refreshed onto new Parent main. Exact-head City runs #53279014241, #53279015733, #53278982602, #53279106338 and #53279343234 passed; artifacts were inspected and remain pending owner review/approval.
+- This timeline entry records the observed merges and validation; FIT-008 issue #27 remains open for real owner/device/external acceptance.
